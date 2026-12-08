@@ -1,0 +1,158 @@
+<?php
+/**
+ * Page du configurateur : bibliothèque d'objets par pièce, demande de devis, puis liste des objets
+ * choisis et box recommandée.
+ * Chaque bouton + / − / × renvoie le formulaire à ?page=configurateur,
+ * le serveur applique le clic, recalcule et réaffiche la page.
+ * Gabarit provisoire, à remplacer par le front en gardant les variables et les noms de champs.
+ *
+ * @var array<string, \App\Modele\Objet[]> $rooms         nom de la pièce => objets
+ * @var array<int, int>                    $quantities      id de l'objet => quantité choisie
+ * @var \App\Modele\Recommandation         $recommendation box conseillées pour ces quantités
+ * @var \App\Modele\Box|null               $tooSmallBox  pour « Pourquoi pas plus petit ? »
+ * @var float                              $coefficient
+ * @var string                             $token
+ * @var string[]                           $errors
+ * @var array                              $input         coordonnées à réafficher
+ */
+$value = fn (string $key): string => is_string($input[$key] ?? null) ? $input[$key] : '';
+$itemCount = array_sum($quantities);
+$plural = fn (int $n): string => $n . ' objet' . ($n > 1 ? 's' : '');
+
+// Bouton qui renvoie le formulaire au serveur pour recalculer, sans vérifier les coordonnées (formnovalidate).
+// $anchor : endroit de la page où revenir après le rechargement.
+$button = fn (string $action, string $anchor, string $text, string $title): string => sprintf(
+    '<button type="submit" name="action" value="%s" formaction="?page=configurateur#%s" formnovalidate aria-label="%s">%s</button>',
+    e($action), e($anchor), e($title), e($text)
+);
+?>
+<?php if ($errors !== []): ?>
+    <ul role="alert">
+        <?php foreach ($errors as $error): ?>
+            <li><?= e($error) ?></li>
+        <?php endforeach; ?>
+    </ul>
+<?php endif; ?>
+
+<form method="post" action="?page=devis" id="configurateur" data-url-calcul="?page=calcul">
+    <input type="hidden" name="jeton" value="<?= e($token) ?>">
+    <!-- Premier bouton du formulaire : la touche Entrée envoie la demande de devis, pas un « − ». -->
+    <button type="submit" hidden>Envoyer ma demande</button>
+
+    <?php foreach ($quantities as $id => $count): ?>
+        <input type="hidden" name="objets[<?= $id ?>]" value="<?= $count ?>">
+    <?php endforeach; ?>
+
+    <section>
+        <h2>1. Choisissez vos objets</h2>
+        <?php foreach ($rooms as $room => $items): ?>
+            <details class="piece" open>
+                <summary><h3><?= e($room) ?></h3></summary>
+                <div class="piece-objets">
+                    <?php foreach ($items as $item): ?>
+                        <?php $id = $item->getId(); $name = $item->getName(); ?>
+                        <div class="objet" id="objet-<?= $id ?>" data-objet-id="<?= $id ?>"
+                             data-nom="<?= e($name) ?>" data-volume="<?= round($item->calculateVolume(), 4) ?>">
+                            <div class="objet-infos">
+                                <strong><?= e($name) ?></strong>
+                                <small>
+                                    <?= $item->getLength() ?> × <?= $item->getWidth() ?> × <?= $item->getHeight() ?> cm
+                                </small>
+                            </div>
+                            <div class="objet-quantite">
+                                <?= $button("retirer-$id", "objet-$id", '−', "Retirer : $name") ?>
+                                <span><?= $quantities[$id] ?? 0 ?></span>
+                                <?= $button("ajouter-$id", "objet-$id", '+', "Ajouter : $name") ?>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </details>
+        <?php endforeach; ?>
+    </section>
+
+    <fieldset>
+        <legend>Objet sur mesure</legend>
+        <label>Nom <input type="text" name="Votre objet" maxlength="100" required value="<?= e($value('Votre objet')) ?>"></label><br>
+        <label>Longueur (cm) <input type="number" name="Longueur" maxlength="3" required value="<?= e($value('Longueur')) ?>"></label><br>
+        <label>Largeur (cm) <input type="number" name="Largeur" maxlength="3" required value="<?= e($value('Largeur')) ?>"></label><br>
+        <label>Hauteur (cm) <input type="number" name="Hauteur" maxlength="3" required value="<?= e($value('Hauteur')) ?>"></label><br>
+        <label>Quantité<input type="number" name="Quantité" maxlength="" required value="<?= e($value('telephone')) ?>"></label><br>
+        <label>Durée estimée (mois) <input type="number" name="duree_mois" min="1" max="36" required value="<?= e($value('duree_mois')) ?>"></label>
+    </fieldset>
+
+    <section id="resultat">
+        <h2>Votre volume et le box adapté</h2>
+
+        <div class="resultat-liste">
+            <div class="liste-entete">
+                <h3>Votre liste</h3>
+                <span><?= $plural($itemCount) ?></span>
+                <button type="button">Partager</button> <!-- à brancher plus tard -->
+                <?= $button('effacer', 'resultat', 'Tout effacer', 'Tout effacer') ?>
+            </div>
+            <ul>
+                <?php foreach ($rooms as $items): ?>
+                    <?php foreach ($items as $item): ?>
+                        <?php $id = $item->getId(); $name = $item->getName(); ?>
+                        <?php if (($quantities[$id] ?? 0) > 0): ?>
+                            <li>
+                                <span><?= e($name) ?></span>
+                                <?= $button("retirer-$id", 'resultat', '−', "Retirer : $name") ?>
+                                <span><?= $quantities[$id] ?></span>
+                                <?= $button("ajouter-$id", 'resultat', '+', "Ajouter : $name") ?>
+                                <?= $button("supprimer-$id", 'resultat', '×', "Supprimer : $name") ?>
+                            </li>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+
+        <!-- Emplacement de la vue 3D (Three.js, plus tard). -->
+        
+        <aside class="box-recommande">
+            <p>Notre recommendation</p>
+            <?php if ($recommendation->isDirectContact()): ?>
+                <p><strong>Contact direct</strong></p>
+                <p>Votre volume dépasse ce que deux box peuvent contenir : notre équipe vous contactera directement.</p>
+            <?php elseif ($itemCount === 0): ?>
+                <p><strong>—</strong></p>
+                <p>Ajoutez des objets pour connaître le box adapté.</p>
+            <?php else: ?>
+                <p>
+                    <strong>
+                        <?php foreach ($recommendation->group() as $i => $group): ?>
+                            <?= $i > 0 ? '+' : '' ?>
+                            <?= $group['quantity'] > 1 ? $group['quantity'] . ' ×' : '' ?>
+                            <?= e($group['box']->getName()) ?>
+                        <?php endforeach; ?>
+                    </strong>
+                    <small><?= volume($recommendation->calculateCapacity()) ?></small>
+                </p>
+            <?php endif; ?>
+            <p>
+                <?= $plural($itemCount) ?> ·
+                <?= volume($recommendation->getVolume()) ?> à ranger ·
+                rempli à <?= $recommendation->calculateFillRate() ?> %
+            </p>
+            <progress max="100" value="<?= min($recommendation->calculateFillRate(), 100) ?>"></progress>
+            <?php if ($itemCount > 0 && !$recommendation->isDirectContact()): ?>
+                <p><?= price($recommendation->calculateMonthlyPrice()) ?> par mois</p>
+            <?php endif; ?>
+            <button type="submit">Réserver mon box</button>
+            <a href="#">Voir ce box</a> <!-- lien à définir -->
+            <?php if ($itemCount > 0 && $tooSmallBox !== null): ?>
+                <p>
+                    Pourquoi pas plus petit ? La <?= e($tooSmallBox->getName()) ?> ne suffit pas :
+                    il faut <?= volume($recommendation->getVolume()) ?>.
+                </p>
+            <?php elseif (count($recommendation->getBoxes()) > 1): ?>
+                <p>Votre volume dépasse la plus grande box : il en faut deux.</p>
+            <?php endif; ?>
+            <p>
+                <small>Volume des objets × <?= number_format($coefficient, 2, ',', '') ?> pour tenir compte des vides entre les objets.</small>
+            </p>
+        </aside>
+    </section>
+</form>
