@@ -1,0 +1,743 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:uml="http://schema.omg.org/spec/UML/2.1">
+  <xmi:Documentation exporter="umbrello uml modeller 26.11.70-4db08c2 (experimental) http://umbrello.kde.org" exporterVersion="2.0.4"/>
+  <uml:Model xmi:id="m1" name="UML Model">
+    <packagedElement xmi:type="uml:Stereotype" xmi:id="folder" name="folder"/>
+    <packagedElement xmi:type="uml:Stereotype" xmi:id="dataType" name="dataType"/>
+    <packagedElement xmi:type="uml:Stereotype" xmi:id="ST_abstract" name="abstract"/>
+    <packagedElement xmi:type="uml:Stereotype" xmi:id="ST_singleton" name="singleton"/>
+    <packagedElement xmi:type="uml:Model" xmi:id="Logical_View" name="Logical View" stereotype="folder">
+      <uml:Package xmi:id="Datatypes" name="Datatypes" stereotype="folder">
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_int" name="int" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_float" name="float" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_bool" name="bool" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_string" name="string" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_void" name="void" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_array" name="array" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_never" name="never" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_mixed" name="mixed" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_PDO" name="PDO" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_opt_PDO" name="?PDO" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_opt_string" name="?string" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_opt_int" name="?int" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_DateTime" name="DateTimeImmutable" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_string_tab" name="string[]" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_Objet_tab" name="Objet[]" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_Box_tab" name="Box[]" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_Ligne_tab" name="LigneDevis[]" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_opt_Objet" name="?Objet" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_opt_Box" name="?Box" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_opt_Devis" name="?Devis" stereotype="dataType"/>
+        <packagedElement xmi:type="uml:DataType" xmi:id="T_opt_Reco" name="?Recommandation" stereotype="dataType"/>
+      </uml:Package>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_Box" name="Box">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Box_id" name="id" visibility="private" type="T_int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Box_name" name="name" visibility="private" type="T_string"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Box_volume" name="volume" visibility="private" type="T_float"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Box_monthlyPrice" name="monthlyPrice" visibility="private" type="T_float"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Box_op_getId" name="getId">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Box_op_getId_return" type="T_int" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Box_op_getName" name="getName">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Box_op_getName_return" type="T_string" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Box_op_getVolume" name="getVolume">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Box_op_getVolume_return" type="T_float" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Box_op_getMonthlyPrice" name="getMonthlyPrice">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Box_op_getMonthlyPrice_return" type="T_float" direction="return"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_Recommandation" name="Recommandation">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Recommandation_volume" name="volume" visibility="private" type="T_float"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Recommandation_op_getVolume" name="getVolume">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Recommandation_op_getVolume_return" type="T_float" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Recommandation_op_getBoxes" name="getBoxes">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Recommandation_op_getBoxes_return" type="T_Box_tab" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Recommandation_op_isDirectContact" name="isDirectContact">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Recommandation_op_isDirectContact_return" type="T_bool" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Recommandation_op_calculateCapacity" name="calculateCapacity">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Recommandation_op_calculateCapacity_return" type="T_float" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Recommandation_op_calculateFillRate" name="calculateFillRate">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Recommandation_op_calculateFillRate_return" type="T_int" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Recommandation_op_calculateMonthlyPrice" name="calculateMonthlyPrice">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Recommandation_op_calculateMonthlyPrice_return" type="T_float" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Recommandation_op_group" name="group">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Recommandation_op_group_return" type="T_array" direction="return"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_Devis" name="Devis">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Devis_STATUSES" name="STATUSES" ownerScope="classifier" type="T_string_tab"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Devis_id" name="id" visibility="private" type="T_opt_int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Devis_lastName" name="lastName" visibility="private" type="T_string"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Devis_firstName" name="firstName" visibility="private" type="T_string"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Devis_email" name="email" visibility="private" type="T_string"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Devis_phone" name="phone" visibility="private" type="T_string"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Devis_startDate" name="startDate" visibility="private" type="T_DateTime"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Devis_durationMonths" name="durationMonths" visibility="private" type="T_int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Devis_coefficient" name="coefficient" visibility="private" type="T_float"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Devis_status" name="status" visibility="private" type="T_string"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Devis_createdAt" name="createdAt" visibility="private" type="T_DateTime"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_addLine" name="addLine">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_addLine_return" type="T_void" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_addLine_item" name="item" visibility="private" type="C_Objet" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_addLine_quantity" name="quantity" visibility="private" type="T_int" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_calculateRawVolume" name="calculateRawVolume">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_calculateRawVolume_return" type="T_float" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_calculateTotalVolume" name="calculateTotalVolume">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_calculateTotalVolume_return" type="T_float" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_calculateEstimatedCost" name="calculateEstimatedCost">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_calculateEstimatedCost_return" type="T_float" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_sumVolumes" name="sumVolumes" visibility="private">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_sumVolumes_return" type="T_float" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_setRecommendation" name="setRecommendation">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_setRecommendation_return" type="T_void" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_setRecommendation_recommendation" name="recommendation" visibility="private" type="C_Recommandation" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_getRecommendation" name="getRecommendation">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_getRecommendation_return" type="T_opt_Reco" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_getId" name="getId">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_getId_return" type="T_opt_int" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_setId" name="setId">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_setId_return" type="T_void" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_setId_id" name="id" visibility="private" type="T_int" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_getLines" name="getLines">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_getLines_return" type="T_Ligne_tab" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_getLastName" name="getLastName">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_getLastName_return" type="T_string" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_getFirstName" name="getFirstName">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_getFirstName_return" type="T_string" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_getEmail" name="getEmail">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_getEmail_return" type="T_string" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_getPhone" name="getPhone">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_getPhone_return" type="T_string" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_getStartDate" name="getStartDate">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_getStartDate_return" type="T_DateTime" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_getDurationMonths" name="getDurationMonths">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_getDurationMonths_return" type="T_int" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_getCoefficient" name="getCoefficient">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_getCoefficient_return" type="T_float" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_getStatus" name="getStatus">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_getStatus_return" type="T_string" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Devis_op_getCreatedAt" name="getCreatedAt">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Devis_op_getCreatedAt_return" type="T_DateTime" direction="return"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_LigneDevis" name="LigneDevis">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_LigneDevis_quantity" name="quantity" visibility="private" type="T_int"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_LigneDevis_op_getItem" name="getItem">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_LigneDevis_op_getItem_return" type="C_Objet" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_LigneDevis_op_getQuantity" name="getQuantity">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_LigneDevis_op_getQuantity_return" type="T_int" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_LigneDevis_op_addQuantity" name="addQuantity">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_LigneDevis_op_addQuantity_return" type="T_void" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_LigneDevis_op_addQuantity_quantity" name="quantity" visibility="private" type="T_int" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_LigneDevis_op_calculateVolume" name="calculateVolume">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_LigneDevis_op_calculateVolume_return" type="T_float" direction="return"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_Objet" name="Objet">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Objet_id" name="id" visibility="private" type="T_int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Objet_name" name="name" visibility="private" type="T_string"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Objet_room" name="room" visibility="private" type="T_string"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Objet_length" name="length" visibility="private" type="T_int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Objet_width" name="width" visibility="private" type="T_int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Objet_height" name="height" visibility="private" type="T_int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Objet_image" name="image" visibility="private" type="T_opt_string"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Objet_op_calculateVolume" name="calculateVolume">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Objet_op_calculateVolume_return" type="T_float" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Objet_op_getId" name="getId">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Objet_op_getId_return" type="T_int" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Objet_op_getName" name="getName">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Objet_op_getName_return" type="T_string" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Objet_op_getRoom" name="getRoom">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Objet_op_getRoom_return" type="T_string" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Objet_op_getLength" name="getLength">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Objet_op_getLength_return" type="T_int" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Objet_op_getWidth" name="getWidth">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Objet_op_getWidth_return" type="T_int" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Objet_op_getHeight" name="getHeight">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Objet_op_getHeight_return" type="T_int" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Objet_op_getImage" name="getImage">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Objet_op_getImage_return" type="T_opt_string" direction="return"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_ConnexionBdd" name="ConnexionBdd" stereotype="ST_singleton">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_ConnexionBdd_instance" name="instance" visibility="private" ownerScope="classifier" type="T_opt_PDO"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_ConnexionBdd_path" name="path" visibility="private" ownerScope="classifier" type="T_opt_string"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ConnexionBdd_op___construct" name="__construct" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ConnexionBdd_op_setPath" name="setPath" ownerScope="classifier">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ConnexionBdd_op_setPath_return" type="T_void" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ConnexionBdd_op_setPath_path" name="path" visibility="private" type="T_string" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ConnexionBdd_op_getConnection" name="getConnection" ownerScope="classifier">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ConnexionBdd_op_getConnection_return" type="T_PDO" direction="return"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_DepotBox" name="DepotBox">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_DepotBox_pdo" name="pdo" visibility="private" type="T_PDO"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_DepotBox_op_findAll" name="findAll">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotBox_op_findAll_return" type="T_Box_tab" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_DepotBox_op_findById" name="findById">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotBox_op_findById_return" type="T_opt_Box" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotBox_op_findById_id" name="id" visibility="private" type="T_int" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_DepotBox_op_hydrate" name="hydrate" ownerScope="classifier">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotBox_op_hydrate_return" type="C_Box" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotBox_op_hydrate_row" name="row" visibility="private" type="T_array" value=""/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_DepotDevis" name="DepotDevis">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_DepotDevis_pdo" name="pdo" visibility="private" type="T_PDO"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_DepotDevis_op_save" name="save">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotDevis_op_save_return" type="T_int" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotDevis_op_save_quote" name="quote" visibility="private" type="C_Devis" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_DepotDevis_op_findById" name="findById">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotDevis_op_findById_return" type="T_opt_Devis" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotDevis_op_findById_id" name="id" visibility="private" type="T_int" value=""/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_DepotObjet" name="DepotObjet">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_DepotObjet_SELECT" name="SELECT" visibility="private" ownerScope="classifier" type="T_string"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_DepotObjet_pdo" name="pdo" visibility="private" type="T_PDO"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_DepotObjet_op_findAll" name="findAll">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotObjet_op_findAll_return" type="T_Objet_tab" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_DepotObjet_op_findByRoom" name="findByRoom">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotObjet_op_findByRoom_return" type="T_array" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_DepotObjet_op_findById" name="findById">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotObjet_op_findById_return" type="T_opt_Objet" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotObjet_op_findById_id" name="id" visibility="private" type="T_int" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_DepotObjet_op_hydrate" name="hydrate" ownerScope="classifier">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotObjet_op_hydrate_return" type="C_Objet" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_DepotObjet_op_hydrate_row" name="row" visibility="private" type="T_array" value=""/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_RuntimeException" name="RuntimeException"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_ServiceConfigurateur" name="ServiceConfigurateur">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_ServiceConfigurateur_MAX_QUANTITY" name="MAX_QUANTITY" ownerScope="classifier" type="T_int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_ServiceConfigurateur_MAX_DURATION_MONTHS" name="MAX_DURATION_MONTHS" ownerScope="classifier" type="T_int"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_ServiceConfigurateur_coefficient" name="coefficient" visibility="private" type="T_float"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ServiceConfigurateur_op_listBoxes" name="listBoxes">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_listBoxes_return" type="T_Box_tab" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ServiceConfigurateur_op_listItemsByRoom" name="listItemsByRoom">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_listItemsByRoom_return" type="T_array" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ServiceConfigurateur_op_getCoefficient" name="getCoefficient">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_getCoefficient_return" type="T_float" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ServiceConfigurateur_op_findQuote" name="findQuote">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_findQuote_return" type="T_opt_Devis" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_findQuote_id" name="id" visibility="private" type="T_int" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ServiceConfigurateur_op_estimate" name="estimate">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_estimate_return" type="C_Recommandation" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_estimate_items" name="items" visibility="private" type="T_array" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ServiceConfigurateur_op_recommend" name="recommend">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_recommend_return" type="C_Recommandation" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_recommend_volume" name="volume" visibility="private" type="T_float" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ServiceConfigurateur_op_findTooSmallBox" name="findTooSmallBox">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_findTooSmallBox_return" type="T_opt_Box" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_findTooSmallBox_recommendation" name="recommendation" visibility="private" type="C_Recommandation" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ServiceConfigurateur_op_createQuote" name="createQuote">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_createQuote_return" type="C_Devis" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_createQuote_items" name="items" visibility="private" type="T_array" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_createQuote_client" name="client" visibility="private" type="T_array" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ServiceConfigurateur_op_emptyQuote" name="emptyQuote" visibility="private">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_emptyQuote_return" type="C_Devis" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ServiceConfigurateur_op_addItems" name="addItems" visibility="private">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_addItems_return" type="T_void" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_addItems_quote" name="quote" visibility="private" type="C_Devis" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_addItems_items" name="items" visibility="private" type="T_array" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_addItems_errors" name="errors" visibility="private" type="T_array" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ServiceConfigurateur_op_checkText" name="checkText" visibility="private">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_checkText_return" type="T_string" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_checkText_value" name="value" visibility="private" type="T_mixed" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_checkText_message" name="message" visibility="private" type="T_string" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ServiceConfigurateur_op_checkText_errors" name="errors" visibility="private" type="T_array" value=""/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_ErreurValidation" name="ErreurValidation">
+        <generalization xmi:type="uml:Generalization" xmi:id="G01_Erreur_Runtime" general="C_RuntimeException"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_ErreurValidation_errors" name="errors" visibility="private" type="T_string_tab"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ErreurValidation_op_getErrors" name="getErrors">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ErreurValidation_op_getErrors_return" type="T_string_tab" direction="return"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_JetonCsrf" name="JetonCsrf">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_JetonCsrf_KEY" name="KEY" visibility="private" ownerScope="classifier" type="T_string"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_JetonCsrf_op_generate" name="generate" ownerScope="classifier">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_JetonCsrf_op_generate_return" type="T_string" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_JetonCsrf_op_verify" name="verify" ownerScope="classifier">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_JetonCsrf_op_verify_return" type="T_bool" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_JetonCsrf_op_verify_token" name="token" visibility="private" type="T_opt_string" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_JetonCsrf_op_startSession" name="startSession" visibility="private" ownerScope="classifier">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_JetonCsrf_op_startSession_return" type="T_void" direction="return"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_ControleurConfigurateur" name="ControleurConfigurateur">
+        <generalization xmi:type="uml:Generalization" xmi:id="G02_CtrlConf" general="C_Controleur"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ControleurConfigurateur_op_show" name="show">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ControleurConfigurateur_op_show_return" type="T_void" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ControleurConfigurateur_op_show_errors" name="errors" visibility="private" type="T_array" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ControleurConfigurateur_op_show_input" name="input" visibility="private" type="T_array" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ControleurConfigurateur_op_show_httpCode" name="httpCode" visibility="private" type="T_int" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ControleurConfigurateur_op_recalculate" name="recalculate">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ControleurConfigurateur_op_recalculate_return" type="T_void" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ControleurConfigurateur_op_cleanQuantities" name="cleanQuantities" visibility="private">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ControleurConfigurateur_op_cleanQuantities_return" type="T_array" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ControleurConfigurateur_op_cleanQuantities_items" name="items" visibility="private" type="T_array" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ControleurConfigurateur_op_calculate" name="calculate">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ControleurConfigurateur_op_calculate_return" type="T_void" direction="return"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_ControleurDevis" name="ControleurDevis">
+        <generalization xmi:type="uml:Generalization" xmi:id="G03_CtrlDevis" general="C_Controleur"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_ControleurDevis_FIELDS" name="FIELDS" ownerScope="classifier" type="T_string_tab"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ControleurDevis_op_submit" name="submit">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ControleurDevis_op_submit_return" type="T_void" direction="return"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_ControleurDevis_op_showSummary" name="showSummary">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ControleurDevis_op_showSummary_return" type="T_void" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_ControleurDevis_op_showSummary_id" name="id" visibility="private" type="T_int" value=""/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_Controleur" name="Controleur" isAbstract="true" stereotype="ST_abstract">
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Controleur_op_showView" name="showView" visibility="protected">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Controleur_op_showView_return" type="T_void" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Controleur_op_showView_template" name="template" visibility="private" type="T_string" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Controleur_op_showView_data" name="data" visibility="private" type="T_array" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Controleur_op_showView_httpCode" name="httpCode" visibility="private" type="T_int" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Controleur_op_showError" name="showError" visibility="protected">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Controleur_op_showError_return" type="T_void" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Controleur_op_showError_message" name="message" visibility="private" type="T_string" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Controleur_op_showError_httpCode" name="httpCode" visibility="private" type="T_int" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Controleur_op_respondJson" name="respondJson" visibility="protected">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Controleur_op_respondJson_return" type="T_void" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Controleur_op_respondJson_data" name="data" visibility="private" type="T_array" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Controleur_op_respondJson_httpCode" name="httpCode" visibility="private" type="T_int" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Controleur_op_redirect" name="redirect" visibility="protected">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Controleur_op_redirect_return" type="T_never" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Controleur_op_redirect_url" name="url" visibility="private" type="T_string" value=""/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="C_Vue" name="Vue">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="C_Vue_templatesPath" name="templatesPath" visibility="private" type="T_string"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Vue_op_render" name="render">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Vue_op_render_return" type="T_string" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Vue_op_render_template" name="template" visibility="private" type="T_string" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Vue_op_render_data" name="data" visibility="private" type="T_array" value=""/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="C_Vue_op_execute" name="execute" visibility="private">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Vue_op_execute_return" type="T_string" direction="return"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Vue_op_execute_template" name="template" visibility="private" type="T_string" value=""/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="C_Vue_op_execute_data" name="data" visibility="private" type="T_array" value=""/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D01_DepotBox_Cnx" name="" client="C_DepotBox" supplier="C_ConnexionBdd"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D02_DepotDevis_Cnx" name="" client="C_DepotDevis" supplier="C_ConnexionBdd"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D03_DepotObjet_Cnx" name="" client="C_DepotObjet" supplier="C_ConnexionBdd"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D04_Service_Erreur" name="" client="C_ServiceConfigurateur" supplier="C_ErreurValidation"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D05_CtrlConf_Jeton" name="" client="C_ControleurConfigurateur" supplier="C_JetonCsrf"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D06_CtrlDevis_Jeton" name="" client="C_ControleurDevis" supplier="C_JetonCsrf"/>
+      <packagedElement xmi:type="uml:Association" xmi:id="A01_Devis_Reco" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A01_Devis_Reco_A" name="" type="C_Devis" multiplicity="1" aggregation="composite" isNavigable="true" changeability="changeable"/>
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A01_Devis_Reco_B" name="" visibility="private" type="C_Recommandation" multiplicity="0..1" aggregation="none" isNavigable="true" changeability="changeable"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A02_Devis_LigneDevis" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A02_Devis_LigneDevis_A" name="" type="C_Devis" multiplicity="1" aggregation="composite" isNavigable="true" changeability="changeable"/>
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A02_Devis_LigneDevis_B" name="" visibility="private" type="C_LigneDevis" multiplicity="1..*" aggregation="none" isNavigable="true" changeability="changeable"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A03_LigneDevis_Objet" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A03_LigneDevis_Objet_A" name="" type="C_LigneDevis" multiplicity="0..*" aggregation="none" isNavigable="true" changeability="changeable"/>
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A03_LigneDevis_Objet_B" name="" visibility="private" type="C_Objet" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A10_Reco_Box" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A10_Reco_Box_A" name="" type="C_Recommandation" multiplicity="0..*" aggregation="none" isNavigable="true" changeability="changeable"/>
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A10_Reco_Box_B" name="" visibility="private" type="C_Box" multiplicity="0..2" aggregation="none" isNavigable="true" changeability="changeable"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A04_Service_DepotBox" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A04_Service_DepotBox_A" name="" type="C_ServiceConfigurateur" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A04_Service_DepotBox_B" name="" visibility="private" type="C_DepotBox" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A05_Service_DepotDevis" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A05_Service_DepotDevis_A" name="" type="C_ServiceConfigurateur" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A05_Service_DepotDevis_B" name="" visibility="private" type="C_DepotDevis" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A06_Service_DepotObjet" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A06_Service_DepotObjet_A" name="" type="C_ServiceConfigurateur" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A06_Service_DepotObjet_B" name="" visibility="private" type="C_DepotObjet" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A07_CtrlConf_Service" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A07_CtrlConf_Service_A" name="" type="C_ControleurConfigurateur" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A07_CtrlConf_Service_B" name="" visibility="private" type="C_ServiceConfigurateur" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A08_CtrlDevis_Service" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A08_CtrlDevis_Service_A" name="" type="C_ControleurDevis" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A08_CtrlDevis_Service_B" name="" visibility="private" type="C_ServiceConfigurateur" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A09_Controleur_Vue" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A09_Controleur_Vue_A" name="" type="C_Controleur" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="A09_Controleur_Vue_B" name="" visibility="private" type="C_Vue" multiplicity="1" aggregation="none" isNavigable="true" changeability="changeable"/>
+      </packagedElement>
+      <xmi:Extension extender="umbrello">
+        <diagrams resolution="96">
+          <diagram xmi.id="DIAG_classes" name="Diagramme de classes - Configurateur" type="1" documentation="" backgroundcolor="#ffffff" usebackgroundcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" griddotcolor="#d3d3d3" linecolor="#990000" linewidth="0" textcolor="#000000" usefillcolor="1" usealignmentguides="1" showattribassocs="1" showatts="1" showattsig="1" showops="1" showopsig="1" showpackage="0" showpubliconly="0" showscope="1" showdocumentation="0" showstereotype="2" localid="-1" showgrid="0" snapgrid="0" snapcsgrid="0" snapx="25" snapy="25" zoom="123.592" canvasheight="2156" canvaswidth="1740" isopen="1">
+            <widgets>
+              <classwidget xmi.id="C_Box" localid="W0001" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="40" y="40" width="186" height="172" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_Recommandation" localid="W0002" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="336" y="40" width="223" height="172" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_Devis" localid="W0003" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="669" y="40" width="384" height="524" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_LigneDevis" localid="W0004" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1205.5" y="40" width="161" height="96" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_Objet" localid="W0005" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1514" y="40" width="186" height="284" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_ConnexionBdd" localid="W0006" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="765" y="694" width="210" height="140" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_DepotBox" localid="W0007" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="463" y="964" width="192" height="108" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_DepotDevis" localid="W0008" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="765" y="964" width="198" height="92" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_DepotObjet" localid="W0009" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1073" y="964" width="204" height="140" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_RuntimeException" localid="W0010" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1224" y="1234" width="124" height="76" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_ServiceConfigurateur" localid="W0011" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="392" y="1234" width="446" height="268" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_ErreurValidation" localid="W0012" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="948" y="1234" width="167" height="76" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_JetonCsrf" localid="W0013" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="854" y="1632" width="217" height="108" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_ControleurConfigurateur" localid="W0014" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="354" y="1632" width="390" height="124" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_ControleurDevis" localid="W0015" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1182" y="1632" width="204" height="92" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_Controleur" localid="W0016" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="434" y="1886" width="427" height="140" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0" drawascircle="0"/>
+              <classwidget xmi.id="C_Vue" localid="W0017" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="972" y="1886" width="334" height="92" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+            </widgets>
+            <messages/>
+            <associations>
+              <assocwidget xmi.id="A01_Devis_Reco" localid="L0101" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="510" widgetaid="C_Devis" widgetbid="C_Recommandation" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0102" localid="FL0102" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="652" y="193" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0103" localid="FL0103" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="562" y="159" width="26" height="20" isinstance="0" showstereotype="2" text="0..1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="669" starty="220.278"/>
+                  <endpoint endx="559" endy="173.458"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A02_Devis_LigneDevis" localid="L0104" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="510" widgetaid="C_Devis" widgetbid="C_LigneDevis" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0105" localid="FL0105" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1066" y="189" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0106" localid="FL0106" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1165" y="145" width="25" height="20" isinstance="0" showstereotype="2" text="1..*" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="1053" starty="205.322"/>
+                  <endpoint endx="1205.5" endy="128.534"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A03_LigneDevis_Objet" localid="L0107" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_LigneDevis" widgetbid="C_Objet" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0108" localid="FL0108" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1362" y="122" width="25" height="20" isinstance="0" showstereotype="2" text="0..*" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0109" localid="FL0109" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1489" y="149" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="1366.5" starty="111.573"/>
+                  <endpoint endx="1514" endy="154.766"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A10_Reco_Box" localid="L0110" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_Recommandation" widgetbid="C_Box" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0111" localid="FL0111" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="298" y="104" width="25" height="20" isinstance="0" showstereotype="2" text="0..*" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0112" localid="FL0112" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="232" y="104" width="26" height="20" isinstance="0" showstereotype="2" text="0..2" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="336" starty="126"/>
+                  <endpoint endx="226" endy="126"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="D01_DepotBox_Cnx" localid="L0113" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_DepotBox" widgetbid="C_ConnexionBdd" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <linepath layout="Direct">
+                  <startpoint startx="625.118" starty="964"/>
+                  <endpoint endx="784.291" endy="834"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="D02_DepotDevis_Cnx" localid="L0114" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_DepotDevis" widgetbid="C_ConnexionBdd" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <linepath layout="Direct">
+                  <startpoint startx="865.122" starty="964"/>
+                  <endpoint endx="868.293" endy="834"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="D03_DepotObjet_Cnx" localid="L0115" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_DepotObjet" widgetbid="C_ConnexionBdd" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <linepath layout="Direct">
+                  <startpoint startx="1095.93" starty="964"/>
+                  <endpoint endx="949.074" endy="834"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A04_Service_DepotBox" localid="L0116" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ServiceConfigurateur" widgetbid="C_DepotBox" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0117" localid="FL0117" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="596" y="1206" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0118" localid="FL0118" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="575" y="1076" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="593.56" starty="1234"/>
+                  <endpoint endx="567.64" endy="1072"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A05_Service_DepotDevis" localid="L0119" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ServiceConfigurateur" widgetbid="C_DepotDevis" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0120" localid="FL0120" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="727" y="1208" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0121" localid="FL0121" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="826" y="1066" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="708.201" starty="1234"/>
+                  <endpoint endx="832.006" endy="1056"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A06_Service_DepotObjet" localid="L0122" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ServiceConfigurateur" widgetbid="C_DepotObjet" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0123" localid="FL0123" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="851" y="1227" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0124" localid="FL0124" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1053" y="1106" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="838" starty="1235"/>
+                  <endpoint endx="1073" endy="1094.84"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="D04_Service_Erreur" localid="L0125" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_ServiceConfigurateur" widgetbid="C_ErreurValidation" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <linepath layout="Direct">
+                  <startpoint startx="838" starty="1316.6"/>
+                  <endpoint endx="948" endy="1291.25"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="G01_Erreur_Runtime" localid="L0126" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="500" widgetaid="C_ErreurValidation" widgetbid="C_RuntimeException" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <linepath layout="Direct">
+                  <startpoint startx="1115" starty="1272"/>
+                  <endpoint endx="1224" endy="1272"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A07_CtrlConf_Service" localid="L0127" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ControleurConfigurateur" widgetbid="C_ServiceConfigurateur" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0128" localid="FL0128" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="570" y="1609" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0129" localid="FL0129" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="589" y="1510" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="561.552" starty="1632"/>
+                  <endpoint endx="587.871" endy="1502"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A08_CtrlDevis_Service" localid="L0130" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ControleurDevis" widgetbid="C_ServiceConfigurateur" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0131" localid="FL0131" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1168" y="1604" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0132" localid="FL0132" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="851" y="1457" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="1184.73" starty="1632"/>
+                  <endpoint endx="838" endy="1471.33"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="D05_CtrlConf_Jeton" localid="L0133" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_ControleurConfigurateur" widgetbid="C_JetonCsrf" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <linepath layout="Direct">
+                  <startpoint startx="744" starty="1690.23"/>
+                  <endpoint endx="854" endy="1688.1"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="D06_CtrlDevis_Jeton" localid="L0134" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_ControleurDevis" widgetbid="C_JetonCsrf" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <linepath layout="Direct">
+                  <startpoint startx="1182" starty="1680.54"/>
+                  <endpoint endx="1071" endy="1683.3"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="G02_CtrlConf" localid="L0135" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="500" widgetaid="C_ControleurConfigurateur" widgetbid="C_Controleur" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <linepath layout="Direct">
+                  <startpoint startx="572.309" starty="1756"/>
+                  <endpoint endx="621.183" endy="1886"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="G03_CtrlDevis" localid="L0136" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="500" widgetaid="C_ControleurDevis" widgetbid="C_Controleur" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <linepath layout="Direct">
+                  <startpoint startx="1182" starty="1722.55"/>
+                  <endpoint endx="807.77" endy="1886"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A09_Controleur_Vue" localid="L0137" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_Controleur" widgetbid="C_Vue" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0138" localid="FL0138" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="871" y="1947" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0139" localid="FL0139" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="950" y="1943" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="861" starty="1945.57"/>
+                  <endpoint endx="972" endy="1940.15"/>
+                </linepath>
+              </assocwidget>
+            </associations>
+          </diagram>
+        </diagrams>
+      </xmi:Extension>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Model" xmi:id="Use_Case_View" name="Use Case View" stereotype="folder"/>
+    <packagedElement xmi:type="uml:Model" xmi:id="Component_View" name="Component View" stereotype="folder"/>
+    <packagedElement xmi:type="uml:Model" xmi:id="Deployment_View" name="Deployment View" stereotype="folder"/>
+    <packagedElement xmi:type="uml:Model" xmi:id="Entity_Relationship_Model" name="Entity Relationship Model" stereotype="folder"/>
+  </uml:Model>
+  <xmi:Extension extender="umbrello">
+    <docsettings viewid="DIAG_classes" documentation="Configurateur PHP - diagramme de classes" uniqueid="uCa2MJUzQkAhS"/>
+    <listview>
+      <listitem id="Views" type="800" open="1">
+        <listitem id="Component_View" type="821" open="1"/>
+        <listitem id="Deployment_View" type="827" open="1"/>
+        <listitem id="Entity_Relationship_Model" type="836" open="1"/>
+        <listitem id="Logical_View" type="801" open="1">
+          <listitem id="C_ConnexionBdd" type="813" open="0">
+            <listitem id="C_ConnexionBdd_op___construct" type="815" open="0"/>
+            <listitem id="C_ConnexionBdd_op_getConnection" type="815" open="0"/>
+            <listitem id="C_ConnexionBdd_instance" type="814" open="0"/>
+            <listitem id="C_ConnexionBdd_path" type="814" open="0"/>
+            <listitem id="C_ConnexionBdd_op_setPath" type="815" open="0"/>
+          </listitem>
+          <listitem id="C_Controleur" type="813" open="0">
+            <listitem id="C_Controleur_op_redirect" type="815" open="0"/>
+            <listitem id="C_Controleur_op_respondJson" type="815" open="0"/>
+            <listitem id="C_Controleur_op_showError" type="815" open="0"/>
+            <listitem id="C_Controleur_op_showView" type="815" open="0"/>
+          </listitem>
+          <listitem id="C_ControleurDevis" type="813" open="0">
+            <listitem id="C_ControleurDevis_FIELDS" type="814" open="0"/>
+            <listitem id="C_ControleurDevis_op_showSummary" type="815" open="0"/>
+            <listitem id="C_ControleurDevis_op_submit" type="815" open="0"/>
+          </listitem>
+          <listitem id="Datatypes" type="830" open="0">
+            <listitem id="T_opt_Box" type="829" open="0"/>
+            <listitem id="T_opt_Devis" type="829" open="0"/>
+            <listitem id="T_opt_int" type="829" open="0"/>
+            <listitem id="T_opt_Objet" type="829" open="0"/>
+            <listitem id="T_opt_PDO" type="829" open="0"/>
+            <listitem id="T_opt_Reco" type="829" open="0"/>
+            <listitem id="T_opt_string" type="829" open="0"/>
+            <listitem id="T_Box_tab" type="829" open="0"/>
+            <listitem id="T_DateTime" type="829" open="0"/>
+            <listitem id="T_Ligne_tab" type="829" open="0"/>
+            <listitem id="T_mixed" type="829" open="0"/>
+            <listitem id="T_never" type="829" open="0"/>
+            <listitem id="T_Objet_tab" type="829" open="0"/>
+            <listitem id="T_PDO" type="829" open="0"/>
+            <listitem id="T_string" type="829" open="0"/>
+            <listitem id="T_string_tab" type="829" open="0"/>
+          </listitem>
+          <listitem id="C_DepotBox" type="813" open="0">
+            <listitem id="C_DepotBox_op_findAll" type="815" open="0"/>
+            <listitem id="C_DepotBox_op_findById" type="815" open="0"/>
+            <listitem id="C_DepotBox_op_hydrate" type="815" open="0"/>
+            <listitem id="C_DepotBox_pdo" type="814" open="0"/>
+          </listitem>
+          <listitem id="C_DepotDevis" type="813" open="0">
+            <listitem id="C_DepotDevis_op_findById" type="815" open="0"/>
+            <listitem id="C_DepotDevis_pdo" type="814" open="0"/>
+            <listitem id="C_DepotDevis_op_save" type="815" open="0"/>
+          </listitem>
+          <listitem id="C_Devis" type="813" open="0">
+            <listitem id="C_Devis_op_addLine" type="815" open="0"/>
+            <listitem id="C_Devis_op_calculateEstimatedCost" type="815" open="0"/>
+            <listitem id="C_Devis_op_calculateRawVolume" type="815" open="0"/>
+            <listitem id="C_Devis_op_calculateTotalVolume" type="815" open="0"/>
+            <listitem id="C_Devis_coefficient" type="814" open="0"/>
+            <listitem id="C_Devis_createdAt" type="814" open="0"/>
+            <listitem id="C_Devis_durationMonths" type="814" open="0"/>
+            <listitem id="C_Devis_email" type="814" open="0"/>
+            <listitem id="C_Devis_firstName" type="814" open="0"/>
+            <listitem id="C_Devis_op_getCoefficient" type="815" open="0"/>
+            <listitem id="C_Devis_op_getCreatedAt" type="815" open="0"/>
+            <listitem id="C_Devis_op_getDurationMonths" type="815" open="0"/>
+            <listitem id="C_Devis_op_getEmail" type="815" open="0"/>
+            <listitem id="C_Devis_op_getFirstName" type="815" open="0"/>
+            <listitem id="C_Devis_op_getId" type="815" open="0"/>
+            <listitem id="C_Devis_op_getLastName" type="815" open="0"/>
+            <listitem id="C_Devis_op_getLines" type="815" open="0"/>
+            <listitem id="C_Devis_op_getPhone" type="815" open="0"/>
+            <listitem id="C_Devis_op_getRecommendation" type="815" open="0"/>
+            <listitem id="C_Devis_op_getStartDate" type="815" open="0"/>
+            <listitem id="C_Devis_op_getStatus" type="815" open="0"/>
+            <listitem id="C_Devis_id" type="814" open="0"/>
+            <listitem id="C_Devis_lastName" type="814" open="0"/>
+            <listitem id="C_Devis_phone" type="814" open="0"/>
+            <listitem id="C_Devis_op_setId" type="815" open="0"/>
+            <listitem id="C_Devis_op_setRecommendation" type="815" open="0"/>
+            <listitem id="C_Devis_startDate" type="814" open="0"/>
+            <listitem id="C_Devis_status" type="814" open="0"/>
+            <listitem id="C_Devis_STATUSES" type="814" open="0"/>
+            <listitem id="C_Devis_op_sumVolumes" type="815" open="0"/>
+          </listitem>
+          <listitem id="DIAG_classes" type="807" label="Diagramme de classes - Configurateur" open="0"/>
+          <listitem id="C_JetonCsrf" type="813" open="0">
+            <listitem id="C_JetonCsrf_op_generate" type="815" open="0"/>
+            <listitem id="C_JetonCsrf_KEY" type="814" open="0"/>
+            <listitem id="C_JetonCsrf_op_startSession" type="815" open="0"/>
+            <listitem id="C_JetonCsrf_op_verify" type="815" open="0"/>
+          </listitem>
+          <listitem id="C_LigneDevis" type="813" open="0">
+            <listitem id="C_LigneDevis_op_addQuantity" type="815" open="0"/>
+            <listitem id="C_LigneDevis_op_calculateVolume" type="815" open="0"/>
+            <listitem id="C_LigneDevis_op_getItem" type="815" open="0"/>
+            <listitem id="C_LigneDevis_op_getQuantity" type="815" open="0"/>
+            <listitem id="C_LigneDevis_quantity" type="814" open="0"/>
+          </listitem>
+          <listitem id="C_Recommandation" type="813" open="0">
+            <listitem id="C_Recommandation_op_calculateCapacity" type="815" open="0"/>
+            <listitem id="C_Recommandation_op_calculateFillRate" type="815" open="0"/>
+            <listitem id="C_Recommandation_op_calculateMonthlyPrice" type="815" open="0"/>
+            <listitem id="C_Recommandation_op_getBoxes" type="815" open="0"/>
+            <listitem id="C_Recommandation_op_getVolume" type="815" open="0"/>
+            <listitem id="C_Recommandation_op_group" type="815" open="0"/>
+            <listitem id="C_Recommandation_op_isDirectContact" type="815" open="0"/>
+            <listitem id="C_Recommandation_volume" type="814" open="0"/>
+          </listitem>
+          <listitem id="C_ServiceConfigurateur" type="813" open="0">
+            <listitem id="C_ServiceConfigurateur_op_addItems" type="815" open="0"/>
+            <listitem id="C_ServiceConfigurateur_op_checkText" type="815" open="0"/>
+            <listitem id="C_ServiceConfigurateur_coefficient" type="814" open="0"/>
+            <listitem id="C_ServiceConfigurateur_op_createQuote" type="815" open="0"/>
+            <listitem id="C_ServiceConfigurateur_op_emptyQuote" type="815" open="0"/>
+            <listitem id="C_ServiceConfigurateur_op_estimate" type="815" open="0"/>
+            <listitem id="C_ServiceConfigurateur_op_findQuote" type="815" open="0"/>
+            <listitem id="C_ServiceConfigurateur_op_findTooSmallBox" type="815" open="0"/>
+            <listitem id="C_ServiceConfigurateur_op_getCoefficient" type="815" open="0"/>
+            <listitem id="C_ServiceConfigurateur_op_listBoxes" type="815" open="0"/>
+            <listitem id="C_ServiceConfigurateur_op_listItemsByRoom" type="815" open="0"/>
+            <listitem id="C_ServiceConfigurateur_MAX_DURATION_MONTHS" type="814" open="0"/>
+            <listitem id="C_ServiceConfigurateur_MAX_QUANTITY" type="814" open="0"/>
+            <listitem id="C_ServiceConfigurateur_op_recommend" type="815" open="0"/>
+          </listitem>
+          <listitem id="C_Vue" type="813" open="0">
+            <listitem id="C_Vue_op_execute" type="815" open="0"/>
+            <listitem id="C_Vue_op_render" type="815" open="0"/>
+            <listitem id="C_Vue_templatesPath" type="814" open="0"/>
+          </listitem>
+        </listitem>
+        <listitem id="Use_Case_View" type="802" open="1"/>
+      </listitem>
+    </listview>
+    <codegeneration>
+      <codegenerator language="PHP5"/>
+    </codegeneration>
+  </xmi:Extension>
+</xmi:XMI>
