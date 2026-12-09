@@ -1,0 +1,22 @@
+@use "../abstracts/index" as v;
+
+::selection {
+  background-color: var(--accend);
+  color: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: v.$font-primary;
+  overflow-x: hidden;
+}
+
+a,
+button {
+  text-decoration: none;
+  color: inherit;
+  background: none;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}

@@ -1,0 +1,32 @@
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --accend: #23452F;
+  --bg: #ffffff;
+  --text: #080808;
+  --muted: rgba(255, 255, 255, 0.45);
+  --border: #DDDDDD;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+// Typo
+$font-primary: "Poppins", sans-serif;
+
+// Padding
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+
+// Transition
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+
+// breakpoints
+$breakpoints: (
+  xl: 1100px,
+  lg: 1024px,
+  md: 768px,
+  sm: 576px,
+);
