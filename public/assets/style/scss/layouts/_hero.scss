@@ -1,0 +1,45 @@
+@use "../abstracts/index" as v;
+@use "../mixins/index" as m;
+
+.l-hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: v.$spacing-lg;
+  justify-content: space-between;
+  @include m.respond-to(lg) {
+    padding: v.$spacing-xl;
+  }
+}
+
+.hero {
+  &__content {
+    flex: 1;
+    max-width: 600px;
+  }
+
+  &__sub--title {
+    color: var(--accend);
+    font-size: v.$spacing-md;
+  }
+
+  &__title {
+    font-size: v.$spacing-lg;
+  }
+
+  &__sentance {
+    font-size: 13px;
+  }
+
+  &__img {
+    display: none;
+    @include m.respond-to(lg) {
+      display: block;
+      width: 100%;
+      max-width: 650px;
+      max-height: 390px;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+}

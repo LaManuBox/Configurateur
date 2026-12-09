@@ -1,0 +1,45 @@
+@use "../abstracts/index" as v;
+
+.bouton {
+  &--principal {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: v.$spacing-md v.$spacing-lg;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    background-color: var(--accend);
+    color: var(--bg);
+    font-family: v.$font-primary;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--bg);
+      color: var(--accend);
+      box-shadow: var(--gradient);
+    }
+  }
+
+  &--secondaire {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: v.$spacing-sm v.$spacing-lg;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: v.$font-primary;
+    font-size: v.$spacing-md;
+    transition: border-color 0.3s;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--accend);
+      outline: 2px solid var(--accend);
+      outline-offset: -2px;
+      box-shadow: var(--gradient);
+    }
+  }
+}

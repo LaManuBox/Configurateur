@@ -67,5 +67,84 @@ button {
     transform: translateY(0);
   }
 }
+.l-hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 2rem;
+  justify-content: space-between;
+}
+@media screen and (min-width: 1024px) {
+  .l-hero {
+    padding: 3rem;
+  }
+}
+
+.hero__content {
+  flex: 1;
+  max-width: 600px;
+}
+.hero__sub--title {
+  color: var(--accend);
+  font-size: 1rem;
+}
+.hero__title {
+  font-size: 2rem;
+}
+.hero__sentance {
+  font-size: 13px;
+}
+.hero__img {
+  display: none;
+}
+@media screen and (min-width: 1024px) {
+  .hero__img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    max-height: 390px;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+.bouton--principal {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  background-color: var(--accend);
+  color: var(--bg);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.bouton--principal:hover {
+  background-color: var(--bg);
+  color: var(--accend);
+  box-shadow: var(--gradient);
+}
+.bouton--secondaire {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem 2rem;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+  cursor: pointer;
+}
+.bouton--secondaire:hover {
+  border-color: var(--accend);
+  outline: 2px solid var(--accend);
+  outline-offset: -2px;
+  box-shadow: var(--gradient);
+}
 
 /*# sourceMappingURL=style.css.map */

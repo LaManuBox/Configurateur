@@ -41,12 +41,12 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
 <?php endif; ?>
 
 <section class="hero l-hero">
-    <div>
+    <div class="hero__content">
         <p class="hero__sub--title">Guide des tailles de box</p>
         <h1 class="hero__title">Quelle taille de box choisir ? Notre calculateur de volume</h1>
-        <p class="hero__content">Ajoutez vos meubles et vos cartons : le calcul indique le volume à stocker et la taille de box ou de garde-meuble adaptée parmi nos 3 tailles, de 9 à 20 m³, en vérifiant que chaque meuble y entre vraiment. Nos box démarrent à 80 € par mois, assurance incluse.</p>
+        <p class="hero__sentance">Ajoutez vos meubles et vos cartons : le calcul indique le volume à stocker et la taille de box ou de garde-meuble adaptée parmi nos 3 tailles, de 9 à 20 m³, en vérifiant que chaque meuble y entre vraiment. Nos box démarrent à 80 € par mois, assurance incluse.</p>
     </div>
-    <img src="assets/img/montage.webp" alt="Illustration 3D d'objets stockés">
+    <img class="hero__img" src="assets/img/montage.webp" alt="Illustration 3D d'objets stockés">
 </section>
 
 <form class="configurateur" method="post" action="?page=devis" id="configurateur" data-url-calcul="?page=calcul">
@@ -117,10 +117,10 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                         <?php if (($quantities[$id] ?? 0) > 0): ?>
                             <li class="panier__ligne">
                                 <span class="panier__nom"><?= e($name) ?></span>
-                                <?= $button("retirer-$id", 'resultat', '−', "Retirer : $name") ?>
+                                <?= $button("retirer-$id", 'resultat', '-', "Retirer : $name") ?>
                                 <span class="panier__quantite"><?= $quantities[$id] ?></span>
                                 <?= $button("ajouter-$id", 'resultat', '+', "Ajouter : $name") ?>
-                                <?= $button("supprimer-$id", 'resultat', '×', "Supprimer : $name") ?>
+                                <?= $button("supprimer-$id", 'resultat', 'x', "Supprimer : $name") ?>
                             </li>
                         <?php endif; ?>
                     <?php endforeach; ?>
@@ -143,7 +143,7 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                     <strong>
                         <?php foreach ($recommendation->group() as $i => $group): ?>
                             <?= $i > 0 ? '+' : '' ?>
-                            <?= $group['quantity'] > 1 ? $group['quantity'] . ' ×' : '' ?>
+                            <?= $group['quantity'] > 1 ? $group['quantity'] . ' x ' : '' ?>
                             <?= e($group['box']->getName()) ?>
                         <?php endforeach; ?>
                     </strong>
@@ -159,7 +159,7 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
             <?php if ($itemCount > 0 && !$recommendation->isDirectContact()): ?>
                 <p class="recommandation__prix"><?= price($recommendation->calculateMonthlyPrice()) ?> par mois</p>
             <?php endif; ?>
-            <button class="bouton bouton--principal" type="submit">Réserver mon box</button>
+            <button class="bouton bouton--primary" type="submit">Réserver mon box</button>
             <a class="recommandation__lien" href="#">Voir ce box</a> <!-- lien à définir -->
             <?php if ($itemCount > 0 && $tooSmallBox !== null): ?>
                 <p class="recommandation__raison">
@@ -170,7 +170,7 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                 <p class="recommandation__raison">Votre volume dépasse la plus grande box : il en faut deux.</p>
             <?php endif; ?>
             <p class="recommandation__note">
-                <small>Volume des objets × <?= number_format($coefficient, 2, ',', '') ?> pour tenir compte des vides entre les objets.</small>
+                <small>Volume des objets x <?= number_format($coefficient, 2, ',', '') ?> pour tenir compte des vides entre les objets.</small>
             </p>
         </aside>
     </section>
