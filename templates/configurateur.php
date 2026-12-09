@@ -72,12 +72,12 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
     </section>
 
     <fieldset>
-        <legend>Objet sur mesure</legend>
-        <label>Nom <input type="text" name="Votre objet" maxlength="100" required value="<?= e($value('Votre objet')) ?>"></label><br>
-        <label>Longueur (cm) <input type="number" name="Longueur" maxlength="3" required value="<?= e($value('Longueur')) ?>"></label><br>
-        <label>Largeur (cm) <input type="number" name="Largeur" maxlength="3" required value="<?= e($value('Largeur')) ?>"></label><br>
-        <label>Hauteur (cm) <input type="number" name="Hauteur" maxlength="3" required value="<?= e($value('Hauteur')) ?>"></label><br>
-        <label>Quantité<input type="number" name="Quantité" maxlength="" required value="<?= e($value('Quantité')) ?>"></label><br>
+        <legend>Vos coordonnées</legend>
+        <label>Nom <input type="text" name="nom" maxlength="100" required value="<?= e($value('nom')) ?>"></label><br>
+        <label>Prénom <input type="text" name="prenom" maxlength="100" required value="<?= e($value('prenom')) ?>"></label><br>
+        <label>E-mail <input type="email" name="email" maxlength="100" required value="<?= e($value('email')) ?>"></label><br>
+        <label>Téléphone <input type="tel" name="telephone" maxlength="20" required value="<?= e($value('telephone')) ?>"></label><br>
+        <label>Date de début <input type="date" name="date_debut" required value="<?= e($value('date_debut')) ?>"></label><br>
         <label>Durée estimée (mois) <input type="number" name="duree_mois" min="1" max="36" required value="<?= e($value('duree_mois')) ?>"></label>
     </fieldset>
 
