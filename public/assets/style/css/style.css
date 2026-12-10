@@ -108,6 +108,14 @@ button {
   }
 }
 
+.rooms {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  margin-top: 1rem;
+  gap: 0.5rem;
+}
+
 .bouton--primary {
   display: inline-flex;
   justify-content: center;
@@ -163,6 +171,14 @@ button {
   flex-direction: column;
   gap: 16px;
   flex-wrap: nowrap;
+  background-color: var(--bg-card);
+  border-radius: 40px;
+  padding: 2rem;
+}
+@media screen and (min-width: 1024px) {
+  .configurateur__section {
+    flex-direction: row;
+  }
 }
 .configurateur__render {
   background-color: var(--bg);
@@ -172,18 +188,18 @@ button {
 }
 @media screen and (min-width: 1024px) {
   .configurateur__render {
-    width: 50%;
+    width: 100%;
   }
 }
 .configurateur__canva {
   width: 100%;
   height: auto;
 }
-
-.configurateur__section {
-  background-color: var(--bg-card);
-  border-radius: 40px;
-  padding: 2rem;
+.configurateur__layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .room {
@@ -199,7 +215,10 @@ button {
   font-size: 1rem;
 }
 .room__entete {
-  display: list-item;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
   cursor: pointer;
 }
 .room__objets {
@@ -207,6 +226,14 @@ button {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+@media screen and (min-width: 1024px) {
+  .room__objets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 1rem;
+  }
 }
 
 .recommandation {

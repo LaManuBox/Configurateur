@@ -1,0 +1,10 @@
+@use "../abstracts/index" as v;
+@use "../mixins/index" as m;
+
+.rooms{
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-top: v.$spacing-md;
+    gap: v.$spacing-sm;
+}
