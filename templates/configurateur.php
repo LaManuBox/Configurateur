@@ -61,7 +61,7 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
     <section class="configurateur__section configurateur__section--objets">
         <h2 class="configurateur__titre">Choisissez vos objets</h2>
         <?php foreach ($rooms as $room => $items): ?>
-            <details class="room" open>
+            <details class="room">
                 <summary class="room__entete">
                     <h3 class="room__title"><?= e($room) ?></h3>
                 </summary>
@@ -89,24 +89,30 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
         <?php endforeach; ?>
     </section>
 
-    <fieldset class="coordonnees">
-        <legend class="coordonnees__legende">Vos coordonnées</legend>
-        <label class="coordonnees__champ">Nom <input class="coordonnees__saisie" type="text" name="nom" maxlength="100" required value="<?= e($value('nom')) ?>"></label><br>
-        <label class="coordonnees__champ">Prénom <input class="coordonnees__saisie" type="text" name="prenom" maxlength="100" required value="<?= e($value('prenom')) ?>"></label><br>
-        <label class="coordonnees__champ">E-mail <input class="coordonnees__saisie" type="email" name="email" maxlength="100" required value="<?= e($value('email')) ?>"></label><br>
-        <label class="coordonnees__champ">Téléphone <input class="coordonnees__saisie" type="tel" name="telephone" maxlength="20" required value="<?= e($value('telephone')) ?>"></label><br>
-        <label class="coordonnees__champ">Date de début <input class="coordonnees__saisie" type="date" name="date_debut" required value="<?= e($value('date_debut')) ?>"></label><br>
-        <label class="coordonnees__champ">Durée estimée (mois) <input class="coordonnees__saisie" type="number" name="duree_mois" min="1" max="36" required value="<?= e($value('duree_mois')) ?>"></label>
+    <fieldset class="form">
+        <legend class="form__legende">Vos coordonnées</legend>
+        <p class="form__description">Ajoutez votre objet ! Mesurez-le.</p>
+        <div class="form__layout">
+            <label class="form__champ">Nom <input class="form__input" type="text" name="nom" maxlength="100" required value="<?= e($value('nom')) ?>"></label>
+            <label class="form__champ">Prénom <input class="form__input" type="text" name="prenom" maxlength="100" required value="<?= e($value('prenom')) ?>"></label>
+            <label class="form__champ">E-mail <input class="form__input" type="email" name="email" maxlength="100" required value="<?= e($value('email')) ?>"></label>
+            <label class="form__champ">Téléphone <input class="form__input" type="tel" name="telephone" maxlength="20" required value="<?= e($value('telephone')) ?>"></label>
+            <label class="form__champ">Date de début <input class="form__input" type="date" name="date_debut" required value="<?= e($value('date_debut')) ?>"></label>
+            <label class="form__champ">Durée estimée (mois) <input class="form__input" type="number" name="duree_mois" min="1" max="36" required value="<?= e($value('duree_mois')) ?>"></label>
+            <div class="form__row">
+                <input id="champ-valide" class="form__checkbox" type="checkbox">
+                <label for="champ-valide" class="form__champ">Valide</label>
+            </div>
+        </div>
     </fieldset>
 
     <section class="configurateur__section configurateur__section--resultat" id="resultat">
-        <h2 class="configurateur__titre">Votre volume et le box adapté</h2>
-
         <div class="panier">
-            <div class="panier__entete">
-                <h3 class="panier__titre">Votre liste</h3>
-                <span class="panier__compteur"><?= $plural($itemCount) ?></span>
-                <button class="bouton bouton--secondaire" type="button">Partager</button> <!-- à brancher plus tard -->
+            <div class="panier__hero">
+                <div class="panier__layout">
+                    <h3 class="panier__titre">Votre liste</h3>
+                    <span class="panier__compteur"><?= $plural($itemCount) ?></span>
+                </div>
                 <?= $button('effacer', 'resultat', 'Tout effacer', 'Tout effacer') ?>
             </div>
             <ul class="panier__liste">
@@ -115,12 +121,13 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                         <?php $id = $item->getId();
                         $name = $item->getName(); ?>
                         <?php if (($quantities[$id] ?? 0) > 0): ?>
-                            <li class="panier__ligne">
-                                <span class="panier__nom"><?= e($name) ?></span>
-                                <?= $button("retirer-$id", 'resultat', '-', "Retirer : $name") ?>
-                                <span class="panier__quantite"><?= $quantities[$id] ?></span>
-                                <?= $button("ajouter-$id", 'resultat', '+', "Ajouter : $name") ?>
-                                <!-- <?= $button("supprimer-$id", 'resultat', 'x', "Supprimer : $name") ?> -->
+                            <li class="objet">
+                                <span class="objet__nom"><?= e($name) ?></span>
+                                <div class="objet__quantite">
+                                    <?= $button("retirer-$id", 'resultat', '-', "Retirer : $name") ?>
+                                    <span class="objet__compteur"><?= $quantities[$id] ?></span>
+                                    <?= $button("ajouter-$id", 'resultat', '+', "Ajouter : $name") ?>
+                                </div>
                             </li>
                         <?php endif; ?>
                     <?php endforeach; ?>
@@ -143,17 +150,17 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                     <p class="recommandation__box">
                         <strong>
                             <?php foreach ($recommendation->group() as $i => $group): ?>
-                            <?= $i > 0 ? '+' : '' ?>
-                            <?= $group['quantity'] > 1 ? $group['quantity'] . ' x ' : '' ?>
-                            <?= e($group['box']->getName()) ?>
+                                <?= $i > 0 ? '+' : '' ?>
+                                <?= $group['quantity'] > 1 ? $group['quantity'] . ' x ' : '' ?>
+                                <?= e($group['box']->getName()) ?>
                             <?php endforeach; ?>
                         </strong>
                         <small class="recommandation__capacite"><?= volume($recommendation->calculateCapacity()) ?></small>
                     </p>
                     <?php if ($itemCount > 0 && !$recommendation->isDirectContact()): ?>
                         <p class="recommandation__prix"><strong class="recommandation__montant"><?= price($recommendation->calculateMonthlyPrice()) ?></strong> /mois</p>
-                        <?php endif; ?>
-                    </div>
+                    <?php endif; ?>
+                </div>
             <?php endif; ?>
             <p class="recommandation__resume">
                 <?= $plural($itemCount) ?> -
@@ -166,11 +173,11 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                     Pourquoi pas plus petit ? La <?= e($tooSmallBox->getName()) ?> ne suffit pas :
                     il faut <?= volume($recommendation->getVolume()) ?>.
                 </p>
-                <?php elseif (count($recommendation->getBoxes()) > 1): ?>
-                    <p class="recommandation__raison">Votre volume dépasse la plus grande box : il en faut deux.</p>
-                    <?php endif; ?>
-                    <button class="bouton bouton--primary" type="submit">Réserver mon box</button>
-                    <p class="recommandation__note">
+            <?php elseif (count($recommendation->getBoxes()) > 1): ?>
+                <p class="recommandation__raison">Votre volume dépasse la plus grande box : il en faut deux.</p>
+            <?php endif; ?>
+            <button class="bouton bouton--primary" type="submit">Réserver mon box</button>
+            <p class="recommandation__note">
                 <small>Volume des objets x <?= number_format($coefficient, 2, ',', '') ?> pour tenir compte des vides entre les objets.</small>
             </p>
         </aside>

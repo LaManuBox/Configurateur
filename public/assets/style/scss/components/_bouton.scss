@@ -12,7 +12,7 @@
     color: var(--bg);
     font-family: v.$font-primary;
     font-size: 0.85rem;
-    transition: all 0.3s ease;
+    transition: all v.$transition-fast;
     cursor: pointer;
 
     &:hover {
@@ -21,7 +21,7 @@
       border-color: var(--accend);
       outline: 1px solid var(--accend);
       outline-offset: -1px;
-      box-shadow: var(--gradient);
+      box-shadow: 0 0 10px 0 var(--shadow);
     }
   }
 
@@ -35,14 +35,14 @@
     color: var(--text);
     font-family: v.$font-primary;
     font-size: v.$spacing-md;
-    transition: border-color 0.3s;
+    transition: border-color v.$transition-fast;
     cursor: pointer;
 
     &:hover {
       border-color: var(--accend);
       outline: 2px solid var(--accend);
       outline-offset: -2px;
-      box-shadow: var(--gradient);
+      box-shadow: 0 0 10px 0 var(--shadow);
     }
   }
 }

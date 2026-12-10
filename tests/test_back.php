@@ -176,9 +176,9 @@ $controller = new ControleurConfigurateur($view, $service);
 
 $html = $page(fn () => $controller->show(['<script>alert(1)</script>'], ['nom' => '"><b>x</b>']));
 verify('la page contient le formulaire et le jeton', str_contains($html, 'name="jeton" value="' . $token . '"'));
-verify('la page liste les 21 objets dans 6 pièces', substr_count($html, 'class="objet"') === 21 && substr_count($html, 'class="piece"') === 6);
+verify('la page liste les 21 objets dans 6 pièces', substr_count($html, 'class="objet"') === 21 && substr_count($html, 'class="room"') === 6);
 verify('chaque objet porte son volume', str_contains($html, 'data-volume="1.6065"'));
-verify('sans objet : 0 objet et pas de box', str_contains($html, '0 objet ·') && str_contains($html, 'Ajoutez des objets'));
+verify('sans objet : 0 objet et pas de box', str_contains($html, '0 objet -') && str_contains($html, 'Ajoutez des objets'));
 verify('les messages sont échappés (pas de XSS)', !str_contains($html, '<script>alert') && str_contains($html, '&lt;script&gt;'));
 verify('la saisie est échappée', !str_contains($html, '"><b>x</b>'));
 

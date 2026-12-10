@@ -25,11 +25,12 @@
   border-radius: 20px;
   padding: 20px;
   &__title {
+    display: inline;
     font-size: v.$spacing-md;
   }
   &__entete {
-    display: flex;
-    flex-direction: row;
+    display: list-item;
+    cursor: pointer;
   }
   &__objets {
     margin-top: v.$spacing-md;

@@ -1,0 +1,55 @@
+@use "../abstracts/index" as v;
+@use "../mixins/index" as m;
+
+.panier {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: v.$spacing-sm;
+  &__liste {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: v.$spacing-sm;
+  }
+  &__hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  &__layout {
+    display: flex;
+    align-items: end;
+    gap: v.$spacing-sm;
+  }
+}
+.bouton--effacer:hover {
+  color: red;
+  cursor: pointer;
+  transition: color v.$transition-fast;
+}
+
+.bouton--retirer {
+  background-color: var(--accend);
+  color: var(--bg);
+  font-weight: bolder;
+  border: none;
+  border-radius: 50%;
+  padding: 10px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.bouton--ajouter {
+  background-color: var(--accend);
+  color: var(--bg);
+  font-weight: bolder;
+  border: none;
+  border-radius: 50%;
+  padding: 10px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
