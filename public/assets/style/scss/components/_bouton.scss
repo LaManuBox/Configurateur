@@ -1,11 +1,11 @@
 @use "../abstracts/index" as v;
 
 .bouton {
-  &--principal {
+  &--primary {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    padding: v.$spacing-md v.$spacing-lg;
+    padding: v.$spacing-sm v.$spacing-lg;
     border-radius: 50px;
     border: 2px solid transparent;
     background-color: var(--accend);
@@ -18,6 +18,9 @@
     &:hover {
       background-color: var(--bg);
       color: var(--accend);
+      border-color: var(--accend);
+      outline: 1px solid var(--accend);
+      outline-offset: -1px;
       box-shadow: var(--gradient);
     }
   }

@@ -1,12 +1,12 @@
-:root,
-:root[data-theme=dark] {
+:root {
   color-scheme: dark;
-  --accend: #23452F;
+  --accend: #23452f;
   --bg: #ffffff;
   --text: #080808;
   --muted: rgba(255, 255, 255, 0.45);
-  --border: #DDDDDD;
-  --shadow: rgba(0, 0, 0, 0.4);
+  --border: #dddddd;
+  --bg-card: rgba(217, 217, 217, 0.35);
+  --shadow: rgba(52, 52, 52, 0.1);
 }
 
 /* RESET */
@@ -76,7 +76,7 @@ button {
 }
 @media screen and (min-width: 1024px) {
   .l-hero {
-    padding: 3rem;
+    padding: 5vh 20vh;
   }
 }
 
@@ -108,11 +108,11 @@ button {
   }
 }
 
-.bouton--principal {
+.bouton--primary {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  padding: 1rem 2rem;
+  padding: 0.5rem 2rem;
   border-radius: 50px;
   border: 2px solid transparent;
   background-color: var(--accend);
@@ -122,9 +122,12 @@ button {
   transition: all 0.3s ease;
   cursor: pointer;
 }
-.bouton--principal:hover {
+.bouton--primary:hover {
   background-color: var(--bg);
   color: var(--accend);
+  border-color: var(--accend);
+  outline: 1px solid var(--accend);
+  outline-offset: -1px;
   box-shadow: var(--gradient);
 }
 .bouton--secondaire {
@@ -145,6 +148,147 @@ button {
   outline: 2px solid var(--accend);
   outline-offset: -2px;
   box-shadow: var(--gradient);
+}
+
+.configurateur {
+  background-color: var(--bg-card);
+  border-radius: 40px;
+  padding: 2rem;
+  margin: 0 2vh;
+}
+@media screen and (min-width: 1024px) {
+  .configurateur {
+    margin: 0 20vh;
+  }
+}
+.configurateur__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+.room {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+}
+.room__title {
+  font-size: 1rem;
+}
+.room__entete {
+  display: flex;
+  flex-direction: row;
+}
+.room__objets {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.objet {
+  background: var(--bg);
+  padding: 0.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.objet__infos {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.objet__quantite {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+}
+.objet__quantite button {
+  background-color: var(--accend);
+  color: var(--bg);
+  font-weight: bolder;
+  border: none;
+  border-radius: 50%;
+  padding: 10px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.recommandation {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  background-color: var(--bg);
+  border-radius: 20px;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 10px 0 var(--shadow);
+}
+.recommandation__title {
+  font-weight: bold;
+  font-size: 1rem;
+}
+.recommandation__layout {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.recommandation__box {
+  color: var(--accend);
+  font-weight: bold;
+  font-size: 2rem;
+}
+.recommandation__capacite {
+  color: var(--text);
+  font-weight: 400;
+  font-size: 14px;
+}
+.recommandation__prix {
+  font-weight: 400;
+  font-size: 14px;
+}
+.recommandation__montant {
+  color: var(--accend);
+  font-weight: bold;
+  font-size: 1rem;
+}
+.recommandation__jauge {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 1rem;
+  border: none;
+  overflow: hidden;
+  background-color: var(--border);
+  box-shadow: inset 0 0px 10px var(--shadow);
+}
+.recommandation__jauge::-webkit-progress-bar {
+  background-color: var(--border);
+  border-radius: 1rem;
+}
+.recommandation__jauge::-webkit-progress-value {
+  background: var(--accend);
+  border-radius: 1rem;
+  transition: width 0.4s ease;
+}
+.recommandation__jauge::-moz-progress-bar {
+  background: var(--accend);
+  border-radius: 1rem;
+  transition: width 0.4s ease;
 }
 
 /*# sourceMappingURL=style.css.map */

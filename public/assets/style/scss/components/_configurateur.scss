@@ -1,0 +1,74 @@
+@use "../abstracts/index" as v;
+@use "../mixins/index" as m;
+
+.configurateur {
+  background-color: var(--bg-card);
+  border-radius: 40px;
+  padding: v.$spacing-lg;
+  margin: 0 2vh;
+  @include m.respond-to(lg) {
+    margin: 0 20vh;
+  }
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex-wrap: nowrap;
+  }
+}
+
+.room {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  &__title {
+    font-size: v.$spacing-md;
+  }
+  &__entete {
+    display: flex;
+    flex-direction: row;
+  }
+  &__objets {
+    margin-top: v.$spacing-md;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.objet {
+  background: var(--bg);
+  padding: v.$spacing-sm;
+  border-radius: v.$spacing-md;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  &__infos {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  &__quantite {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+  }
+  &__quantite button {
+    background-color: var(--accend);
+    color: var(--bg);
+    font-weight: bolder;
+    border: none;
+    border-radius: 50%;
+    padding: 10px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+  }
+}

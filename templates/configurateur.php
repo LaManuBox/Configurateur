@@ -52,20 +52,20 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
 <form class="configurateur" method="post" action="?page=devis" id="configurateur" data-url-calcul="?page=calcul">
     <input class="configurateur__jeton" type="hidden" name="jeton" value="<?= e($token) ?>">
     <!-- Premier bouton du formulaire : la touche Entrée envoie la demande de devis, pas un « − ». -->
-    <button class="bouton bouton--envoyer" type="submit" hidden>Envoyer ma demande</button>
+    <button class="bouton bouton--primary" type="submit" hidden>Réserver mon box</button>
 
     <?php foreach ($quantities as $id => $count): ?>
         <input type="hidden" name="objets[<?= $id ?>]" value="<?= $count ?>">
     <?php endforeach; ?>
 
     <section class="configurateur__section configurateur__section--objets">
-        <h2 class="configurateur__titre">1. Choisissez vos objets</h2>
+        <h2 class="configurateur__titre">Choisissez vos objets</h2>
         <?php foreach ($rooms as $room => $items): ?>
-            <details class="piece" open>
-                <summary class="piece__entete">
-                    <h3 class="piece__titre"><?= e($room) ?></h3>
+            <details class="room" open>
+                <summary class="room__entete">
+                    <h3 class="room__title"><?= e($room) ?></h3>
                 </summary>
-                <div class="piece__objets">
+                <div class="room__objets">
                     <?php foreach ($items as $item): ?>
                         <?php $id = $item->getId();
                         $name = $item->getName(); ?>
@@ -74,11 +74,11 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                             <div class="objet__infos">
                                 <strong class="objet__nom"><?= e($name) ?></strong>
                                 <small class="objet__dimensions">
-                                    <?= $item->getLength() ?> × <?= $item->getWidth() ?> × <?= $item->getHeight() ?> cm
+                                    <?= $item->getLength() ?> x <?= $item->getWidth() ?> x <?= $item->getHeight() ?> cm
                                 </small>
                             </div>
                             <div class="objet__quantite">
-                                <?= $button("retirer-$id", "objet-$id", '−', "Retirer : $name") ?>
+                                <?= $button("retirer-$id", "objet-$id", '-', "Retirer : $name") ?>
                                 <span class="objet__compteur"><?= $quantities[$id] ?? 0 ?></span>
                                 <?= $button("ajouter-$id", "objet-$id", '+', "Ajouter : $name") ?>
                             </div>
@@ -120,7 +120,7 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                                 <?= $button("retirer-$id", 'resultat', '-', "Retirer : $name") ?>
                                 <span class="panier__quantite"><?= $quantities[$id] ?></span>
                                 <?= $button("ajouter-$id", 'resultat', '+', "Ajouter : $name") ?>
-                                <?= $button("supprimer-$id", 'resultat', 'x', "Supprimer : $name") ?>
+                                <!-- <?= $button("supprimer-$id", 'resultat', 'x', "Supprimer : $name") ?> -->
                             </li>
                         <?php endif; ?>
                     <?php endforeach; ?>
@@ -131,7 +131,7 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
         <!-- Emplacement de la vue 3D (Three.js, plus tard). -->
 
         <aside class="recommandation">
-            <p class="recommandation__titre">Notre recommandation</p>
+            <p class="recommandation__title">Notre recommandation</p>
             <?php if ($recommendation->isDirectContact()): ?>
                 <p class="recommandation__box"><strong>Contact direct</strong></p>
                 <p class="recommandation__texte">Votre volume dépasse ce que deux box peuvent contenir : notre équipe vous contactera directement.</p>
@@ -139,37 +139,38 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                 <p class="recommandation__box"><strong>—</strong></p>
                 <p class="recommandation__texte">Ajoutez des objets pour connaître le box adapté.</p>
             <?php else: ?>
-                <p class="recommandation__box">
-                    <strong>
-                        <?php foreach ($recommendation->group() as $i => $group): ?>
+                <div class="recommandation__layout">
+                    <p class="recommandation__box">
+                        <strong>
+                            <?php foreach ($recommendation->group() as $i => $group): ?>
                             <?= $i > 0 ? '+' : '' ?>
                             <?= $group['quantity'] > 1 ? $group['quantity'] . ' x ' : '' ?>
                             <?= e($group['box']->getName()) ?>
-                        <?php endforeach; ?>
-                    </strong>
-                    <small class="recommandation__capacite"><?= volume($recommendation->calculateCapacity()) ?></small>
-                </p>
+                            <?php endforeach; ?>
+                        </strong>
+                        <small class="recommandation__capacite"><?= volume($recommendation->calculateCapacity()) ?></small>
+                    </p>
+                    <?php if ($itemCount > 0 && !$recommendation->isDirectContact()): ?>
+                        <p class="recommandation__prix"><strong class="recommandation__montant"><?= price($recommendation->calculateMonthlyPrice()) ?></strong> /mois</p>
+                        <?php endif; ?>
+                    </div>
             <?php endif; ?>
             <p class="recommandation__resume">
-                <?= $plural($itemCount) ?> ·
-                <?= volume($recommendation->getVolume()) ?> à ranger ·
+                <?= $plural($itemCount) ?> -
+                <?= volume($recommendation->getVolume()) ?> à ranger -
                 rempli à <?= $recommendation->calculateFillRate() ?> %
             </p>
             <progress class="recommandation__jauge" max="100" value="<?= min($recommendation->calculateFillRate(), 100) ?>"></progress>
-            <?php if ($itemCount > 0 && !$recommendation->isDirectContact()): ?>
-                <p class="recommandation__prix"><?= price($recommendation->calculateMonthlyPrice()) ?> par mois</p>
-            <?php endif; ?>
-            <button class="bouton bouton--primary" type="submit">Réserver mon box</button>
-            <a class="recommandation__lien" href="#">Voir ce box</a> <!-- lien à définir -->
             <?php if ($itemCount > 0 && $tooSmallBox !== null): ?>
                 <p class="recommandation__raison">
                     Pourquoi pas plus petit ? La <?= e($tooSmallBox->getName()) ?> ne suffit pas :
                     il faut <?= volume($recommendation->getVolume()) ?>.
                 </p>
-            <?php elseif (count($recommendation->getBoxes()) > 1): ?>
-                <p class="recommandation__raison">Votre volume dépasse la plus grande box : il en faut deux.</p>
-            <?php endif; ?>
-            <p class="recommandation__note">
+                <?php elseif (count($recommendation->getBoxes()) > 1): ?>
+                    <p class="recommandation__raison">Votre volume dépasse la plus grande box : il en faut deux.</p>
+                    <?php endif; ?>
+                    <button class="bouton bouton--primary" type="submit">Réserver mon box</button>
+                    <p class="recommandation__note">
                 <small>Volume des objets x <?= number_format($coefficient, 2, ',', '') ?> pour tenir compte des vides entre les objets.</small>
             </p>
         </aside>

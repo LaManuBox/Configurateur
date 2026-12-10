@@ -8,7 +8,7 @@
   padding: v.$spacing-lg;
   justify-content: space-between;
   @include m.respond-to(lg) {
-    padding: v.$spacing-xl;
+    padding: 5vh 20vh;
   }
 }
 

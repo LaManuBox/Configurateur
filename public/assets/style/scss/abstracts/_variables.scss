@@ -1,12 +1,12 @@
-:root,
-:root[data-theme="dark"] {
+:root {
   color-scheme: dark;
-  --accend: #23452F;
+  --accend: #23452f;
   --bg: #ffffff;
   --text: #080808;
   --muted: rgba(255, 255, 255, 0.45);
-  --border: #DDDDDD;
-  --shadow: rgba(0, 0, 0, 0.4);
+  --border: #dddddd;
+  --bg-card: rgba(217, 217, 217, 0.35);
+  --shadow: rgba(52, 52, 52, 0.1);
 }
 
 // Typo
