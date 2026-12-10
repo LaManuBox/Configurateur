@@ -50,63 +50,17 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
 </section>
 
 <form class="configurateur" method="post" action="?page=devis" id="configurateur" data-url-calcul="?page=calcul">
+    <!-- Emplacement de la vue 3D (Three.js, plus tard). -->
     <input class="configurateur__jeton" type="hidden" name="jeton" value="<?= e($token) ?>">
-    <!-- Premier bouton du formulaire : la touche Entrée envoie la demande de devis, pas un « − ». -->
-    <button class="bouton bouton--primary" type="submit" hidden>Réserver mon box</button>
-
     <?php foreach ($quantities as $id => $count): ?>
         <input type="hidden" name="objets[<?= $id ?>]" value="<?= $count ?>">
     <?php endforeach; ?>
 
     <section class="configurateur__section configurateur__section--objets">
         <h2 class="configurateur__titre">Choisissez vos objets</h2>
-        <?php foreach ($rooms as $room => $items): ?>
-            <details class="room">
-                <summary class="room__entete">
-                    <h3 class="room__title"><?= e($room) ?></h3>
-                </summary>
-                <div class="room__objets">
-                    <?php foreach ($items as $item): ?>
-                        <?php $id = $item->getId();
-                        $name = $item->getName(); ?>
-                        <div class="objet" id="objet-<?= $id ?>" data-objet-id="<?= $id ?>"
-                            data-nom="<?= e($name) ?>" data-volume="<?= round($item->calculateVolume(), 4) ?>">
-                            <div class="objet__infos">
-                                <strong class="objet__nom"><?= e($name) ?></strong>
-                                <small class="objet__dimensions">
-                                    <?= $item->getLength() ?> x <?= $item->getWidth() ?> x <?= $item->getHeight() ?> cm
-                                </small>
-                            </div>
-                            <div class="objet__quantite">
-                                <?= $button("retirer-$id", "objet-$id", '-', "Retirer : $name") ?>
-                                <span class="objet__compteur"><?= $quantities[$id] ?? 0 ?></span>
-                                <?= $button("ajouter-$id", "objet-$id", '+', "Ajouter : $name") ?>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            </details>
-        <?php endforeach; ?>
-    </section>
-
-    <fieldset class="form">
-        <legend class="form__legende">Vos coordonnées</legend>
-        <p class="form__description">Ajoutez votre objet ! Mesurez-le.</p>
-        <div class="form__layout">
-            <label class="form__champ">Nom <input class="form__input" type="text" name="nom" maxlength="100" required value="<?= e($value('nom')) ?>"></label>
-            <label class="form__champ">Prénom <input class="form__input" type="text" name="prenom" maxlength="100" required value="<?= e($value('prenom')) ?>"></label>
-            <label class="form__champ">E-mail <input class="form__input" type="email" name="email" maxlength="100" required value="<?= e($value('email')) ?>"></label>
-            <label class="form__champ">Téléphone <input class="form__input" type="tel" name="telephone" maxlength="20" required value="<?= e($value('telephone')) ?>"></label>
-            <label class="form__champ">Date de début <input class="form__input" type="date" name="date_debut" required value="<?= e($value('date_debut')) ?>"></label>
-            <label class="form__champ">Durée estimée (mois) <input class="form__input" type="number" name="duree_mois" min="1" max="36" required value="<?= e($value('duree_mois')) ?>"></label>
-            <div class="form__row">
-                <input id="champ-valide" class="form__checkbox" type="checkbox">
-                <label for="champ-valide" class="form__champ">Valide</label>
-            </div>
+        <div class="configurateur__render">
+            <img class="configurateur__canva" src="assets/img/Rendu20m3.webp" alt="">
         </div>
-    </fieldset>
-
-    <section class="configurateur__section configurateur__section--resultat" id="resultat">
         <div class="panier">
             <div class="panier__hero">
                 <div class="panier__layout">
@@ -135,7 +89,6 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
             </ul>
         </div>
 
-        <!-- Emplacement de la vue 3D (Three.js, plus tard). -->
 
         <aside class="recommandation">
             <p class="recommandation__title">Notre recommandation</p>
@@ -182,4 +135,49 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
             </p>
         </aside>
     </section>
+
+    <?php foreach ($rooms as $room => $items): ?>
+        <details class="room">
+            <summary class="room__entete">
+                <h3 class="room__title"><?= e($room) ?></h3>
+            </summary>
+            <div class="room__objets">
+                <?php foreach ($items as $item): ?>
+                    <?php $id = $item->getId();
+                    $name = $item->getName(); ?>
+                    <div class="objet" id="objet-<?= $id ?>" data-objet-id="<?= $id ?>"
+                        data-nom="<?= e($name) ?>" data-volume="<?= round($item->calculateVolume(), 4) ?>">
+                        <div class="objet__infos">
+                            <strong class="objet__nom"><?= e($name) ?></strong>
+                            <small class="objet__dimensions">
+                                <?= $item->getLength() ?> x <?= $item->getWidth() ?> x <?= $item->getHeight() ?> cm
+                            </small>
+                        </div>
+                        <div class="objet__quantite">
+                            <?= $button("retirer-$id", "objet-$id", '-', "Retirer : $name") ?>
+                            <span class="objet__compteur"><?= $quantities[$id] ?? 0 ?></span>
+                            <?= $button("ajouter-$id", "objet-$id", '+', "Ajouter : $name") ?>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </details>
+    <?php endforeach; ?>
+    
+    <fieldset class="form">
+        <legend class="form__legende">Vos coordonnées</legend>
+        <p class="form__description">Ajoutez votre objet ! Mesurez-le.</p>
+        <div class="form__layout">
+            <label class="form__champ">Nom <input class="form__input" type="text" name="nom" maxlength="100" required value="<?= e($value('nom')) ?>"></label>
+            <label class="form__champ">Prénom <input class="form__input" type="text" name="prenom" maxlength="100" required value="<?= e($value('prenom')) ?>"></label>
+            <label class="form__champ">E-mail <input class="form__input" type="email" name="email" maxlength="100" required value="<?= e($value('email')) ?>"></label>
+            <label class="form__champ">Téléphone <input class="form__input" type="tel" name="telephone" maxlength="20" required value="<?= e($value('telephone')) ?>"></label>
+            <label class="form__champ">Date de début <input class="form__input" type="date" name="date_debut" required value="<?= e($value('date_debut')) ?>"></label>
+            <label class="form__champ">Durée estimée (mois) <input class="form__input" type="number" name="duree_mois" min="1" max="36" required value="<?= e($value('duree_mois')) ?>"></label>
+            <div class="form__row">
+                <input id="champ-valide" class="form__checkbox" type="checkbox">
+                <label for="champ-valide" class="form__champ">Valide</label>
+            </div>
+        </div>
+    </fieldset>
 </form>

@@ -2,10 +2,7 @@
 @use "../mixins/index" as m;
 
 .configurateur {
-  background-color: var(--bg-card);
-  border-radius: 40px;
-  padding: v.$spacing-lg;
-  margin: 0 2vh;
+    margin: 0 2vh;
   @include m.respond-to(lg) {
     margin: 0 20vh;
   }
@@ -15,6 +12,24 @@
     gap: 16px;
     flex-wrap: nowrap;
   }
+  &__render {
+    background-color: var(--bg);
+    border-radius: 20px;
+    width: 100%;
+    height: auto;
+    @include m.respond-to(lg) {
+      width: 50%;
+    }
+  }
+  &__canva {
+    width: 100%;
+    height: auto;
+  }
+}
+.configurateur__section {
+  background-color: var(--bg-card);
+  border-radius: 40px;
+  padding: v.$spacing-lg;
 }
 
 .room {
