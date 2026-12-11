@@ -5,10 +5,10 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: v.$spacing-lg;
+  padding: 15vh v.$spacing-lg v.$spacing-lg;
   justify-content: space-between;
   @include m.respond-to(lg) {
-    padding: 5vh 20vh;
+    padding: 10vh 20vh;
   }
 }
 

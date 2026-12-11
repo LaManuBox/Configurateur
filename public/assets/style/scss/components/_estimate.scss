@@ -2,11 +2,13 @@
 @use "../mixins/index" as m;
 
 .estimate {
+  padding: 15vh 0;
   position: relative;
   margin: 0 2vh;
   min-height: 100vh;
   @include m.respond-to(lg) {
     margin: 0 20vh;
+    padding: 25vh 0;
   }
   &__layout {
     display: flex;
@@ -121,11 +123,5 @@
     margin-left: auto;
     margin-top: v.$spacing-lg;
     pointer-events: none;
-    @include m.respond-to(lg) {
-      position: fixed;
-      right: v.$spacing-md;
-      bottom: v.$spacing-md;
-      margin: 0;
-    }
   }
 }

@@ -65,7 +65,7 @@ $recommendation = $quote->getRecommendation();
                 </tr>
                 <tr class="estimate__row estimate__row--summary estimate__row--total">
                     <th class="estimate__cell estimate__cell--summary-label" colspan="2">
-                        Volume à prévoir (× <?= number_format($quote->getCoefficient(), 2, ',', '') ?>)
+                        Volume à prévoir (x <?= number_format($quote->getCoefficient(), 2, ',', '') ?>)
                     </th>
                     <td class="estimate__cell estimate__cell--summary-value"><?= volume($quote->calculateTotalVolume()) ?></td>
                 </tr>
