@@ -110,7 +110,6 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                                     <?= e($group['box']->getName()) ?>
                                 <?php endforeach; ?>
                             </strong>
-                            <small class="recommandation__capacite"><?= volume($recommendation->calculateCapacity()) ?></small>
                         </p>
                         <?php if ($itemCount > 0 && !$recommendation->isDirectContact()): ?>
                             <p class="recommandation__prix"><strong class="recommandation__montant"><?= price($recommendation->calculateMonthlyPrice()) ?></strong> /mois</p>
