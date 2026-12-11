@@ -33,24 +33,26 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
                 <p class="footer__text">Simplifiez votre stockage avec des box individuels, sécurisés et accessibles 7j/7 aux portes d'Amiens. Que ce soit pour un déménagement, des travaux ou un besoin professionnel, trouvez facilement l'espace adapté à vos besoins.</p>
             </div>
             <div class="footer__hero-layout">
-                <h3>Contact</h3>
-                <p>lamanubox@contact.fr</p>
-                <p>06 03 46 56 43</p>
-                <p>LaManuBox 12 Rue du stockage,
+                <h3 class="footer__subtitle">Contact</h3>
+                <p class="footer__text">lamanubox@contact.fr</p>
+                <p class="footer__text">06 03 46 56 43</p>
+                <p class="footer__text">LaManuBox 12 Rue du stockage,
                     80800 Amiens</p>
             </div>
             <div class="footer__hero-layout">
-                <h3>Horaires d’ouverture</h3>
-                <p>Du lundi au dimanche</p>
-                <p>24H/24</p>
+                <h3 class="footer__subtitle">Horaires d'ouverture</h3>
+                <p class="footer__text">Du lundi au dimanche</p>
+                <p class="footer__text">24H/24</p>
             </div>
             <div class="footer__hero-layout">
-                <h3>Nos box</h3>
-                <a href="?page=configurateur">Configurateur de stockage</a>
+                <h3 class="footer__subtitle">Informations légales</h3>
+                <a class="footer__link" href="#">Mentions légales</a>
+                <a class="footer__link" href="#">Politique de confidentialité</a>
+                <a class="footer__link" href="#">Conditions générales de location</a>
             </div>
         </div>
-        <hr>
-        <p>© 2026 LaManuBox Amiens. Tous droits réservés.</p>
+        <hr class="footer__separator">
+        <p class="footer__text-muted">© 2026 LaManuBox Amiens. Tous droits réservés.</p>
     </footer>
 </body>
 

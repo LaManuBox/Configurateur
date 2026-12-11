@@ -7,4 +7,45 @@
   z-index: 1;
   background-color: var(--accend);
   color: var(--bg);
+  margin: 2vh 3vh;
+  @include m.respond-to(lg) {
+    margin: 5vh 10vh;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-md;
+  &__hero {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+    gap: v.$spacing-lg;
+    @include m.respond-to(lg) {
+      flex-direction: row;
+    }
+  }
+  &__hero-layout {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-sm;
+    @include m.respond-to(lg) {
+      &:nth-of-type(2) {
+        width: 20%;
+      }
+    }
+  }
+  &__hero-layout:first-of-type {
+    @include m.respond-to(lg) {
+      width: 25%;
+    }
+  }
+  &__text-muted {
+    color: var(--muted);
+  }
+  &__link:hover {
+    color: var(--muted);
+  }
 }
