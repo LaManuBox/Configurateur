@@ -28,16 +28,13 @@ $recommendation = $quote->getRecommendation();
             <?php else: ?>
                 <div class="estimate__recommendation">
                     <p class="estimate__recommendation-title">
-                        Box recommandée :
                         <?php foreach ($recommendation->group() as $index => $group): ?>
-                            <?php if ($index > 0): ?>, <?php endif; ?>
-                        <?= $group['quantity'] ?> x <?= e($group['box']->getName()) ?>
+                            <?php if ($index > 0): ?>, <?php endif; ?><?= e($group['box']->getName()) ?>
                         à <?= price($group['box']->getMonthlyPrice()) ?>/mois
                     <?php endforeach; ?>
                     </p>
                     <p class="estimate__estimate-summary">
-                        Soit <?= price($recommendation->calculateMonthlyPrice()) ?>/mois,
-                        environ <?= price($quote->calculateEstimatedCost()) ?> pour <?= $quote->getDurationMonths() ?> mois.
+                        Environ <?= price($quote->calculateEstimatedCost()) ?> pour <?= $quote->getDurationMonths() ?> mois.
                     </p>
                 </div>
             <?php endif; ?>

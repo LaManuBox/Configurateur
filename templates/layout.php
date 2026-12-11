@@ -1,5 +1,6 @@
 <?php
 // Mise en page commune à toutes les pages : <head>, en-tête, puis le contenu de la page.
+
 /** @var string $title @var string $content */
 // ?v=... change à chaque compilation Sass : le navigateur recharge le CSS au lieu de le garder en cache.
 $cssPath = dirname(__DIR__) . '/public/assets/style/css/style.css';
@@ -7,6 +8,7 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,12 +16,42 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/style/css/style.css?v=<?= $cssVersion ?>">
 </head>
+
 <body>
-    <header>
-        <a href="?page=configurateur">Configurateur LaManuBox</a>
-    </header>
-    <main>
-        <?= $content ?>
-    </main>
+    <div class="l-page-wrapper">
+        <header>
+            <a href="?page=configurateur">Configurateur LaManuBox</a>
+        </header>
+        <main>
+            <?= $content ?>
+        </main>
+    </div>
+    <footer class="footer l-footer">
+        <div class="footer__hero">
+            <div class="footer__hero-layout">
+                <h2 class="footer__title">LaManuBox</h2>
+                <p class="footer__text">Simplifiez votre stockage avec des box individuels, sécurisés et accessibles 7j/7 aux portes d'Amiens. Que ce soit pour un déménagement, des travaux ou un besoin professionnel, trouvez facilement l'espace adapté à vos besoins.</p>
+            </div>
+            <div class="footer__hero-layout">
+                <h3>Contact</h3>
+                <p>lamanubox@contact.fr</p>
+                <p>06 03 46 56 43</p>
+                <p>LaManuBox 12 Rue du stockage,
+                    80800 Amiens</p>
+            </div>
+            <div class="footer__hero-layout">
+                <h3>Horaires d’ouverture</h3>
+                <p>Du lundi au dimanche</p>
+                <p>24H/24</p>
+            </div>
+            <div class="footer__hero-layout">
+                <h3>Nos box</h3>
+                <a href="?page=configurateur">Configurateur de stockage</a>
+            </div>
+        </div>
+        <hr>
+        <p>© 2026 LaManuBox Amiens. Tous droits réservés.</p>
+    </footer>
 </body>
+
 </html>
