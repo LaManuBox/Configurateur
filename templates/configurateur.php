@@ -44,7 +44,7 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
     <?php endforeach; ?>
 
     <section>
-        <h2>1. Choisissez vos objets</h2>
+        <h2>Choisissez vos objets</h2>
         <?php foreach ($rooms as $room => $items): ?>
             <details class="piece" open>
                 <summary><h3><?= e($room) ?></h3></summary>
