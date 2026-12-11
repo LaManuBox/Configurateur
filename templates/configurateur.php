@@ -172,18 +172,16 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
     </section>
 
     <fieldset class="form">
-        <legend class="form__legende">Vos coordonnées</legend>
-        <p class="form__description">Ajoutez votre objet ! Mesurez-le.</p>
+        <legend class="form__legende">Objet sur mesure</legend>
         <div class="form__layout">
-            <label class="form__champ">Nom <input class="form__input" type="text" name="nom" maxlength="100" required value="<?= e($value('nom')) ?>"></label>
-            <label class="form__champ">Prénom <input class="form__input" type="text" name="prenom" maxlength="100" required value="<?= e($value('prenom')) ?>"></label>
-            <label class="form__champ">E-mail <input class="form__input" type="email" name="email" maxlength="100" required value="<?= e($value('email')) ?>"></label>
-            <label class="form__champ">Téléphone <input class="form__input" type="tel" name="telephone" maxlength="20" required value="<?= e($value('telephone')) ?>"></label>
-            <label class="form__champ">Date de début <input class="form__input" type="date" name="date_debut" required value="<?= e($value('date_debut')) ?>"></label>
-            <label class="form__champ">Durée estimée (mois) <input class="form__input" type="number" name="duree_mois" min="1" max="36" required value="<?= e($value('duree_mois')) ?>"></label>
+            <label class="form__champ">Nom <input class="form__input" type="text" name="Votre objet" maxlength="100" required value="<?= e($value('Votre objet')) ?>"></label>
+            <label class="form__champ">Longueur (cm) <input class="form__input" type="number" name="Longueur" maxlength="3" required value="<?= e($value('Longueur')) ?>"></label>
+            <label class="form__champ">Largeur (cm) <input class="form__input" type="number" name="Largeur" maxlength="3" required value="<?= e($value('Largeur')) ?>"></label>
+            <label class="form__champ">Hauteur (cm) <input class="form__input" type="number" name="Hauteur" maxlength="3" required value="<?= e($value('Hauteur')) ?>"></label>
+            <label class="form__champ">Quantité <input class="form__input" type="number" name="Quantité" required value="<?= e($value('Quantité')) ?>"></label>
             <div class="form__row">
-                <input id="champ-valide" class="form__checkbox" type="checkbox">
-                <label for="champ-valide" class="form__champ">Valide</label>
+                <input id="pose-au-sol" class="form__checkbox" type="checkbox" name="pose_au_sol" value="1" <?= !empty($value('pose_au_sol')) ? 'checked' : '' ?>>
+                <label for="pose-au-sol" class="form__champ">Posé au sol</label>
             </div>
         </div>
     </fieldset>

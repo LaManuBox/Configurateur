@@ -2,37 +2,164 @@
 @use "../mixins/index" as m;
 
 .estimate {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  flex-wrap: wrap;
-  padding: 5vh 20vh;
+  position: relative;
+  margin: 0 2vh;
+  @include m.respond-to(lg) {
+    margin: 0 20vh;
+  }
   &__layout {
     display: flex;
     flex-direction: row;
+    align-items: flex-start;
     justify-content: space-between;
+    gap: v.$spacing-lg;
+    @include m.respond-to(lg) {
+      flex-direction: column;
+      align-items: stretch;
+    }
   }
+
   &__recap {
+    flex: 1 1 42%;
+    max-width: 480px;
     display: flex;
     flex-direction: column;
-    flex-wrap: nowrap;
-    gap: v.$spacing-lg;
-    width: 40%;
+    gap: v.$spacing-md;
   }
-  &__intro {
+
+  &__title {
+    margin: 0 0 v.$spacing-sm;
     font-size: v.$spacing-md;
+    font-weight: 700;
+    color: var(--accend);
   }
-  &__table {
-    border-radius: 20px;
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-sm;
+    font-size: v.$spacing-md;
+    color: var(--text);
+  }
+
+  &__intro,
+  &__schedule,
+  &__estimate-summary {
+    margin: 0;
+  }
+
+  &__recommendation {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-sm;
+    margin-top: 0.25rem;
+    font-size: v.$spacing-md;
+    color: var(--text);
+  }
+
+  &__recommendation-title {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  &__notice {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    background: var(--bg-card);
     border: 1px solid var(--border);
-    padding: v.$spacing-md;
-    width: 50%;
   }
-  &__row:nth-child(even) {
+
+  &__table {
+    flex: 1 1 52%;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: v.$spacing-md;
+    box-shadow: 0 10px 30px var(--shadow);
+  }
+
+  &__caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  &__cell {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: var(--text);
+    text-align: left;
+
+    &--header {
+      font-weight: 700;
+      padding-bottom: 0.75rem;
+    }
+
+    &--quantity {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    &--volume,
+    &--summary-value {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    &--summary-label {
+      text-align: right;
+      font-weight: 700;
+      padding-top: 0.5rem;
+      padding-bottom: 0.35rem;
+    }
+  }
+
+  &__tbody &__row:nth-child(even) {
     background: var(--bg-card);
   }
+
+  &__tbody &__row:nth-child(even) &__cell:first-child {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+  }
+
+  &__tbody &__row:nth-child(even) &__cell:last-child {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+  }
+
+  &__tfoot &__row:first-child &__cell {
+    padding-top: 1.1rem;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: v.$spacing-lg;
+  }
+
   &__img {
-    width: 20%;
+    display: block;
+    width: 150px;
     height: auto;
+    margin-left: auto;
+    margin-top: v.$spacing-lg;
+    pointer-events: none;
+
+    @media (min-width: 901px) {
+      position: fixed;
+      right: v.$spacing-md;
+      bottom: v.$spacing-md;
+      margin: 0;
+    }
   }
 }
