@@ -102,7 +102,7 @@ button {
   .hero__img {
     display: block;
     width: 100%;
-    max-width: 650px;
+    max-width: 600px;
     max-height: 390px;
     height: auto;
     object-fit: contain;

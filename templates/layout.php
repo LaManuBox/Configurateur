@@ -19,7 +19,6 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
         <a href="?page=configurateur">Configurateur LaManuBox</a>
     </header>
     <main>
-        <h1><?= e($title ?? 'Configurateur') ?></h1>
         <?= $content ?>
     </main>
 </body>
