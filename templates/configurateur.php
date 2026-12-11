@@ -90,7 +90,6 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
             <div class="liste-entete">
                 <h3>Votre liste</h3>
                 <span><?= $plural($itemCount) ?></span>
-                <button type="button">Partager</button> <!-- à brancher plus tard -->
                 <?= $button('effacer', 'resultat', 'Tout effacer', 'Tout effacer') ?>
             </div>
             <ul>
