@@ -12,7 +12,7 @@ $recommendation = $quote->getRecommendation();
             <div class="estimate__details">
                 <p class="estimate__intro">
                     Merci <?= e($quote->getFirstName()) ?> <?= e($quote->getLastName()) ?>, votre demande a bien été enregistrée
-                    le <?= $quote->getCreatedAt()->format('d/m/Y à H:i') ?>.
+                    le <?= $quote->getCreatedAt()->format('d/m/Y') ?>.
                     Nous vous répondrons à <?= e($quote->getEmail()) ?> ou au <?= e($quote->getPhone()) ?>.
                 </p>
                 <p class="estimate__schedule">
