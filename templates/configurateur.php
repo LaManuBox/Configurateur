@@ -78,7 +78,9 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
         <label>Largeur (cm) <input type="number" name="Largeur" maxlength="3" required value="<?= e($value('Largeur')) ?>"></label><br>
         <label>Hauteur (cm) <input type="number" name="Hauteur" maxlength="3" required value="<?= e($value('Hauteur')) ?>"></label><br>
         <label>Quantité<input type="number" name="Quantité" maxlength="" required value="<?= e($value('Quantité')) ?>"></label><br>
-        <label>Durée estimée (mois) <input type="number" name="duree_mois" min="1" max="36" required value="<?= e($value('duree_mois')) ?>"></label>
+        <label>Durée estimée (mois) <input type="number" name="duree_mois" min="1" max="36" required value="<?= e($value('duree_mois')) ?>"></label><br>
+        <!-- Le serveur ne gère pas encore cette action : pour l'instant, le clic ne fait que réafficher la page. -->
+        <?= $button('ajouter-sur-mesure', 'resultat', '+ Ajouter cet objet', 'Ajouter cet objet') ?>
     </fieldset>
 
     <section id="resultat">
