@@ -179,10 +179,12 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
             <label class="form__champ">Largeur (cm) <input class="form__input" type="number" name="Largeur" maxlength="3" required value="<?= e($value('Largeur')) ?>"></label>
             <label class="form__champ">Hauteur (cm) <input class="form__input" type="number" name="Hauteur" maxlength="3" required value="<?= e($value('Hauteur')) ?>"></label>
             <label class="form__champ">Quantité <input class="form__input" type="number" name="Quantité" required value="<?= e($value('Quantité')) ?>"></label>
+            <label class="form__champ">Durée estimée (mois) <input class="form__input" type="number" name="duree_mois" min="1" max="36" required value="<?= e($value('duree_mois')) ?>"></label>
             <div class="form__row">
                 <input id="pose-au-sol" class="form__checkbox" type="checkbox" name="pose_au_sol" value="1" <?= !empty($value('pose_au_sol')) ? 'checked' : '' ?>>
                 <label for="pose-au-sol" class="form__champ">Posé au sol</label>
             </div>
+            <?= $button('ajouter-sur-mesure', 'resultat', '+ Ajouter cet objet', 'Ajouter cet objet') ?>
         </div>
     </fieldset>
 </form>

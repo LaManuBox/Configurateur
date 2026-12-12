@@ -43,6 +43,11 @@
     color: var(--text);
     box-shadow: inset 0 0 5px 0 var(--shadow);
   }
+  &__input[type="number"]::-webkit-inner-spin-button,
+  &__input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
   &__row {
     display: flex;
     flex-direction: row;
