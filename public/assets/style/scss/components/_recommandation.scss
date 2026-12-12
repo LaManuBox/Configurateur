@@ -19,20 +19,13 @@
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: end;
   }
   &__box {
     color: var(--accend);
-    font-weight: bold;
     font-size: v.$spacing-lg;
   }
-  &__capacite {
-    color: var(--text);
-    font-weight: 400;
-    font-size: 14px;
-  }
   &__prix {
-    font-weight: 400;
     font-size: 14px;
   }
   &__montant {

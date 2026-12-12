@@ -389,12 +389,14 @@ body.is-locked {
   gap: 16px;
   flex-wrap: nowrap;
   background-color: var(--bg-card);
-  border-radius: 40px;
-  padding: 2rem;
+  border-radius: 20px;
+  padding: 1rem;
 }
 @media screen and (min-width: 1024px) {
   .configurateur__section {
     flex-direction: row;
+    border-radius: 40px;
+    padding: 2rem;
   }
 }
 .configurateur__render {
@@ -476,20 +478,13 @@ body.is-locked {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: end;
 }
 .recommandation__box {
   color: var(--accend);
-  font-weight: bold;
   font-size: 2rem;
 }
-.recommandation__capacite {
-  color: var(--text);
-  font-weight: 400;
-  font-size: 14px;
-}
 .recommandation__prix {
-  font-weight: 400;
   font-size: 14px;
 }
 .recommandation__montant {

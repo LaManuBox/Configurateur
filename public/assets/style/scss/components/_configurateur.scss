@@ -12,10 +12,12 @@
     gap: 16px;
     flex-wrap: nowrap;
     background-color: var(--bg-card);
-    border-radius: 40px;
-    padding: v.$spacing-lg;
+    border-radius: 20px;
+    padding: v.$spacing-md;
     @include m.respond-to(lg) {
       flex-direction: row;
+      border-radius: 40px;
+      padding: v.$spacing-lg;
     }
   }
   &__render {
