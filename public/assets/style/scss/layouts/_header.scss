@@ -14,7 +14,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 100;
+  z-index: 1000;
   @include m.respond-to(md) {
     padding: 0 v.$spacing-lg;
   }
@@ -29,18 +29,35 @@
     flex-shrink: 0;
     object-fit: contain;
     @include m.respond-to(lg) {
-     height: 100px;
+      height: 100px;
+    }
+  }
+  &__nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+  }
+
+  &__links {
+    display: none;
+    @include m.respond-to(md) {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      gap: v.$spacing-md;
+      margin: 0;
+      list-style: none;
     }
   }
 
-  &__actions {
-    display: flex;
-    align-items: center;
-    gap: v.$spacing-md;
-    flex-shrink: 0;
-
+  &__item {
+    list-style: none;
+    width: auto;
     a {
-      white-space: nowrap;
+      display: inline-block;
+      width: auto;
     }
   }
 }

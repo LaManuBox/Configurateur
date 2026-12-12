@@ -1,0 +1,96 @@
+@use "../mixins/index" as m;
+@use "../abstracts/index" as v;
+
+.burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 35px;
+  height: 27px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  @include m.respond-to(md) {
+    display: none;
+  }
+
+  &__line {
+    width: 100%;
+    height: 3px;
+    background-color: var(--text);
+    border-radius: 3px;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  &.is-open .burger__line {
+    &:nth-child(1) {
+      transform: translateY(12px) rotate(-45deg);
+    }
+    &:nth-child(2) {
+      opacity: 0;
+    }
+    &:nth-child(3) {
+      transform: translateY(-12px) rotate(45deg);
+    }
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-md;
+  padding: 0 v.$spacing-md v.$spacing-md;
+  height: max-content;
+  background-color: var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity v.$transition-normal,
+    transform v.$transition-normal,
+    visibility v.$transition-normal;
+  z-index: 1005;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0px 20px 50px var(--shadow);
+  @include m.respond-to(md) {
+    display: none;
+  }
+
+  &.is-active,
+  &.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$spacing-md;
+  }
+
+  &__logo {
+    display: block;
+    height: 70px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-md;
+  }
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
