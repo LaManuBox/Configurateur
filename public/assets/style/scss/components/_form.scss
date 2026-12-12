@@ -4,11 +4,14 @@
 .form {
   border: none;
   margin: 0;
-  padding: 0;
+  padding: 0 v.$spacing-md 5vh v.$spacing-md;
   display: flex;
   flex-direction: column;
   gap: v.$spacing-md;
   align-items: start;
+  @include m.respond-to(md) {
+    padding: 0 v.$spacing-md 10vh v.$spacing-md;
+  }
   &__legende {
     font-weight: bold;
     font-size: v.$spacing-md;
