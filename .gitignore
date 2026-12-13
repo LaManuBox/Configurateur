@@ -3,6 +3,3 @@ data/*.sqlite
 data/*.sqlite-journal
 data/*.sqlite-wal
 data/*.sqlite-shm
-
-# Sauvegarde locale du code en français, avant la traduction en anglais
-sauvegarde-avant-anglais/
