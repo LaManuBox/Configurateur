@@ -147,7 +147,6 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
             <?php endif; ?>
             <!-- Mène au formulaire de coordonnées, plus bas : c'est lui qui envoie la demande. -->
             <a href="#devis">Réserver mon box</a>
-            <a href="#">Voir ce box</a> <!-- lien à définir -->
             <?php if ($itemCount > 0 && $tooSmallBox !== null): ?>
                 <p>
                     Pourquoi pas plus petit ? La <?= e($tooSmallBox->getName()) ?> ne suffit pas :
