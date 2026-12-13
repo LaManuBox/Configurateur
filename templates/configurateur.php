@@ -1,7 +1,7 @@
 <?php
 /**
- * Page du configurateur : bibliothèque d'objets par pièce, demande de devis, puis liste des objets
- * choisis et box recommandée.
+ * Page du configurateur : bibliothèque d'objets par pièce, liste des objets choisis et box recommandée,
+ * puis demande de devis (coordonnées) qui mène au récapitulatif.
  * Chaque bouton + / − / × renvoie le formulaire à ?page=configurateur,
  * le serveur applique le clic, recalcule et réaffiche la page.
  * Gabarit provisoire, à remplacer par le front en gardant les variables et les noms de champs.
@@ -78,7 +78,6 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
         <label>Largeur (cm) <input type="number" name="Largeur" maxlength="3" required value="<?= e($value('Largeur')) ?>"></label><br>
         <label>Hauteur (cm) <input type="number" name="Hauteur" maxlength="3" required value="<?= e($value('Hauteur')) ?>"></label><br>
         <label>Quantité<input type="number" name="Quantité" maxlength="" required value="<?= e($value('Quantité')) ?>"></label><br>
-        <label>Durée estimée (mois) <input type="number" name="duree_mois" min="1" max="36" required value="<?= e($value('duree_mois')) ?>"></label><br>
         <div class="form__row">
                 <input id="pose-au-sol" class="form__checkbox" type="checkbox" name="pose_au_sol" value="1" <?= !empty($value('pose_au_sol')) ? 'checked' : '' ?>>
                 <label for="pose-au-sol" class="form__champ">Posé au sol</label>
@@ -144,7 +143,8 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
             <?php if ($itemCount > 0 && !$recommendation->isDirectContact()): ?>
                 <p><?= price($recommendation->calculateMonthlyPrice()) ?> par mois</p>
             <?php endif; ?>
-            <button type="submit">Réserver mon box</button>
+            <!-- Mène au formulaire de coordonnées, plus bas : c'est lui qui envoie la demande. -->
+            <a href="#devis">Réserver mon box</a>
             <a href="#">Voir ce box</a> <!-- lien à définir -->
             <?php if ($itemCount > 0 && $tooSmallBox !== null): ?>
                 <p>
@@ -158,5 +158,27 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
                 <small>Volume des objets × <?= number_format($coefficient, 2, ',', '') ?> pour tenir compte des vides entre les objets.</small>
             </p>
         </aside>
+    </section>
+
+    <!-- Demande de devis : POST ?page=devis, puis redirection vers le récapitulatif. -->
+    <section id="devis">
+        <h2>Votre demande de devis</h2>
+        <p>La liste de vos objets est jointe automatiquement à votre demande.</p>
+        <fieldset>
+            <legend>Vos coordonnées</legend>
+            <label>Nom <input type="text" autocomplete="family-name" name="nom" maxlength="100" required value="<?= e($value('nom')) ?>"></label><br>
+            <label>Prénom <input type="text" autocomplete="given-name" name="prenom" maxlength="100" required value="<?= e($value('prenom')) ?>"></label><br>
+            <label>E-mail <input type="email" autocomplete="email" name="email" maxlength="255" required value="<?= e($value('email')) ?>"></label><br>
+            <label>Téléphone <input type="tel" autocomplete="tel" name="telephone" required value="<?= e($value('telephone')) ?>"></label><br>
+            <label>Début du stockage
+                <input type="date" name="date_debut" min="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d', strtotime('+1 year')) ?>"
+                       required value="<?= e($value('date_debut')) ?>">
+            </label><br>
+            <label>Durée estimée (mois)
+                <input type="number" name="duree_mois" min="1" max="<?= \App\Service\ServiceConfigurateur::MAX_DURATION_MONTHS ?>"
+                       required value="<?= e($value('duree_mois')) ?>">
+            </label>
+        </fieldset>
+        <button type="submit">Envoyer ma demande de devis</button>
     </section>
 </form>

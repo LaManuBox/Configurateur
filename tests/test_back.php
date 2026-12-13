@@ -181,6 +181,11 @@ verify('chaque objet porte son volume', str_contains($html, 'data-volume="1.6065
 verify('sans objet : 0 objet et pas de box', str_contains($html, '0 objet ·') && str_contains($html, 'Ajoutez des objets'));
 verify('les messages sont échappés (pas de XSS)', !str_contains($html, '<script>alert') && str_contains($html, '&lt;script&gt;'));
 verify('la saisie est échappée', !str_contains($html, '"><b>x</b>'));
+$devisFields = ['nom', 'prenom', 'email', 'telephone', 'date_debut', 'duree_mois'];
+verify('la demande de devis contient chaque coordonnée une seule fois', array_filter(
+    $devisFields,
+    fn (string $field): bool => substr_count($html, 'name="' . $field . '"') !== 1
+) === []);
 
 echo "\nBoutons + / − / × sans JavaScript (POST ?page=configurateur)\n";
 $click = function (string $action, array $items) use ($page, $controller): string {
