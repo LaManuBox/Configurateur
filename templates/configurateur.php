@@ -114,7 +114,7 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
         <!-- Emplacement prévu pour la vue 3D du box (Three.js). -->
 
         <aside class="box-recommande">
-            <p>Notre recommendation</p>
+            <p>Notre recommandation</p>
             <?php if ($recommendation->isDirectContact()): ?>
                 <p><strong>Contact direct</strong></p>
                 <p>Votre volume dépasse ce que deux box peuvent contenir : notre équipe vous contactera directement.</p>
