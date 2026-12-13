@@ -3,11 +3,14 @@
 // Reçoit la demande de devis, l'enregistre et affiche le récapitulatif.
 
 declare(strict_types=1);
+
 namespace App\Controleur;
+
 use App\Securite\JetonCsrf;
 use App\Service\ErreurValidation;
 use App\Service\ServiceConfigurateur;
 use App\Views\Vue;
+
 class ControleurDevis extends Controleur
 {
     public const FIELDS = ['nom', 'prenom', 'email', 'telephone', 'date_debut', 'duree_mois'];
@@ -16,6 +19,7 @@ class ControleurDevis extends Controleur
     {
         parent::__construct($view);
     }
+
     public function submit(): void
     {
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
@@ -46,6 +50,7 @@ class ControleurDevis extends Controleur
         $_SESSION['devis_crees'][] = $quote->getId();
         $this->redirect('?page=recapitulatif&id=' . $quote->getId());
     }
+
     public function showSummary(int $id): void
     {
         $allowed = $_SESSION['devis_crees'] ?? [];
@@ -55,8 +60,8 @@ class ControleurDevis extends Controleur
             return;
         }
         $this->showView('recapitulatif', [
-            'title'=> 'Votre demande de devis n° ' . $quote->getId(),
-            'quote'=> $quote,
+            'title' => 'Votre demande de devis n° ' . $quote->getId(),
+            'quote' => $quote,
         ]);
     }
 }

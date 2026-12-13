@@ -3,6 +3,7 @@
 // Règles métier : calcul du volume, recommandation de box, vérification de la demande de devis.
 
 declare(strict_types=1);
+
 namespace App\Service;
 
 use App\Infrastructure\DepotBox;
@@ -17,10 +18,12 @@ class ServiceConfigurateur
 {
     public const MAX_QUANTITY = 99;
     public const MAX_DURATION_MONTHS = 36;
+
     private DepotBox $boxRepository;
     private DepotObjet $itemRepository;
     private DepotDevis $quoteRepository;
     private float $coefficient;
+
     public function __construct(
         ?DepotBox $boxRepository = null,
         ?DepotObjet $itemRepository = null,
@@ -48,10 +51,12 @@ class ServiceConfigurateur
     {
         return $this->itemRepository->findByRoom();
     }
+
     public function getCoefficient(): float
     {
         return $this->coefficient;
     }
+
     public function findQuote(int $id): ?Devis
     {
         return $this->quoteRepository->findById($id);
@@ -123,7 +128,7 @@ class ServiceConfigurateur
     }
 
     /**
-     * @param array<int|string, mixed> $items id de l'objet => quantité, tels que reçus du formulaire
+     * @param array<int|string, mixed> $items  id de l'objet => quantité, tels que reçus du formulaire
      * @param array<string, string>    $client nom, prenom, email, telephone, date_debut, duree_mois
      * @throws ErreurValidation dans ce cas, rien n'est enregistré
      */
@@ -143,6 +148,7 @@ class ServiceConfigurateur
         if (!preg_match('/^\+?[0-9 .-]+$/', $phone) || strlen($digits) < 10 || strlen($digits) > 15) {
             $errors[] = 'Indiquez un numéro de téléphone valide.';
         }
+
         $startDate = \DateTimeImmutable::createFromFormat('!Y-m-d', (string) ($client['date_debut'] ?? ''));
         $today = new \DateTimeImmutable('today');
         if ($startDate === false || $startDate->format('Y-m-d') !== ($client['date_debut'] ?? '')) {
@@ -172,6 +178,7 @@ class ServiceConfigurateur
         $this->quoteRepository->save($quote);
         return $quote;
     }
+
     private function emptyQuote(): Devis
     {
         return new Devis('', '', '', '', new \DateTimeImmutable('today'), 1, $this->coefficient);
@@ -181,7 +188,7 @@ class ServiceConfigurateur
      * Vérifie les quantités reçues et ajoute les objets au devis.
      *
      * @param array<int|string, mixed> $items
-     * @param string[]$errors complété en cas de problème
+     * @param string[]                 $errors complété en cas de problème
      */
     private function addItems(Devis $quote, array $items, array &$errors): void
     {

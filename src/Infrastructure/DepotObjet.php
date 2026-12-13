@@ -3,13 +3,18 @@
 // Requêtes SQL sur les tables objet et piece.
 
 declare(strict_types=1);
+
 namespace App\Infrastructure;
+
 use App\Modele\Objet;
 use PDO;
+
 class DepotObjet
 {
     private const SELECT = 'SELECT o.*, p.nom AS piece FROM objet o JOIN piece p ON p.id = o.piece_id';
+
     private PDO $pdo;
+
     public function __construct(?PDO $pdo = null)
     {
         $this->pdo = $pdo ?? ConnexionBdd::getConnection();
@@ -32,6 +37,7 @@ class DepotObjet
         }
         return $rooms;
     }
+
     public function findById(int $id): ?Objet
     {
         $statement = $this->pdo->prepare(self::SELECT . ' WHERE o.id = :id');
@@ -39,6 +45,7 @@ class DepotObjet
         $row = $statement->fetch();
         return $row ? self::hydrate($row) : null;
     }
+
     public static function hydrate(array $row): Objet
     {
         return new Objet(

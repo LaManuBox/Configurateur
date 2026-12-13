@@ -3,17 +3,21 @@
 // Affiche le configurateur, recalcule le volume à chaque clic sur + ou −, et répond au calcul en JSON.
 
 declare(strict_types=1);
+
 namespace App\Controleur;
+
 use App\Securite\JetonCsrf;
 use App\Service\ErreurValidation;
 use App\Service\ServiceConfigurateur;
 use App\Views\Vue;
+
 class ControleurConfigurateur extends Controleur
 {
     public function __construct(Vue $view, private ServiceConfigurateur $service)
     {
         parent::__construct($view);
     }
+
     // Aussi appelée par ControleurDevis pour réafficher le formulaire avec les erreurs.
     public function show(array $errors = [], array $input = [], int $httpCode = 200): void
     {
@@ -37,15 +41,15 @@ class ControleurConfigurateur extends Controleur
         }
 
         $this->showView('configurateur', [
-            'title'=> 'Estimez le volume de vos affaires',
-            'rooms'=> $rooms,
-            'coefficient'=> $this->service->getCoefficient(),
-            'token'=> JetonCsrf::generate(),
-            'errors'=> $errors,
-            'input'=> ['objets'=> $quantities] + $input,
-            'quantities'=> $quantities,
-            'recommendation'=> $recommendation,
-            'tooSmallBox'=> $this->service->findTooSmallBox($recommendation),
+            'title'          => 'Estimez le volume de vos affaires',
+            'rooms'          => $rooms,
+            'coefficient'    => $this->service->getCoefficient(),
+            'token'          => JetonCsrf::generate(),
+            'errors'         => $errors,
+            'input'          => ['objets' => $quantities] + $input,
+            'quantities'     => $quantities,
+            'recommendation' => $recommendation,
+            'tooSmallBox'    => $this->service->findTooSmallBox($recommendation),
         ], $httpCode);
     }
 
@@ -67,9 +71,9 @@ class ControleurConfigurateur extends Controleur
             $id = (int) $matches[2];
             $current = $quantities[$id] ?? 0;
             $quantities[$id] = match ($matches[1]) {
-                'ajouter'=> min($current + 1, ServiceConfigurateur::MAX_QUANTITY),
-                'retirer'=> max($current - 1, 0),
-                'supprimer'=> 0,
+                'ajouter'   => min($current + 1, ServiceConfigurateur::MAX_QUANTITY),
+                'retirer'   => max($current - 1, 0),
+                'supprimer' => 0,
             };
         }
 
@@ -81,12 +85,12 @@ class ControleurConfigurateur extends Controleur
      *
      * @return array<int, int> id de l'objet => quantité
      */
-        private function cleanQuantities(array $items): array
+    private function cleanQuantities(array $items): array
     {
         $quantities = [];
         foreach ($items as $id => $quantity) {
             $quantity = filter_var($quantity, FILTER_VALIDATE_INT, [
-            'options'=> ['min_range'=>1, 'max_range'=>ServiceConfigurateur::MAX_QUANTITY],
+                'options' => ['min_range' => 1, 'max_range' => ServiceConfigurateur::MAX_QUANTITY],
             ]);
             if ($quantity !== false) {
                 $quantities[(int) $id] = $quantity;
@@ -107,18 +111,17 @@ class ControleurConfigurateur extends Controleur
         }
 
         $this->respondJson([
-            'volume'=> $recommendation->getVolume(),
-            'coefficient'=> $this->service->getCoefficient(),
-            'box'=> array_map(fn (array $group): array => [
-            'id'=> $group['box']->getId(),
-            'nom'=> $group['box']->getName(),
-            'volume'=> $group['box']->getVolume(),
-            'prix_mensuel'=> $group['box']->getMonthlyPrice(),
-            'quantite'=> $group['quantity'],
+            'volume'         => $recommendation->getVolume(),
+            'coefficient'    => $this->service->getCoefficient(),
+            'box'            => array_map(fn (array $group): array => [
+                'id'           => $group['box']->getId(),
+                'nom'          => $group['box']->getName(),
+                'volume'       => $group['box']->getVolume(),
+                'prix_mensuel' => $group['box']->getMonthlyPrice(),
+                'quantite'     => $group['quantity'],
             ], $recommendation->group()),
-            'prix_mensuel'=> $recommendation->calculateMonthlyPrice(),
-            'contact_direct'=> $recommendation->isDirectContact(),
+            'prix_mensuel'   => $recommendation->calculateMonthlyPrice(),
+            'contact_direct' => $recommendation->isDirectContact(),
         ]);
     }
 }
-

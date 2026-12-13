@@ -37,6 +37,7 @@ function verify(string $name, bool $condition): void
         echo "  ECHEC $name\n";
     }
 }
+
 function assertRejected(string $name, callable $call, string $expectedText): void
 {
     try {
@@ -46,6 +47,7 @@ function assertRejected(string $name, callable $call, string $expectedText): voi
         verify($name, str_contains($error->getMessage(), $expectedText));
     }
 }
+
 function countQuotes(): int
 {
     return (int) ConnexionBdd::getConnection()->query('SELECT COUNT(*) FROM devis')->fetchColumn();

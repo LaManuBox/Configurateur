@@ -3,18 +3,22 @@
 // Affichage : exécute un gabarit de templates/ et l'insère dans la mise en page commune.
 
 declare(strict_types=1);
+
 namespace App\Views;
+
 class Vue
 {
     public function __construct(private string $templatesPath)
     {
     }
+
     // Rend le gabarit demandé puis l'insère dans layout.php.
     public function render(string $template, array $data = []): string
     {
         $content = $this->execute($template, $data);
         return $this->execute('layout', $data + ['content' => $content]);
     }
+
     private function execute(string $template, array $data): string
     {
         // Noms simples uniquement : empêche d'inclure un fichier avec « ../ ».
@@ -25,7 +29,7 @@ class Vue
         if (!is_file($file)) {
             throw new \RuntimeException("Gabarit introuvable : $template");
         }
-        
+
         extract($data, EXTR_SKIP);
         ob_start();
         try {

@@ -3,6 +3,7 @@
 // Recrée la base SQLite à partir de base.sql. Efface toutes les données existantes.
 
 declare(strict_types=1);
+
 $root = dirname(__DIR__);
 $config = require $root . '/config/config.php';
 
