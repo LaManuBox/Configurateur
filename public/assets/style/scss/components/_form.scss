@@ -60,9 +60,9 @@
     -webkit-appearance: none;
     width: 20px;
     height: 20px;
-    border: 2px solid #cbd5e1;
+    border: 2px solid var(--border);
     border-radius: 5px;
-    background-color: #ffffff;
+    background-color: var(--bg);
     cursor: pointer;
     display: grid;
     place-content: center;

@@ -6,6 +6,20 @@ La Manubox : location de box de stockage (9, 15 et 20 m³) près d'Amiens, accè
 
 ![Démo du configurateur La Manubox](public/assets/video/demo-configurateur.gif)
 
+## Équipe & Répartition
+
+| | Evan | Eloan | Aboubakr | Baptiste |
+|---|---|---|---|---|
+| Git / Liens | `Lien` | `Lien` | [GitHub](https://github.com/Aboubakr223) | [GitHub](https://github.com/MarchandBaptiste) |
+| Rôle & Tâches | Communication (affiche, réseaux sociaux, logo), parcours utilisateur, mise en scène 3D, contribution à la maquette | Modélisation 3D (objets, box, rendus), intégration CMS (landing page WordPress), participation aux personas | Backend du configurateur (modélisation UML, SQLite, architecture MVC, logique associée) | Design UI (maquette Figma), intégration de la maquette, intégration de la 3D sur le configurateur et CMS |
+
+
+## Maquette Figma
+
+La maquette du projet est disponible en ligne :
+[Consulter la maquette Figma du projet LaManuBox](https://www.figma.com/design/WvC9z9zOpeROGeu302HxNf/Untitled?node-id=0-1&t=ikHwLbtuyLmHQmne-1)
+
+
 ## Installation et lancement en local
 Cloner le dépôt
 ```bash
