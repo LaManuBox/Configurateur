@@ -8,6 +8,7 @@ namespace App\Modele;
 
 class Devis
 {
+    // Mêmes valeurs que la contrainte CHECK de devis.statut dans base.sql.
     public const STATUSES = ['en_attente', 'envoye', 'accepte', 'refuse'];
 
     /** @var array<int, LigneDevis> indexées par id d'objet */

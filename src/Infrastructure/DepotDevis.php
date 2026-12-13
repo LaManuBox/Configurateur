@@ -106,11 +106,11 @@ class DepotDevis
              ORDER BY p.ordre, o.nom'
         );
         $linesStatement->execute(['id' => $id]);
-        foreach ($linesStatement->fetchAll() as $l) {
-            $quote->addLine(DepotObjet::hydrate($l), (int) $l['quantite']);
+        foreach ($linesStatement->fetchAll() as $lineRow) {
+            $quote->addLine(DepotObjet::hydrate($lineRow), (int) $lineRow['quantite']);
         }
 
-        // Prix relu tel qu'il était le jour de la demande.
+        // prix_mensuel vient de devis_box : on relit le prix du jour de la demande, pas le tarif actuel.
         $boxStatement = $this->pdo->prepare(
             'SELECT db.quantite, db.prix_mensuel, b.id, b.nom, b.volume
              FROM devis_box db JOIN box b ON b.id = db.box_id
@@ -118,10 +118,11 @@ class DepotDevis
              ORDER BY b.volume'
         );
         $boxStatement->execute(['id' => $id]);
+        // Recommandation attend une box par exemplaire : une quantité de 2 donne deux fois la même box.
         $boxes = [];
-        foreach ($boxStatement->fetchAll() as $b) {
-            for ($i = 0; $i < (int) $b['quantite']; $i++) {
-                $boxes[] = DepotBox::hydrate($b);
+        foreach ($boxStatement->fetchAll() as $boxRow) {
+            for ($i = 0; $i < (int) $boxRow['quantite']; $i++) {
+                $boxes[] = DepotBox::hydrate($boxRow);
             }
         }
         $quote->setRecommendation(new Recommandation($quote->calculateTotalVolume(), $boxes));

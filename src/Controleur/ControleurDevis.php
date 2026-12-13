@@ -13,6 +13,7 @@ use App\Views\Vue;
 
 class ControleurDevis extends Controleur
 {
+    // Noms des champs de coordonnées dans le formulaire du configurateur.
     public const FIELDS = ['nom', 'prenom', 'email', 'telephone', 'date_debut', 'duree_mois'];
 
     public function __construct(Vue $view, private ServiceConfigurateur $service)
@@ -20,6 +21,7 @@ class ControleurDevis extends Controleur
         parent::__construct($view);
     }
 
+    // POST ?page=devis
     public function submit(): void
     {
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
@@ -38,6 +40,7 @@ class ControleurDevis extends Controleur
         }
         $items = is_array($_POST['objets'] ?? null) ? $_POST['objets'] : [];
 
+        // Demande refusée : on réaffiche le configurateur avec les messages et la saisie du client.
         try {
             $quote = $this->service->createQuote($items, $client);
         } catch (ErreurValidation $error) {
@@ -51,6 +54,7 @@ class ControleurDevis extends Controleur
         $this->redirect('?page=recapitulatif&id=' . $quote->getId());
     }
 
+    // GET ?page=recapitulatif&id=12
     public function showSummary(int $id): void
     {
         $allowed = $_SESSION['devis_crees'] ?? [];

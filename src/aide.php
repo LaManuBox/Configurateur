@@ -1,6 +1,6 @@
 <?php
 
-// Fonctions utilisées dans les gabarits : e() échappe le texte, prix() et volume() formatent les nombres.
+// Fonctions utilisées dans les gabarits : e() échappe le texte, price() et volume() formatent les nombres.
 
 declare(strict_types=1);
 

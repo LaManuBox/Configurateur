@@ -17,7 +17,7 @@ use App\Modele\Recommandation;
 class ServiceConfigurateur
 {
     public const MAX_QUANTITY = 99;
-    public const MAX_DURATION_MONTHS = 36;
+    public const MAX_DURATION_MONTHS = 36; // même limite que devis.duree_mois dans base.sql
 
     private DepotBox $boxRepository;
     private DepotObjet $itemRepository;
@@ -128,6 +128,8 @@ class ServiceConfigurateur
     }
 
     /**
+     * Vérifie la demande de devis, puis l'enregistre avec les box recommandées.
+     *
      * @param array<int|string, mixed> $items  id de l'objet => quantité, tels que reçus du formulaire
      * @param array<string, string>    $client nom, prenom, email, telephone, date_debut, duree_mois
      * @throws ErreurValidation dans ce cas, rien n'est enregistré
@@ -165,6 +167,8 @@ class ServiceConfigurateur
             $errors[] = 'Indiquez une durée entre 1 et ' . self::MAX_DURATION_MONTHS . ' mois.';
         }
 
+        // Valeurs par défaut si la date ou la durée est invalide : on vérifie quand même les objets,
+        // pour afficher toutes les erreurs en une seule fois.
         $quote = new Devis($lastName, $firstName, $email, $phone, $startDate ?? $today, $duration ?: 1, $this->coefficient);
         $this->addItems($quote, $items, $errors);
         if ($quote->getLines() === [] && $errors === []) {

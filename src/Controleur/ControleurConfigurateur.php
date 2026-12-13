@@ -18,11 +18,12 @@ class ControleurConfigurateur extends Controleur
         parent::__construct($view);
     }
 
-    // Aussi appelée par ControleurDevis pour réafficher le formulaire avec les erreurs.
+    // GET ?page=configurateur. Aussi appelée par ControleurDevis pour réafficher le formulaire avec les erreurs.
     public function show(array $errors = [], array $input = [], int $httpCode = 200): void
     {
         $rooms = $this->service->listItemsByRoom();
         $quantities = $this->cleanQuantities(is_array($input['objets'] ?? null) ? $input['objets'] : []);
+
         // Un objet qui n'existe pas (ou plus) est simplement retiré de la liste.
         $existing = [];
         foreach ($rooms as $items) {
@@ -57,6 +58,7 @@ class ControleurConfigurateur extends Controleur
     // Rien n'est enregistré : on applique le clic puis on réaffiche la page avec le nouveau calcul.
     public function recalculate(): void
     {
+        // Les coordonnées déjà tapées sont renvoyées dans la page pour ne pas être perdues.
         $input = [];
         foreach (ControleurDevis::FIELDS as $field) {
             $input[$field] = is_string($_POST[$field] ?? null) ? $_POST[$field] : '';
@@ -80,26 +82,8 @@ class ControleurConfigurateur extends Controleur
         $this->show([], ['objets' => array_filter($quantities)] + $input);
     }
 
-    /**
-     * Garde les quantités entières entre 1 et le maximum ; le reste est ignoré.
-     *
-     * @return array<int, int> id de l'objet => quantité
-     */
-    private function cleanQuantities(array $items): array
-    {
-        $quantities = [];
-        foreach ($items as $id => $quantity) {
-            $quantity = filter_var($quantity, FILTER_VALIDATE_INT, [
-                'options' => ['min_range' => 1, 'max_range' => ServiceConfigurateur::MAX_QUANTITY],
-            ]);
-            if ($quantity !== false) {
-                $quantities[(int) $id] = $quantity;
-            }
-        }
-        return $quantities;
-    }
-
-    // GET ?page=calcul&objets[3]=2&objets[18]=10 : appelé par le front à chaque ajout ou retrait.
+    // GET ?page=calcul&objets[3]=2&objets[18]=10 : le même calcul, en JSON, pour le JavaScript du front
+    // (adresse indiquée dans l'attribut data-url-calcul du formulaire).
     public function calculate(): void
     {
         $items = is_array($_GET['objets'] ?? null) ? $_GET['objets'] : [];
@@ -123,5 +107,24 @@ class ControleurConfigurateur extends Controleur
             'prix_mensuel'   => $recommendation->calculateMonthlyPrice(),
             'contact_direct' => $recommendation->isDirectContact(),
         ]);
+    }
+
+    /**
+     * Garde les quantités entières entre 1 et le maximum ; le reste est ignoré.
+     *
+     * @return array<int, int> id de l'objet => quantité
+     */
+    private function cleanQuantities(array $items): array
+    {
+        $quantities = [];
+        foreach ($items as $id => $quantity) {
+            $quantity = filter_var($quantity, FILTER_VALIDATE_INT, [
+                'options' => ['min_range' => 1, 'max_range' => ServiceConfigurateur::MAX_QUANTITY],
+            ]);
+            if ($quantity !== false) {
+                $quantities[(int) $id] = $quantity;
+            }
+        }
+        return $quantities;
     }
 }

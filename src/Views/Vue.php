@@ -12,7 +12,6 @@ class Vue
     {
     }
 
-    // Rend le gabarit demandé puis l'insère dans layout.php.
     public function render(string $template, array $data = []): string
     {
         $content = $this->execute($template, $data);
@@ -30,6 +29,7 @@ class Vue
             throw new \RuntimeException("Gabarit introuvable : $template");
         }
 
+        // Chaque clé de $data devient une variable du gabarit : ['quote' => …] donne $quote.
         extract($data, EXTR_SKIP);
         ob_start();
         try {
