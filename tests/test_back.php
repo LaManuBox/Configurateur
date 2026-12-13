@@ -1,6 +1,6 @@
 <?php
 
-// Tests du back, sur une base en mémoire (la vraie base n'est pas touchée) : php tests/test_back.php
+// Tests du back, sur une base en mémoire (la vraie base n'est pas touchée).
 
 declare(strict_types=1);
 
