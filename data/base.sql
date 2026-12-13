@@ -124,7 +124,7 @@ INSERT INTO ligne_devis (devis_id, objet_id, quantite) VALUES
   (1,  8,  1),
   (1, 11,  1),
   (1, 19, 10);
-  
+
 INSERT INTO devis_box (devis_id, box_id, quantite, prix_mensuel) VALUES
   (1, 1, 1, 69.00);
 

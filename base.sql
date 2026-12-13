@@ -91,7 +91,7 @@ INSERT INTO box (nom, volume, prix_mensuel) VALUES
 
 INSERT INTO piece (nom, ordre) VALUES
   ('Salon', 1), ('Chambre', 2), ('Cuisine', 3), ('Bureau', 4), ('Salle de bain et linge', 5), ('Cartons', 6);
-  
+
 INSERT INTO objet (piece_id, nom, longueur, largeur, hauteur, image) VALUES
   (1, 'Canapé 3 places',      210,  90,  85, 'img/objets/canape.png'),
   (1, 'Fauteuil',              85,  85,  95, 'img/objets/fauteuil.png'),
@@ -124,7 +124,7 @@ INSERT INTO ligne_devis (devis_id, objet_id, quantite) VALUES
   (1,  8,  1),
   (1, 11,  1),
   (1, 19, 10);
-  
+
 INSERT INTO devis_box (devis_id, box_id, quantite, prix_mensuel) VALUES
   (1, 1, 1, 69.00);
 
@@ -142,4 +142,3 @@ JOIN objet o       ON o.id = l.objet_id
 GROUP BY d.id;
 
 COMMIT;
-
