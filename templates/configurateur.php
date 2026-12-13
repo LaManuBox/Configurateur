@@ -73,14 +73,16 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
 
     <fieldset>
         <legend>Objet sur mesure</legend>
-        <label>Nom <input type="text" name="Votre objet" maxlength="100" required value="<?= e($value('Votre objet')) ?>"></label><br>
-        <label>Longueur (cm) <input type="number" name="Longueur" maxlength="3" required value="<?= e($value('Longueur')) ?>"></label><br>
-        <label>Largeur (cm) <input type="number" name="Largeur" maxlength="3" required value="<?= e($value('Largeur')) ?>"></label><br>
-        <label>Hauteur (cm) <input type="number" name="Hauteur" maxlength="3" required value="<?= e($value('Hauteur')) ?>"></label><br>
-        <label>Quantité<input type="number" name="Quantité" maxlength="" required value="<?= e($value('Quantité')) ?>"></label><br>
+        <!-- Pas de « required » ici : ces champs bloqueraient l'envoi de la demande de devis. -->
+        <label>Nom <input type="text" name="Votre objet" maxlength="100" value="<?= e($value('Votre objet')) ?>"></label><br>
+        <label>Longueur (cm) <input type="number" name="Longueur" maxlength="3" value="<?= e($value('Longueur')) ?>"></label><br>
+        <label>Largeur (cm) <input type="number" name="Largeur" maxlength="3" value="<?= e($value('Largeur')) ?>"></label><br>
+        <label>Hauteur (cm) <input type="number" name="Hauteur" maxlength="3" value="<?= e($value('Hauteur')) ?>"></label><br>
+        <label>Quantité <input type="number" name="Quantité" value="<?= e($value('Quantité')) ?>"></label><br>
         <div class="form__row">
-                <input id="pose-au-sol" class="form__checkbox" type="checkbox" name="pose_au_sol" value="1" <?= !empty($value('pose_au_sol')) ? 'checked' : '' ?>>
-                <label for="pose-au-sol" class="form__champ">Posé au sol</label>
+            <input id="pose-au-sol" class="form__checkbox" type="checkbox" name="pose_au_sol" value="1" <?= !empty($value('pose_au_sol')) ? 'checked' : '' ?>>
+            <label for="pose-au-sol" class="form__champ">Posé au sol</label>
+        </div>
         <!-- Le serveur ne gère pas encore cette action : pour l'instant, le clic ne fait que réafficher la page. -->
         <?= $button('ajouter-sur-mesure', 'resultat', '+ Ajouter cet objet', 'Ajouter cet objet') ?>
     </fieldset>

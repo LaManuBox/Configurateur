@@ -186,6 +186,7 @@ verify('la demande de devis contient chaque coordonnée une seule fois', array_f
     $devisFields,
     fn (string $field): bool => substr_count($html, 'name="' . $field . '"') !== 1
 ) === []);
+verify('« Objet sur mesure » ne bloque pas l\'envoi du devis', !preg_match('/name="(Votre objet|Longueur|Largeur|Hauteur|Quantité)"[^>]*required/u', $html));
 
 echo "\nBoutons + / − / × sans JavaScript (POST ?page=configurateur)\n";
 $click = function (string $action, array $items) use ($page, $controller): string {
