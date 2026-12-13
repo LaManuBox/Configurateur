@@ -28,17 +28,8 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
     e($action), e($anchor), e($title), e($text)
 );
 ?>
-<div data-maj="erreurs">
-    <?php if ($errors !== []): ?>
-        <ul role="alert">
-            <?php foreach ($errors as $error): ?>
-                <li><?= e($error) ?></li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
-</div>
-
-<form method="post" action="?page=devis" id="configurateur" data-url-calcul="?page=calcul">
+<!-- #devis : si la demande est refusée, la page revient au formulaire, où s'affichent les erreurs. -->
+<form method="post" action="?page=devis#devis" id="configurateur" data-url-calcul="?page=calcul">
     <input type="hidden" name="jeton" value="<?= e($token) ?>">
     <!-- Premier bouton du formulaire : la touche Entrée envoie la demande de devis, pas un « − ». -->
     <button type="submit" hidden>Envoyer ma demande</button>
@@ -171,6 +162,16 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
     <section id="devis">
         <h2>Votre demande de devis</h2>
         <p>La liste de vos objets est jointe automatiquement à votre demande.</p>
+        <!-- Messages du serveur quand la demande est refusée (aucun objet, e-mail invalide…). -->
+        <div data-maj="erreurs">
+            <?php if ($errors !== []): ?>
+                <ul role="alert">
+                    <?php foreach ($errors as $error): ?>
+                        <li><?= e($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </div>
         <fieldset>
             <legend>Vos coordonnées</legend>
             <label>Nom <input type="text" autocomplete="family-name" name="nom" maxlength="100" required value="<?= e($value('nom')) ?>"></label><br>
