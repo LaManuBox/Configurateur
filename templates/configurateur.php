@@ -4,6 +4,8 @@
  * puis demande de devis (coordonnées) qui mène au récapitulatif.
  * Chaque bouton + / − / × renvoie le formulaire à ?page=configurateur,
  * le serveur applique le clic, recalcule et réaffiche la page.
+ * Avec JavaScript (assets/js/configurateur.js), ce même envoi se fait en arrière-plan : seules les zones
+ * marquées data-maj sont remplacées, la page ne bouge pas. Le front doit garder ces attributs data-maj.
  * Gabarit provisoire, à remplacer par le front en gardant les variables et les noms de champs.
  *
  * @var array<string, \App\Modele\Objet[]> $rooms         nom de la pièce => objets
@@ -26,22 +28,26 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
     e($action), e($anchor), e($title), e($text)
 );
 ?>
-<?php if ($errors !== []): ?>
-    <ul role="alert">
-        <?php foreach ($errors as $error): ?>
-            <li><?= e($error) ?></li>
-        <?php endforeach; ?>
-    </ul>
-<?php endif; ?>
+<div data-maj="erreurs">
+    <?php if ($errors !== []): ?>
+        <ul role="alert">
+            <?php foreach ($errors as $error): ?>
+                <li><?= e($error) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+</div>
 
 <form method="post" action="?page=devis" id="configurateur" data-url-calcul="?page=calcul">
     <input type="hidden" name="jeton" value="<?= e($token) ?>">
     <!-- Premier bouton du formulaire : la touche Entrée envoie la demande de devis, pas un « − ». -->
     <button type="submit" hidden>Envoyer ma demande</button>
 
-    <?php foreach ($quantities as $id => $count): ?>
-        <input type="hidden" name="objets[<?= $id ?>]" value="<?= $count ?>">
-    <?php endforeach; ?>
+    <div data-maj="quantites">
+        <?php foreach ($quantities as $id => $count): ?>
+            <input type="hidden" name="objets[<?= $id ?>]" value="<?= $count ?>">
+        <?php endforeach; ?>
+    </div>
 
     <section>
         <h2>Choisissez vos objets</h2>
@@ -61,7 +67,7 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
                             </div>
                             <div class="objet-quantite">
                                 <?= $button("retirer-$id", "objet-$id", '−', "Retirer : $name") ?>
-                                <span><?= $quantities[$id] ?? 0 ?></span>
+                                <span data-maj="compteur-<?= $id ?>"><?= $quantities[$id] ?? 0 ?></span>
                                 <?= $button("ajouter-$id", "objet-$id", '+', "Ajouter : $name") ?>
                             </div>
                         </div>
@@ -87,7 +93,7 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
         <?= $button('ajouter-sur-mesure', 'resultat', '+ Ajouter cet objet', 'Ajouter cet objet') ?>
     </fieldset>
 
-    <section id="resultat">
+    <section id="resultat" data-maj="resultat">
         <h2>Votre volume et le box adapté</h2>
 
         <div class="resultat-liste">

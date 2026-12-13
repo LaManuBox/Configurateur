@@ -9,6 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title ?? 'Configurateur') ?></title>
     <link rel="stylesheet" href="css/app.css">
+    <script src="assets/js/configurateur.js" defer></script>
 </head>
 <body>
     <header>
