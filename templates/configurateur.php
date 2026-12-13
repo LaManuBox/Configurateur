@@ -1,21 +1,20 @@
 <?php
 /**
- * Page du configurateur : bibliothèque d'objets par pièce, liste des objets choisis et box recommandée,
- * puis demande de devis (coordonnées) qui mène au récapitulatif.
- * Chaque bouton + / − / × renvoie le formulaire à ?page=configurateur,
- * le serveur applique le clic, recalcule et réaffiche la page.
- * Avec JavaScript (assets/js/configurateur.js), ce même envoi se fait en arrière-plan : seules les zones
- * marquées data-maj sont remplacées, la page ne bouge pas. Le front doit garder ces attributs data-maj.
- * Gabarit provisoire, à remplacer par le front en gardant les variables et les noms de champs.
+ * Page du configurateur : objets par pièce, liste choisie et box recommandée, puis demande de devis.
  *
- * @var array<string, \App\Modele\Objet[]> $rooms         nom de la pièce => objets
- * @var array<int, int>                    $quantities      id de l'objet => quantité choisie
+ * Les boutons + / − / × renvoient le formulaire à ?page=configurateur : le serveur applique le clic
+ * et réaffiche la page. Avec assets/js/configurateur.js, cet envoi se fait sans recharger la page
+ * et seules les zones data-maj sont remplacées.
+ * Pour le front : garder les attributs data-maj, les noms des champs et les variables ci-dessous.
+ *
+ * @var array<string, \App\Modele\Objet[]> $rooms          nom de la pièce => objets
+ * @var array<int, int>                    $quantities     id de l'objet => quantité choisie
  * @var \App\Modele\Recommandation         $recommendation box conseillées pour ces quantités
- * @var \App\Modele\Box|null               $tooSmallBox  pour « Pourquoi pas plus petit ? »
- * @var float                              $coefficient
- * @var string                             $token
- * @var string[]                           $errors
- * @var array                              $input         coordonnées à réafficher
+ * @var \App\Modele\Box|null               $tooSmallBox    pour « Pourquoi pas plus petit ? »
+ * @var float                              $coefficient    coefficient de remplissage
+ * @var string                             $token          jeton anti-CSRF
+ * @var string[]                           $errors         messages si la demande est refusée
+ * @var array                              $input          saisie à réafficher
  */
 $value = fn (string $key): string => is_string($input[$key] ?? null) ? $input[$key] : '';
 $itemCount = array_sum($quantities);
@@ -34,6 +33,7 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
     <!-- Premier bouton du formulaire : la touche Entrée envoie la demande de devis, pas un « − ». -->
     <button type="submit" hidden>Envoyer ma demande</button>
 
+    <!-- Quantités choisies : c'est ce que le serveur lit à chaque envoi du formulaire. -->
     <div data-maj="quantites">
         <?php foreach ($quantities as $id => $count): ?>
             <input type="hidden" name="objets[<?= $id ?>]" value="<?= $count ?>">
@@ -80,7 +80,7 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
             <input id="pose-au-sol" class="form__checkbox" type="checkbox" name="pose_au_sol" value="1" <?= !empty($value('pose_au_sol')) ? 'checked' : '' ?>>
             <label for="pose-au-sol" class="form__champ">Posé au sol</label>
         </div>
-        <!-- Le serveur ne gère pas encore cette action : pour l'instant, le clic ne fait que réafficher la page. -->
+        <!-- À faire : le serveur ne gère pas encore l'action « ajouter-sur-mesure », le clic réaffiche seulement la page. -->
         <?= $button('ajouter-sur-mesure', 'resultat', '+ Ajouter cet objet', 'Ajouter cet objet') ?>
     </fieldset>
 
@@ -111,8 +111,8 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
             </ul>
         </div>
 
-        <!-- Emplacement de la vue 3D (Three.js, plus tard). -->
-        
+        <!-- Emplacement prévu pour la vue 3D du box (Three.js). -->
+
         <aside class="box-recommande">
             <p>Notre recommendation</p>
             <?php if ($recommendation->isDirectContact()): ?>

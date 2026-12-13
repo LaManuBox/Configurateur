@@ -1,24 +1,21 @@
 // Boutons + / − / × et « Tout effacer » du configurateur, sans recharger la page.
-//
-// Sans JavaScript, chaque clic envoie le formulaire : le serveur recalcule et renvoie toute la page,
-// qui se recharge et saute à l'ancre (#objet-12, #resultat).
-// Ici, le même envoi est fait en arrière-plan (fetch). On lit la page renvoyée par le serveur et on ne
-// remplace que les zones marquées data-maj : la page ne bouge pas, les pièces ouvertes et le texte
-// déjà tapé sont gardés. Le calcul reste fait par le serveur : aucune règle n'est recopiée ici.
+// Le formulaire est envoyé en arrière-plan, puis seules les zones marquées data-maj sont remplacées
+// par celles de la page renvoyée. Le calcul reste fait par le serveur.
+// Sans JavaScript, le formulaire est envoyé normalement et la page se recharge.
 (() => {
     const form = document.getElementById('configurateur');
     if (!form || !window.fetch || !window.DOMParser) {
         return;
     }
 
-    // Les clics sont traités un par un : chaque envoi part des quantités mises à jour par le précédent.
+    // Un clic à la fois : chaque envoi part des quantités renvoyées par le précédent.
     let queue = Promise.resolve();
-    // Vrai pendant un envoi classique de secours : on laisse alors le navigateur recharger la page.
+    // Passe à true si l'envoi en arrière-plan échoue : on revient à l'envoi classique.
     let fallback = false;
 
     form.addEventListener('submit', (event) => {
         const button = event.submitter;
-        // « Envoyer ma demande de devis », touche Entrée… : envoi normal vers ?page=devis.
+        // Demande de devis (bouton ou touche Entrée) : envoi classique vers ?page=devis.
         if (fallback || !button || button.name !== 'action') {
             return;
         }
@@ -26,7 +23,7 @@
         queue = queue
             .then(() => refresh(button))
             .catch(() => {
-                // Réponse inattendue ou réseau coupé : on refait le clic à l'ancienne.
+                // Réponse inattendue ou réseau coupé : on refait le clic avec un envoi classique.
                 fallback = true;
                 if (form.contains(button)) {
                     button.click();
@@ -40,7 +37,7 @@
         const data = new FormData(form);
         data.append(button.name, button.value);
 
-        // Même adresse que le bouton (?page=configurateur), sans l'ancre.
+        // Adresse du bouton (?page=configurateur), sans l'ancre.
         const url = new URL(button.formAction, window.location.href);
         url.hash = '';
 
