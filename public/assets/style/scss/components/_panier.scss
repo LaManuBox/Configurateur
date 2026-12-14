@@ -47,9 +47,9 @@
   color: var(--bg);
   font-weight: bolder;
   border: none;
-  border-radius: 50%;
-  padding: 10px;
-  width: 32px;
+  border-radius: 18px;
+  padding: 0 v.$spacing-md;
+  width: max-content;
   height: 32px;
   cursor: pointer;
 }
