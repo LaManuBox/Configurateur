@@ -3,6 +3,7 @@
 // Règles métier : calcul du volume, recommandation de box, vérification de la demande de devis.
 
 declare(strict_types=1);
+
 namespace App\Service;
 
 use App\Infrastructure\DepotBox;
@@ -16,11 +17,13 @@ use App\Modele\Recommandation;
 class ServiceConfigurateur
 {
     public const MAX_QUANTITY = 99;
-    public const MAX_DURATION_MONTHS = 36;
+    public const MAX_DURATION_MONTHS = 36; // même limite que devis.duree_mois dans base.sql
+
     private DepotBox $boxRepository;
     private DepotObjet $itemRepository;
     private DepotDevis $quoteRepository;
     private float $coefficient;
+
     public function __construct(
         ?DepotBox $boxRepository = null,
         ?DepotObjet $itemRepository = null,
@@ -48,13 +51,42 @@ class ServiceConfigurateur
     {
         return $this->itemRepository->findByRoom();
     }
+
     public function getCoefficient(): float
     {
         return $this->coefficient;
     }
+
     public function findQuote(int $id): ?Devis
     {
         return $this->quoteRepository->findById($id);
+    }
+
+    /**
+     * Sélection reçue du formulaire, nettoyée pour l'affichage : on garde les objets qui existent,
+     * avec une quantité entière entre 1 et le maximum ; le reste est ignoré.
+     * (La demande de devis, elle, refuse une sélection invalide : voir createQuote.)
+     *
+     * @param array<int|string, mixed> $items id de l'objet => quantité, tels que reçus du formulaire
+     * @return array<int, int> id de l'objet => quantité
+     */
+    public function cleanQuantities(array $items): array
+    {
+        $existing = [];
+        foreach ($this->itemRepository->findAll() as $item) {
+            $existing[$item->getId()] = true;
+        }
+
+        $quantities = [];
+        foreach ($items as $id => $quantity) {
+            $quantity = filter_var($quantity, FILTER_VALIDATE_INT, [
+                'options' => ['min_range' => 1, 'max_range' => self::MAX_QUANTITY],
+            ]);
+            if ($quantity !== false && isset($existing[(int) $id])) {
+                $quantities[(int) $id] = $quantity;
+            }
+        }
+        return $quantities;
     }
 
     /**
@@ -123,7 +155,9 @@ class ServiceConfigurateur
     }
 
     /**
-     * @param array<int|string, mixed> $items id de l'objet => quantité, tels que reçus du formulaire
+     * Vérifie la demande de devis, puis l'enregistre avec les box recommandées.
+     *
+     * @param array<int|string, mixed> $items  id de l'objet => quantité, tels que reçus du formulaire
      * @param array<string, string>    $client nom, prenom, email, telephone, date_debut, duree_mois
      * @throws ErreurValidation dans ce cas, rien n'est enregistré
      */
@@ -143,6 +177,7 @@ class ServiceConfigurateur
         if (!preg_match('/^\+?[0-9 .-]+$/', $phone) || strlen($digits) < 10 || strlen($digits) > 15) {
             $errors[] = 'Indiquez un numéro de téléphone valide.';
         }
+
         $startDate = \DateTimeImmutable::createFromFormat('!Y-m-d', (string) ($client['date_debut'] ?? ''));
         $today = new \DateTimeImmutable('today');
         if ($startDate === false || $startDate->format('Y-m-d') !== ($client['date_debut'] ?? '')) {
@@ -159,6 +194,8 @@ class ServiceConfigurateur
             $errors[] = 'Indiquez une durée entre 1 et ' . self::MAX_DURATION_MONTHS . ' mois.';
         }
 
+        // Valeurs par défaut si la date ou la durée est invalide : on vérifie quand même les objets,
+        // pour afficher toutes les erreurs en une seule fois.
         $quote = new Devis($lastName, $firstName, $email, $phone, $startDate ?? $today, $duration ?: 1, $this->coefficient);
         $this->addItems($quote, $items, $errors);
         if ($quote->getLines() === [] && $errors === []) {
@@ -172,6 +209,7 @@ class ServiceConfigurateur
         $this->quoteRepository->save($quote);
         return $quote;
     }
+
     private function emptyQuote(): Devis
     {
         return new Devis('', '', '', '', new \DateTimeImmutable('today'), 1, $this->coefficient);
@@ -181,7 +219,7 @@ class ServiceConfigurateur
      * Vérifie les quantités reçues et ajoute les objets au devis.
      *
      * @param array<int|string, mixed> $items
-     * @param string[]$errors complété en cas de problème
+     * @param string[]                 $errors complété en cas de problème
      */
     private function addItems(Devis $quote, array $items, array &$errors): void
     {

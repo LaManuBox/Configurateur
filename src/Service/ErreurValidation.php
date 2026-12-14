@@ -3,7 +3,9 @@
 // Exception levée quand la saisie est invalide ; elle transporte les messages à afficher.
 
 declare(strict_types=1);
+
 namespace App\Service;
+
 class ErreurValidation extends \RuntimeException
 {
     /** @param string[] $errors messages à afficher au client */
@@ -11,7 +13,7 @@ class ErreurValidation extends \RuntimeException
     {
         parent::__construct(implode(' ', $errors));
     }
-    
+
     /** @return string[] */
     public function getErrors(): array
     {

@@ -4,6 +4,7 @@
 // À lancer serveur arrêté : une connexion ouverte empêche l'écriture et laisse la base verrouillée.
 
 declare(strict_types=1);
+
 $root = dirname(__DIR__);
 $config = require $root . '/config/config.php';
 

@@ -3,7 +3,9 @@
 // Box conseillées pour un volume : une box, deux box, ou aucune (contact direct).
 
 declare(strict_types=1);
+
 namespace App\Modele;
+
 class Recommandation
 {
     /** @param Box[] $boxes une même box peut apparaître deux fois */
@@ -12,6 +14,7 @@ class Recommandation
         private array $boxes,
     ) {
     }
+
     public function getVolume(): float
     {
         return $this->volume;
@@ -22,11 +25,13 @@ class Recommandation
     {
         return $this->boxes;
     }
+
     // Trop volumineux même pour deux box : l'équipe recontacte le client.
     public function isDirectContact(): bool
     {
         return $this->boxes === [] && $this->volume > 0;
     }
+
     // Volume total des box conseillées, en m³.
     public function calculateCapacity(): float
     {
@@ -36,12 +41,14 @@ class Recommandation
         }
         return $capacity;
     }
+
     // Pourcentage de la capacité occupé par le volume à ranger.
     public function calculateFillRate(): int
     {
         $capacity = $this->calculateCapacity();
         return $capacity > 0 ? (int) round($this->volume / $capacity * 100) : 0;
     }
+
     public function calculateMonthlyPrice(): float
     {
         $price = 0.0;

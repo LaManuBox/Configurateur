@@ -1,20 +1,22 @@
 <?php
 
 /**
- * Page du configurateur : bibliothèque d'objets par pièce, demande de devis, puis liste des objets
- * choisis et box recommandée.
- * Chaque bouton + / − / × renvoie le formulaire à ?page=configurateur,
- * le serveur applique le clic, recalcule et réaffiche la page.
- * Gabarit provisoire, à remplacer par le front en gardant les variables et les noms de champs.
+ * Page du configurateur : objets par pièce, liste choisie et box recommandée.
  *
- * @var array<string, \App\Modele\Objet[]> $rooms         nom de la pièce => objets
- * @var array<int, int>                    $quantities      id de l'objet => quantité choisie
+ * Les boutons + / − / × renvoient le formulaire à ?page=configurateur : le serveur applique le clic
+ * et réaffiche la page. Avec assets/js/configurateur.js, cet envoi se fait sans recharger la page
+ * et seules les zones data-maj sont remplacées.
+ * « Réserver mon box » envoie la sélection à ?page=reservation : page « Votre demande de devis » (templates/devis.php).
+ * Pour le front : garder les attributs data-maj, les noms des champs et les variables ci-dessous.
+ *
+ * @var array<string, \App\Modele\Objet[]> $rooms          nom de la pièce => objets
+ * @var array<int, int>                    $quantities     id de l'objet => quantité choisie
  * @var \App\Modele\Recommandation         $recommendation box conseillées pour ces quantités
- * @var \App\Modele\Box|null               $tooSmallBox  pour « Pourquoi pas plus petit ? »
- * @var float                              $coefficient
- * @var string                             $token
- * @var string[]                           $errors
- * @var array                              $input         coordonnées à réafficher
+ * @var \App\Modele\Box|null               $tooSmallBox    pour « Pourquoi pas plus petit ? »
+ * @var float                              $coefficient    coefficient de remplissage
+ * @var string                             $token          jeton anti-CSRF
+ * @var string[]                           $errors         messages (ex. « Réserver » sans aucun objet)
+ * @var array                              $input          saisie à réafficher
  */
 $value = fn(string $key): string => is_string($input[$key] ?? null) ? $input[$key] : '';
 $itemCount = array_sum($quantities);
@@ -32,14 +34,6 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
     e($text)
 );
 ?>
-<?php if ($errors !== []): ?>
-    <ul class="configurateur__erreurs" role="alert">
-        <?php foreach ($errors as $error): ?>
-            <li class="configurateur__erreur"><?= e($error) ?></li>
-        <?php endforeach; ?>
-    </ul>
-<?php endif; ?>
-
 <section class="hero l-hero">
     <div class="hero__content">
         <p class="hero__sub--title">Guide des tailles de box</p>
@@ -49,21 +43,44 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
     <img class="hero__img" src="assets/img/montage.webp" alt="Illustration 3D d'objets stockés">
 </section>
 
-<form class="configurateur" method="post" action="?page=devis" id="configurateur" data-url-calcul="?page=calcul">
-    <!-- Emplacement de la vue 3D (Three.js, plus tard). -->
+<form class="configurateur" method="post" action="?page=configurateur" id="configurateur" data-url-calcul="?page=calcul">
     <input class="configurateur__jeton" type="hidden" name="jeton" value="<?= e($token) ?>">
-    <?php foreach ($quantities as $id => $count): ?>
-        <input type="hidden" name="objets[<?= $id ?>]" value="<?= $count ?>">
+    <!-- Premier bouton du formulaire : la touche Entrée (dans « Objet sur mesure ») ajoute l'objet, au lieu d'un « − ». -->
+    <button type="submit" name="action" value="ajouter-sur-mesure" formaction="?page=configurateur#resultat" formnovalidate hidden>Ajouter cet objet</button>
+
+    <!-- Coordonnées déjà tapées sur la page de devis (retour par « Modifier ma sélection ») :
+         renvoyées avec « Réserver mon box » pour ne pas être perdues. -->
+    <?php foreach (\App\Controleur\ControleurDevis::FIELDS as $field): ?>
+        <?php if ($value($field) !== ''): ?>
+            <input type="hidden" name="<?= $field ?>" value="<?= e($value($field)) ?>">
+        <?php endif; ?>
     <?php endforeach; ?>
+
+    <!-- Quantités choisies : c'est ce que le serveur lit à chaque envoi du formulaire. -->
+    <div data-maj="quantites">
+        <?php foreach ($quantities as $id => $count): ?>
+            <input type="hidden" name="objets[<?= $id ?>]" value="<?= $count ?>">
+        <?php endforeach; ?>
+    </div>
 
     <section class="configurateur__section configurateur__section--objets">
         <div class="configurateur__layout">
             <h2 class="configurateur__titre">Choisissez vos objets</h2>
+            <!-- Emplacement prévu pour la vue 3D du box (Three.js) : image en attendant. -->
             <div class="configurateur__render">
                 <img class="configurateur__canva" src="assets/img/Rendu20m3.webp" alt="">
             </div>
         </div>
-        <div class="configurateur__layout">
+        <!-- Liste et recommandation : zone remplacée par assets/js/configurateur.js après chaque clic. -->
+        <div class="configurateur__layout" id="resultat" data-maj="resultat">
+            <?php if ($errors !== []): ?>
+                <ul class="configurateur__erreurs" role="alert">
+                    <?php foreach ($errors as $error): ?>
+                        <li class="configurateur__erreur"><?= e($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+
             <div class="panier">
                 <div class="panier__hero">
                     <div class="panier__layout">
@@ -130,7 +147,11 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                 <?php elseif (count($recommendation->getBoxes()) > 1): ?>
                     <p class="recommandation__raison">Votre volume dépasse la plus grande box : il en faut deux.</p>
                 <?php endif; ?>
-                <button class="bouton bouton--primary" type="submit">Réserver mon box</button>
+                <?php if ($itemCount > 0): ?>
+                    <!-- Mène à la page « Votre demande de devis » avec la sélection (pas de name="action" :
+                         le JavaScript laisse passer cet envoi, la page change). -->
+                    <button class="bouton bouton--primary" type="submit" formaction="?page=reservation" formnovalidate>Réserver mon box</button>
+                <?php endif; ?>
                 <p class="recommandation__note">
                     <small>Volume des objets x <?= number_format($coefficient, 2, ',', '') ?> pour tenir compte des vides entre les objets.</small>
                 </p>
@@ -161,7 +182,7 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                             </div>
                             <div class="objet__quantite">
                                 <?= $button("retirer-$id", "objet-$id", '-', "Retirer : $name") ?>
-                                <span class="objet__compteur"><?= $quantities[$id] ?? 0 ?></span>
+                                <span class="objet__compteur" data-maj="compteur-<?= $id ?>"><?= $quantities[$id] ?? 0 ?></span>
                                 <?= $button("ajouter-$id", "objet-$id", '+', "Ajouter : $name") ?>
                             </div>
                         </div>
@@ -173,17 +194,18 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
 
     <fieldset class="form">
         <legend class="form__legende">Objet sur mesure</legend>
+        <!-- Pas de « required » ici : ces champs bloqueraient l'envoi de la demande de devis. -->
         <div class="form__layout">
-            <label class="form__champ">Nom <input class="form__input" type="text" name="Votre objet" maxlength="100" required value="<?= e($value('Votre objet')) ?>"></label>
-            <label class="form__champ">Longueur (cm) <input class="form__input" type="number" name="Longueur" maxlength="3" required value="<?= e($value('Longueur')) ?>"></label>
-            <label class="form__champ">Largeur (cm) <input class="form__input" type="number" name="Largeur" maxlength="3" required value="<?= e($value('Largeur')) ?>"></label>
-            <label class="form__champ">Hauteur (cm) <input class="form__input" type="number" name="Hauteur" maxlength="3" required value="<?= e($value('Hauteur')) ?>"></label>
-            <label class="form__champ">Quantité <input class="form__input" type="number" name="Quantité" required value="<?= e($value('Quantité')) ?>"></label>
-            <label class="form__champ">Durée estimée (mois) <input class="form__input" type="number" name="duree_mois" min="1" max="36" required value="<?= e($value('duree_mois')) ?>"></label>
+            <label class="form__champ">Nom <input class="form__input" type="text" name="Votre objet" maxlength="100" value="<?= e($value('Votre objet')) ?>"></label>
+            <label class="form__champ">Longueur (cm) <input class="form__input" type="number" name="Longueur" maxlength="3" value="<?= e($value('Longueur')) ?>"></label>
+            <label class="form__champ">Largeur (cm) <input class="form__input" type="number" name="Largeur" maxlength="3" value="<?= e($value('Largeur')) ?>"></label>
+            <label class="form__champ">Hauteur (cm) <input class="form__input" type="number" name="Hauteur" maxlength="3" value="<?= e($value('Hauteur')) ?>"></label>
+            <label class="form__champ">Quantité <input class="form__input" type="number" name="Quantité" value="<?= e($value('Quantité')) ?>"></label>
             <div class="form__row">
                 <input id="pose-au-sol" class="form__checkbox" type="checkbox" name="pose_au_sol" value="1" <?= !empty($value('pose_au_sol')) ? 'checked' : '' ?>>
                 <label for="pose-au-sol" class="form__champ">Posé au sol</label>
             </div>
+            <!-- À faire : le serveur ne gère pas encore l'action « ajouter-sur-mesure », le clic réaffiche seulement la page. -->
             <?= $button('ajouter-sur-mesure', 'resultat', '+ Ajouter cet objet', 'Ajouter cet objet') ?>
         </div>
     </fieldset>

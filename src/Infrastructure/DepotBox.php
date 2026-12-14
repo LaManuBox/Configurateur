@@ -3,9 +3,12 @@
 // Requêtes SQL sur la table box.
 
 declare(strict_types=1);
+
 namespace App\Infrastructure;
+
 use App\Modele\Box;
 use PDO;
+
 class DepotBox
 {
     private PDO $pdo;
@@ -22,6 +25,7 @@ class DepotBox
         $statement->execute();
         return array_map([self::class, 'hydrate'], $statement->fetchAll());
     }
+
     public function findById(int $id): ?Box
     {
         $statement = $this->pdo->prepare('SELECT * FROM box WHERE id = :id');
@@ -29,6 +33,7 @@ class DepotBox
         $row = $statement->fetch();
         return $row ? self::hydrate($row) : null;
     }
+
     public static function hydrate(array $row): Box
     {
         return new Box(

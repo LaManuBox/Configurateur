@@ -3,13 +3,17 @@
 // Requêtes SQL sur les tables devis, ligne_devis et devis_box : enregistrer et relire une demande.
 
 declare(strict_types=1);
+
 namespace App\Infrastructure;
+
 use App\Modele\Devis;
 use App\Modele\Recommandation;
 use PDO;
+
 class DepotDevis
 {
     private PDO $pdo;
+
     public function __construct(?PDO $pdo = null)
     {
         $this->pdo = $pdo ?? ConnexionBdd::getConnection();
@@ -54,10 +58,10 @@ class DepotDevis
             );
             foreach ($quote->getRecommendation()?->group() ?? [] as $group) {
                 $boxStatement->execute([
-                    'devis_id'=> $id,
-                    'box_id'=> $group['box']->getId(),
-                    'quantite'=> $group['quantity'],
-                    'prix_mensuel'=> $group['box']->getMonthlyPrice(),
+                    'devis_id'     => $id,
+                    'box_id'       => $group['box']->getId(),
+                    'quantite'     => $group['quantity'],
+                    'prix_mensuel' => $group['box']->getMonthlyPrice(),
                 ]);
             }
 
@@ -70,6 +74,7 @@ class DepotDevis
         $quote->setId($id);
         return $id;
     }
+
     public function findById(int $id): ?Devis
     {
         $statement = $this->pdo->prepare('SELECT * FROM devis WHERE id = :id');
@@ -101,11 +106,11 @@ class DepotDevis
              ORDER BY p.ordre, o.nom'
         );
         $linesStatement->execute(['id' => $id]);
-        foreach ($linesStatement->fetchAll() as $l) {
-        $quote->addLine(DepotObjet::hydrate($l), (int) $l['quantite']);
+        foreach ($linesStatement->fetchAll() as $lineRow) {
+            $quote->addLine(DepotObjet::hydrate($lineRow), (int) $lineRow['quantite']);
         }
 
-        // Prix relu tel qu'il était le jour de la demande.
+        // prix_mensuel vient de devis_box : on relit le prix du jour de la demande, pas le tarif actuel.
         $boxStatement = $this->pdo->prepare(
             'SELECT db.quantite, db.prix_mensuel, b.id, b.nom, b.volume
              FROM devis_box db JOIN box b ON b.id = db.box_id
@@ -113,10 +118,11 @@ class DepotDevis
              ORDER BY b.volume'
         );
         $boxStatement->execute(['id' => $id]);
+        // Recommandation attend une box par exemplaire : une quantité de 2 donne deux fois la même box.
         $boxes = [];
-        foreach ($boxStatement->fetchAll() as $b) {
-            for ($i = 0; $i < (int) $b['quantite']; $i++) {
-                $boxes[] = DepotBox::hydrate($b);
+        foreach ($boxStatement->fetchAll() as $boxRow) {
+            for ($i = 0; $i < (int) $boxRow['quantite']; $i++) {
+                $boxes[] = DepotBox::hydrate($boxRow);
             }
         }
         $quote->setRecommendation(new Recommandation($quote->calculateTotalVolume(), $boxes));

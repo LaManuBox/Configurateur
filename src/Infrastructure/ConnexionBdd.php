@@ -3,21 +3,27 @@
 // Connexion PDO unique à la base SQLite, partagée par tous les dépôts.
 
 declare(strict_types=1);
+
 namespace App\Infrastructure;
+
 use PDO;
+
 class ConnexionBdd
 {
     private static ?PDO $instance = null;
     private static ?string $path = null;
+
     private function __construct()
     {
     }
+
     // Utilisé par les tests pour travailler sur ':memory:'.
     public static function setPath(string $path): void
     {
         self::$path = $path;
         self::$instance = null;
     }
+
     public static function getConnection(): PDO
     {
         if (self::$instance === null) {
@@ -37,4 +43,3 @@ class ConnexionBdd
         return self::$instance;
     }
 }
-
