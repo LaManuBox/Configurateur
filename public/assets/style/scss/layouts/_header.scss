@@ -1,0 +1,63 @@
+@use "../mixins/index" as m;
+@use "../abstracts/index" as v;
+
+.l-header {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: v.$spacing-md;
+  padding: 0 v.$spacing-md;
+  height: 70px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  @include m.respond-to(md) {
+    padding: 0 v.$spacing-lg;
+  }
+}
+
+.header {
+  &__logo {
+    display: block;
+    height: 70px;
+    width: auto;
+    max-width: 100%;
+    flex-shrink: 0;
+    object-fit: contain;
+    @include m.respond-to(lg) {
+      height: 100px;
+    }
+  }
+  &__nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+  }
+
+  &__links {
+    display: none;
+    @include m.respond-to(md) {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      gap: v.$spacing-md;
+      margin: 0;
+      list-style: none;
+    }
+  }
+
+  &__item {
+    list-style: none;
+    width: auto;
+    a {
+      display: inline-block;
+      width: auto;
+    }
+  }
+}

@@ -19,6 +19,9 @@ $value = fn (string $key): string => is_string($input[$key] ?? null) ? $input[$k
 $itemCount = array_sum($quantities);
 $plural = fn (int $n): string => $n . ' objet' . ($n > 1 ? 's' : '');
 ?>
+<!-- Titre de la page : le layout n'affiche plus de <h1> commun, chaque page porte le sien. -->
+<h1>Votre demande de devis</h1>
+
 <!-- #coordonnees : si la demande est refusée, la page revient directement sur les messages. -->
 <form method="post" action="?page=devis#coordonnees" id="devis">
     <input type="hidden" name="jeton" value="<?= e($token) ?>">

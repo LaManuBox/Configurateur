@@ -101,7 +101,7 @@ class ControleurDevis extends Controleur
             return;
         }
         $this->showView('recapitulatif', [
-            'title' => 'Votre demande de devis n° ' . $quote->getId(),
+            'title' => 'Votre demande de devis',
             'quote' => $quote,
         ]);
     }
