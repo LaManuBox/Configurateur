@@ -66,7 +66,8 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
         <div class="configurateur__layout">
             <h2 class="configurateur__titre">Choisissez vos objets</h2>
             <div class="configurateur__render">
-                <img class="configurateur__canva" src="assets/img/rendu-20m3.webp" alt="">
+                <!-- <img class="configurateur__canva" src="assets/img/rendu-20m3.webp" alt=""> -->
+                <div class="configurateur__canva" id="scene-container"></div>
             </div>
         </div>
         <!-- Liste et recommandation : zone remplacée par assets/js/configurateur.js après chaque clic. -->
