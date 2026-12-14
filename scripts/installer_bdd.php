@@ -1,6 +1,6 @@
 <?php
 
-// Recrée la base SQLite à partir de base.sql. Efface toutes les données existantes.
+// Recrée la base SQLite à partir de bdd/base.sql. Efface toutes les données existantes.
 // À lancer serveur arrêté : une connexion ouverte empêche l'écriture et laisse la base verrouillée.
 
 declare(strict_types=1);
@@ -23,7 +23,7 @@ try {
         PDO::ATTR_TIMEOUT  => 5,
     ]);
     $pdo->exec('PRAGMA foreign_keys = ON');
-    $pdo->exec(file_get_contents($root . '/base.sql'));
+    $pdo->exec(file_get_contents($root . '/bdd/base.sql'));
 } catch (Throwable $error) {
     if (isset($pdo)) {
         try {

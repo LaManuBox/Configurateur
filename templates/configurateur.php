@@ -9,22 +9,22 @@
  * « Réserver mon box » envoie la sélection à ?page=reservation : page « Votre demande de devis » (templates/devis.php).
  * Pour le front : garder les attributs data-maj, les noms des champs et les variables ci-dessous.
  *
- * @var array<string, \App\Modele\Objet[]> $rooms          nom de la pièce => objets
- * @var array<int, int>                    $quantities     id de l'objet => quantité choisie
- * @var \App\Modele\Recommandation         $recommendation box conseillées pour ces quantités
- * @var \App\Modele\Box|null               $tooSmallBox    pour « Pourquoi pas plus petit ? »
- * @var float                              $coefficient    coefficient de remplissage
- * @var string                             $token          jeton anti-CSRF
- * @var string[]                           $errors         messages (ex. « Réserver » sans aucun objet)
- * @var array                              $input          saisie à réafficher
+ * @var array<string, \App\Modele\Objet[]> $rooms nom de la pièce => objets
+ * @var array<int, int> $quantities id de l'objet => quantité choisie
+ * @var \App\Modele\Recommandation $recommendation box conseillées pour ces quantités
+ * @var \App\Modele\Box|null $tooSmallBox pour « Pourquoi pas plus petit ? »
+ * @var float $coefficient coefficient de remplissage
+ * @var string $token jeton anti-CSRF
+ * @var string[] $errors messages (ex. « Réserver » sans aucun objet)
+ * @var array $input saisie à réafficher
  */
 $value = fn(string $key): string => is_string($input[$key] ?? null) ? $input[$key] : '';
 $itemCount = array_sum($quantities);
 $plural = fn(int $n): string => $n . ' objet' . ($n > 1 ? 's' : '');
 
-// Bouton qui renvoie le formulaire au serveur pour recalculer, sans vérifier les coordonnées (formnovalidate).
-// $anchor : endroit de la page où revenir après le rechargement.
-// Le modificateur BEM reprend le verbe de l'action : « ajouter-12 » -> « bouton--ajouter ».
+// Bouton qui renvoie le formulaire au serveur pour recalculer, sans vérifier les coordonnées (formnovalidate)
+// $anchor : endroit de la page où revenir après le rechargement
+// Le modificateur BEM reprend le verbe de l'action : « ajouter-12 » -> « bouton--ajouter »
 $button = fn(string $action, string $anchor, string $text, string $title): string => sprintf(
     '<button type="submit" class="bouton bouton--%s" name="action" value="%s" formaction="?page=configurateur#%s" formnovalidate aria-label="%s">%s</button>',
     e(explode('-', $action)[0]),
@@ -48,7 +48,7 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
     <!-- Premier bouton du formulaire : la touche Entrée (dans « Objet sur mesure ») ajoute l'objet, au lieu d'un « − ». -->
     <button type="submit" name="action" value="ajouter-sur-mesure" formaction="?page=configurateur#resultat" formnovalidate hidden>Ajouter cet objet</button>
 
-    <!-- Coordonnées déjà tapées sur la page de devis (retour par « Modifier ma sélection ») :
+    <!-- Coordonnées déjà tapées sur la page de devis (retour par « Modifier ma sélection »)
          renvoyées avec « Réserver mon box » pour ne pas être perdues. -->
     <?php foreach (\App\Controleur\ControleurDevis::FIELDS as $field): ?>
         <?php if ($value($field) !== ''): ?>
@@ -66,7 +66,7 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
         <div class="configurateur__layout">
             <h2 class="configurateur__titre">Choisissez vos objets</h2>
             <div class="configurateur__render">
-                <img class="configurateur__canva" src="assets/img/Rendu20m3.webp" alt="">
+                <img class="configurateur__canva" src="assets/img/rendu-20m3.webp" alt="">
             </div>
         </div>
         <!-- Liste et recommandation : zone remplacée par assets/js/configurateur.js après chaque clic. -->

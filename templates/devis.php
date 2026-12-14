@@ -9,12 +9,12 @@
  * sans perdre les objets ni les coordonnées déjà tapées.
  * Pour le front : garder les noms des champs et les variables ci-dessous.
  *
- * @var array<string, \App\Modele\Objet[]> $rooms          nom de la pièce => objets
- * @var array<int, int>                    $quantities     id de l'objet => quantité choisie (au moins un objet)
- * @var \App\Modele\Recommandation         $recommendation box conseillées pour ces quantités
- * @var string                             $token          jeton anti-CSRF
- * @var string[]                           $errors         messages si la demande est refusée
- * @var array                              $input          saisie à réafficher
+ * @var array<string, \App\Modele\Objet[]> $rooms nom de la pièce => objets
+ * @var array<int, int> $quantities id de l'objet => quantité choisie (au moins un objet)
+ * @var \App\Modele\Recommandation $recommendation box conseillées pour ces quantités
+ * @var string $token jeton anti-CSRF
+ * @var string[] $errors messages si la demande est refusée
+ * @var array $input saisie à réafficher
  */
 $value = fn(string $key): string => is_string($input[$key] ?? null) ? $input[$key] : '';
 $itemCount = array_sum($quantities);

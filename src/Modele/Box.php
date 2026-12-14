@@ -1,6 +1,6 @@
 <?php
 
-// Box de stockage proposée à la location : volume en m³ et prix mensuel.
+// Box de stockage proposée à la location volume en m³ et prix mensuel
 
 declare(strict_types=1);
 
@@ -13,8 +13,7 @@ class Box
         private string $name,
         private float $volume,
         private float $monthlyPrice,
-    ) {
-    }
+    ) {}
 
     public function getId(): int
     {

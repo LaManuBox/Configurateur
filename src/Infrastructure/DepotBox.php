@@ -1,7 +1,5 @@
 <?php
-
-// Requêtes SQL sur la table box.
-
+// Requêtes SQL sur la table box
 declare(strict_types=1);
 
 namespace App\Infrastructure;

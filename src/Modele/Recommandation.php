@@ -1,6 +1,6 @@
 <?php
 
-// Box conseillées pour un volume : une box, deux box, ou aucune (contact direct).
+// Box conseillées pour un volume une box deux box ou aucune (contact direct)
 
 declare(strict_types=1);
 
@@ -12,8 +12,7 @@ class Recommandation
     public function __construct(
         private float $volume,
         private array $boxes,
-    ) {
-    }
+    ) {}
 
     public function getVolume(): float
     {
@@ -26,13 +25,13 @@ class Recommandation
         return $this->boxes;
     }
 
-    // Trop volumineux même pour deux box : l'équipe recontacte le client.
+    // Trop volumineux même pour deux box : l'équipe recontacte le client
     public function isDirectContact(): bool
     {
         return $this->boxes === [] && $this->volume > 0;
     }
 
-    // Volume total des box conseillées, en m³.
+    // Volume total des box conseillées, en m³
     public function calculateCapacity(): float
     {
         $capacity = 0.0;
@@ -42,7 +41,7 @@ class Recommandation
         return $capacity;
     }
 
-    // Pourcentage de la capacité occupé par le volume à ranger.
+    // Pourcentage de la capacité occupé par le volume à ranger
     public function calculateFillRate(): int
     {
         $capacity = $this->calculateCapacity();

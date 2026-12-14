@@ -1,8 +1,8 @@
 <?php
-// Mise en page commune à toutes les pages : <head>, en-tête, puis le contenu de la page.
+// Mise en page commune à toutes les pages : <head>, en-tête, puis le contenu de la page
 
 /** @var string $title @var string $content */
-// ?v=... change à chaque compilation Sass : le navigateur recharge le CSS au lieu de le garder en cache.
+// ?v=... change à chaque compilation Sass : le navigateur recharge le CSS au lieu de le garder en cache
 $cssPath = dirname(__DIR__) . '/public/assets/style/css/style.css';
 $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
 ?>

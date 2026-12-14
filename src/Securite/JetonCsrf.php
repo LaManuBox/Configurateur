@@ -1,6 +1,6 @@
 <?php
 
-// Jeton anti-CSRF : vérifie que le formulaire reçu vient bien de notre site.
+// Jeton anti-CSRF vérifie que le formulaire reçu vient bien de notre site
 
 declare(strict_types=1);
 

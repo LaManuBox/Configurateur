@@ -1,11 +1,12 @@
 <?php
 
-// Règles métier : calcul du volume, recommandation de box, vérification de la demande de devis.
+// Règles métier calcul du volume recommandation de box vérification de la demande de devis
 
 declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Exception\ErreurValidation;
 use App\Infrastructure\DepotBox;
 use App\Infrastructure\DepotDevis;
 use App\Infrastructure\DepotObjet;
@@ -17,7 +18,7 @@ use App\Modele\Recommandation;
 class ServiceConfigurateur
 {
     public const MAX_QUANTITY = 99;
-    public const MAX_DURATION_MONTHS = 36; // même limite que devis.duree_mois dans base.sql
+    public const MAX_DURATION_MONTHS = 36; // même limite que devis.duree_mois dans bdd/base.sql
 
     private DepotBox $boxRepository;
     private DepotObjet $itemRepository;
@@ -90,7 +91,7 @@ class ServiceConfigurateur
     }
 
     /**
-     * Volume et box conseillées pour une sélection d'objets (mise à jour en direct).
+     * Volume et box conseillées pour une sélection d'objets (mise à jour en direct)
      * Une sélection vide donne un volume de 0 et aucune box.
      *
      * @param array<int|string, mixed> $items id de l'objet => quantité
@@ -111,8 +112,8 @@ class ServiceConfigurateur
     }
 
     /**
-     * La plus petite box suffisante ; sinon la paire de box la moins chère ;
-     * sinon aucune box, ce qui veut dire contact direct.
+     * La plus petite box suffisante ; sinon la paire de box la moins chère
+     * sinon aucune box, ce qui veut dire contact direct
      */
     public function recommend(float $volume): Recommandation
     {
@@ -138,7 +139,7 @@ class ServiceConfigurateur
         return new Recommandation($volume, $best);
     }
 
-    // Pour « Pourquoi pas plus petit ? » : la plus grande box plus petite que celle conseillée.
+    // Pour « Pourquoi pas plus petit ? » la plus grande box plus petite que celle conseillée
     public function findTooSmallBox(Recommandation $recommendation): ?Box
     {
         $recommended = $recommendation->getBoxes();
@@ -158,7 +159,7 @@ class ServiceConfigurateur
      * Vérifie la demande de devis, puis l'enregistre avec les box recommandées.
      *
      * @param array<int|string, mixed> $items  id de l'objet => quantité, tels que reçus du formulaire
-     * @param array<string, string>    $client nom, prenom, email, telephone, date_debut, duree_mois
+     * @param array<string, string> $client nom, prenom, email, telephone, date_debut, duree_mois
      * @throws ErreurValidation dans ce cas, rien n'est enregistré
      */
     public function createQuote(array $items, array $client): Devis
@@ -171,7 +172,7 @@ class ServiceConfigurateur
             $errors[] = 'Indiquez une adresse e-mail valide.';
         }
 
-        // Chiffres, espaces, points, tirets, et un + au début ; 10 à 15 chiffres.
+        // Chiffres espaces points tirets et un + au début 10 à 15 chiffres
         $phone = trim((string) ($client['telephone'] ?? ''));
         $digits = preg_replace('/\D/', '', $phone);
         if (!preg_match('/^\+?[0-9 .-]+$/', $phone) || strlen($digits) < 10 || strlen($digits) > 15) {
@@ -194,8 +195,8 @@ class ServiceConfigurateur
             $errors[] = 'Indiquez une durée entre 1 et ' . self::MAX_DURATION_MONTHS . ' mois.';
         }
 
-        // Valeurs par défaut si la date ou la durée est invalide : on vérifie quand même les objets,
-        // pour afficher toutes les erreurs en une seule fois.
+        // Valeurs par défaut si la date ou la durée est invalide on vérifie quand même les objets
+        // pour afficher toutes les erreurs en une seule fois
         $quote = new Devis($lastName, $firstName, $email, $phone, $startDate ?? $today, $duration ?: 1, $this->coefficient);
         $this->addItems($quote, $items, $errors);
         if ($quote->getLines() === [] && $errors === []) {
@@ -219,7 +220,7 @@ class ServiceConfigurateur
      * Vérifie les quantités reçues et ajoute les objets au devis.
      *
      * @param array<int|string, mixed> $items
-     * @param string[]                 $errors complété en cas de problème
+     * @param string[] $errors complété en cas de problème
      */
     private function addItems(Devis $quote, array $items, array &$errors): void
     {
@@ -247,7 +248,7 @@ class ServiceConfigurateur
     private function checkText(mixed $value, string $message, array &$errors): string
     {
         $text = trim((string) $value);
-        // /u : une lettre accentuée compte pour un seul caractère
+        // /u une lettre accentuée compte pour un seul caractère
         if (!preg_match('/^.{1,100}$/us', $text)) {
             $errors[] = $message;
         }
