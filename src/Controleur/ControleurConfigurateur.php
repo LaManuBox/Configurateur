@@ -22,16 +22,8 @@ class ControleurConfigurateur extends Controleur
     public function show(array $errors = [], array $input = [], int $httpCode = 200): void
     {
         $rooms = $this->service->listItemsByRoom();
-        $quantities = $this->cleanQuantities(is_array($input['objets'] ?? null) ? $input['objets'] : []);
-
-        // Un objet qui n'existe pas (ou plus) est simplement retiré de la liste.
-        $existing = [];
-        foreach ($rooms as $items) {
-            foreach ($items as $item) {
-                $existing[$item->getId()] = true;
-            }
-        }
-        $quantities = array_intersect_key($quantities, $existing);
+        // Un objet qui n'existe pas (ou plus), ou une quantité invalide, est simplement retiré de la liste.
+        $quantities = $this->service->cleanQuantities(is_array($input['objets'] ?? null) ? $input['objets'] : []);
 
         try {
             $recommendation = $this->service->estimate($quantities);
@@ -63,7 +55,7 @@ class ControleurConfigurateur extends Controleur
         foreach (ControleurDevis::FIELDS as $field) {
             $input[$field] = is_string($_POST[$field] ?? null) ? $_POST[$field] : '';
         }
-        $quantities = $this->cleanQuantities(is_array($_POST['objets'] ?? null) ? $_POST['objets'] : []);
+        $quantities = $this->service->cleanQuantities(is_array($_POST['objets'] ?? null) ? $_POST['objets'] : []);
 
         // action = « ajouter-12 », « retirer-12 », « supprimer-12 » ou « effacer »
         $action = is_string($_POST['action'] ?? null) ? $_POST['action'] : '';
@@ -107,24 +99,5 @@ class ControleurConfigurateur extends Controleur
             'prix_mensuel'   => $recommendation->calculateMonthlyPrice(),
             'contact_direct' => $recommendation->isDirectContact(),
         ]);
-    }
-
-    /**
-     * Garde les quantités entières entre 1 et le maximum ; le reste est ignoré.
-     *
-     * @return array<int, int> id de l'objet => quantité
-     */
-    private function cleanQuantities(array $items): array
-    {
-        $quantities = [];
-        foreach ($items as $id => $quantity) {
-            $quantity = filter_var($quantity, FILTER_VALIDATE_INT, [
-                'options' => ['min_range' => 1, 'max_range' => ServiceConfigurateur::MAX_QUANTITY],
-            ]);
-            if ($quantity !== false) {
-                $quantities[(int) $id] = $quantity;
-            }
-        }
-        return $quantities;
     }
 }

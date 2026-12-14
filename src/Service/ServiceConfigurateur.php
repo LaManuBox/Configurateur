@@ -63,6 +63,33 @@ class ServiceConfigurateur
     }
 
     /**
+     * Sélection reçue du formulaire, nettoyée pour l'affichage : on garde les objets qui existent,
+     * avec une quantité entière entre 1 et le maximum ; le reste est ignoré.
+     * (La demande de devis, elle, refuse une sélection invalide : voir createQuote.)
+     *
+     * @param array<int|string, mixed> $items id de l'objet => quantité, tels que reçus du formulaire
+     * @return array<int, int> id de l'objet => quantité
+     */
+    public function cleanQuantities(array $items): array
+    {
+        $existing = [];
+        foreach ($this->itemRepository->findAll() as $item) {
+            $existing[$item->getId()] = true;
+        }
+
+        $quantities = [];
+        foreach ($items as $id => $quantity) {
+            $quantity = filter_var($quantity, FILTER_VALIDATE_INT, [
+                'options' => ['min_range' => 1, 'max_range' => self::MAX_QUANTITY],
+            ]);
+            if ($quantity !== false && isset($existing[(int) $id])) {
+                $quantities[(int) $id] = $quantity;
+            }
+        }
+        return $quantities;
+    }
+
+    /**
      * Volume et box conseillées pour une sélection d'objets (mise à jour en direct).
      * Une sélection vide donne un volume de 0 et aucune box.
      *
