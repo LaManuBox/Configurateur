@@ -1,7 +1,6 @@
 <?php
 
-// Requêtes SQL sur les tables objet et piece.
-
+// Requêtes SQL sur les tables objet et piece
 declare(strict_types=1);
 
 namespace App\Infrastructure;

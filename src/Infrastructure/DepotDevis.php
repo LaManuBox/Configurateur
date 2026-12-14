@@ -1,7 +1,6 @@
 <?php
 
-// Requêtes SQL sur les tables devis, ligne_devis et devis_box : enregistrer et relire une demande.
-
+// Requêtes SQL sur les tables devis ligne_devis et devis_box enregistrer et relire une demande
 declare(strict_types=1);
 
 namespace App\Infrastructure;
@@ -19,7 +18,7 @@ class DepotDevis
         $this->pdo = $pdo ?? ConnexionBdd::getConnection();
     }
 
-    // Transaction : la demande, ses objets et ses box sont enregistrés ensemble, ou pas du tout.
+    // Transaction la demande ses objets et ses box sont enregistrés ensemble ou pas du tout
     public function save(Devis $quote): int
     {
         $this->pdo->beginTransaction();
@@ -29,18 +28,17 @@ class DepotDevis
                  VALUES (:nom, :prenom, :email, :telephone, :date_debut, :duree_mois, :coefficient, :statut, :date_creation)'
             );
             $statement->execute([
-                'nom'           => $quote->getLastName(),
-                'prenom'        => $quote->getFirstName(),
-                'email'         => $quote->getEmail(),
-                'telephone'     => $quote->getPhone(),
-                'date_debut'    => $quote->getStartDate()->format('Y-m-d'),
-                'duree_mois'    => $quote->getDurationMonths(),
-                'coefficient'   => $quote->getCoefficient(),
-                'statut'        => $quote->getStatus(),
+                'nom' => $quote->getLastName(),
+                'prenom' => $quote->getFirstName(),
+                'email' => $quote->getEmail(),
+                'telephone' => $quote->getPhone(),
+                'date_debut' => $quote->getStartDate()->format('Y-m-d'),
+                'duree_mois' => $quote->getDurationMonths(),
+                'coefficient' => $quote->getCoefficient(),
+                'statut' => $quote->getStatus(),
                 'date_creation' => $quote->getCreatedAt()->format('Y-m-d H:i:s'),
             ]);
             $id = (int) $this->pdo->lastInsertId();
-
             $lineStatement = $this->pdo->prepare(
                 'INSERT INTO ligne_devis (devis_id, objet_id, quantite) VALUES (:devis_id, :objet_id, :quantite)'
             );
@@ -51,26 +49,23 @@ class DepotDevis
                     'quantite' => $line->getQuantity(),
                 ]);
             }
-
             $boxStatement = $this->pdo->prepare(
                 'INSERT INTO devis_box (devis_id, box_id, quantite, prix_mensuel)
                  VALUES (:devis_id, :box_id, :quantite, :prix_mensuel)'
             );
             foreach ($quote->getRecommendation()?->group() ?? [] as $group) {
                 $boxStatement->execute([
-                    'devis_id'     => $id,
-                    'box_id'       => $group['box']->getId(),
-                    'quantite'     => $group['quantity'],
+                    'devis_id' => $id,
+                    'box_id' => $group['box']->getId(),
+                    'quantite' => $group['quantity'],
                     'prix_mensuel' => $group['box']->getMonthlyPrice(),
                 ]);
             }
-
             $this->pdo->commit();
         } catch (\Throwable $error) {
             $this->pdo->rollBack();
             throw $error;
         }
-
         $quote->setId($id);
         return $id;
     }
@@ -83,7 +78,6 @@ class DepotDevis
         if (!$row) {
             return null;
         }
-
         $quote = new Devis(
             $row['nom'],
             $row['prenom'],
@@ -96,7 +90,6 @@ class DepotDevis
             new \DateTimeImmutable($row['date_creation']),
             (int) $row['id'],
         );
-
         $linesStatement = $this->pdo->prepare(
             'SELECT l.quantite, o.*, p.nom AS piece
              FROM ligne_devis l
@@ -109,8 +102,7 @@ class DepotDevis
         foreach ($linesStatement->fetchAll() as $lineRow) {
             $quote->addLine(DepotObjet::hydrate($lineRow), (int) $lineRow['quantite']);
         }
-
-        // prix_mensuel vient de devis_box : on relit le prix du jour de la demande, pas le tarif actuel.
+        // prix_mensuel vient de devis_box on relit le prix du jour de la demande pas le tarif actuel
         $boxStatement = $this->pdo->prepare(
             'SELECT db.quantite, db.prix_mensuel, b.id, b.nom, b.volume
              FROM devis_box db JOIN box b ON b.id = db.box_id
@@ -118,7 +110,7 @@ class DepotDevis
              ORDER BY b.volume'
         );
         $boxStatement->execute(['id' => $id]);
-        // Recommandation attend une box par exemplaire : une quantité de 2 donne deux fois la même box.
+        // Recommandation attend une box par exemplaire une quantité de 2 donne deux fois la même box
         $boxes = [];
         foreach ($boxStatement->fetchAll() as $boxRow) {
             for ($i = 0; $i < (int) $boxRow['quantite']; $i++) {

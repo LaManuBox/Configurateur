@@ -1,13 +1,13 @@
 <?php
 
-// Affiche le configurateur, recalcule le volume à chaque clic sur + ou −, et répond au calcul en JSON.
+// Affiche le configurateur recalcule le volume à chaque clic sur + ou − et répond au calcul en JSON
 
 declare(strict_types=1);
 
 namespace App\Controleur;
 
 use App\Securite\JetonCsrf;
-use App\Service\ErreurValidation;
+use App\Exception\ErreurValidation;
 use App\Service\ServiceConfigurateur;
 use App\Views\Vue;
 
@@ -18,11 +18,11 @@ class ControleurConfigurateur extends Controleur
         parent::__construct($view);
     }
 
-    // GET ?page=configurateur. Aussi appelée par ControleurDevis quand il n'y a aucun objet à réserver.
+    // GET ?page=configurateur. Aussi appelée par ControleurDevis quand il n'y a aucun objet à réserver
     public function show(array $errors = [], array $input = [], int $httpCode = 200): void
     {
         $rooms = $this->service->listItemsByRoom();
-        // Un objet qui n'existe pas (ou plus), ou une quantité invalide, est simplement retiré de la liste.
+        // Un objet qui n'existe pas (ou plus), ou une quantité invalide, est simplement retiré de la liste
         $quantities = $this->service->cleanQuantities(is_array($input['objets'] ?? null) ? $input['objets'] : []);
 
         try {
@@ -34,20 +34,20 @@ class ControleurConfigurateur extends Controleur
         }
 
         $this->showView('configurateur', [
-            'title'          => 'Estimez le volume de vos affaires',
-            'rooms'          => $rooms,
-            'coefficient'    => $this->service->getCoefficient(),
-            'token'          => JetonCsrf::generate(),
-            'errors'         => $errors,
-            'input'          => ['objets' => $quantities] + $input,
-            'quantities'     => $quantities,
+            'title' => 'Estimez le volume de vos affaires',
+            'rooms' => $rooms,
+            'coefficient' => $this->service->getCoefficient(),
+            'token' => JetonCsrf::generate(),
+            'errors' => $errors,
+            'input' => ['objets' => $quantities] + $input,
+            'quantities' => $quantities,
             'recommendation' => $recommendation,
-            'tooSmallBox'    => $this->service->findTooSmallBox($recommendation),
+            'tooSmallBox' => $this->service->findTooSmallBox($recommendation),
         ], $httpCode);
     }
 
-    // POST ?page=configurateur : clic sur +, −, × ou « Tout effacer ».
-    // Rien n'est enregistré : on applique le clic puis on réaffiche la page avec le nouveau calcul.
+    // POST ?page=configurateur : clic sur +, −, × ou « Tout effacer »
+    // Rien n'est enregistré : on applique le clic puis on réaffiche la page avec le nouveau calcul
     public function recalculate(): void
     {
         // Coordonnées déjà tapées sur la page de devis (retour par « Modifier ma sélection ») :
@@ -66,17 +66,16 @@ class ControleurConfigurateur extends Controleur
             $id = (int) $matches[2];
             $current = $quantities[$id] ?? 0;
             $quantities[$id] = match ($matches[1]) {
-                'ajouter'   => min($current + 1, ServiceConfigurateur::MAX_QUANTITY),
-                'retirer'   => max($current - 1, 0),
+                'ajouter' => min($current + 1, ServiceConfigurateur::MAX_QUANTITY),
+                'retirer' => max($current - 1, 0),
                 'supprimer' => 0,
             };
         }
-
         $this->show([], ['objets' => array_filter($quantities)] + $input);
     }
 
-    // GET ?page=calcul&objets[3]=2&objets[18]=10 : le même calcul, en JSON, pour le JavaScript du front
-    // (adresse indiquée dans l'attribut data-url-calcul du formulaire).
+    // GET ?page=calcul&objets[3]=2&objets[18]=10 le même calcul, en JSON, pour le JavaScript du front
+    // (adresse indiquée dans l'attribut data-url-calcul du formulaire)
     public function calculate(): void
     {
         $items = is_array($_GET['objets'] ?? null) ? $_GET['objets'] : [];
@@ -88,16 +87,16 @@ class ControleurConfigurateur extends Controleur
         }
 
         $this->respondJson([
-            'volume'         => $recommendation->getVolume(),
-            'coefficient'    => $this->service->getCoefficient(),
-            'box'            => array_map(fn (array $group): array => [
-                'id'           => $group['box']->getId(),
-                'nom'          => $group['box']->getName(),
-                'volume'       => $group['box']->getVolume(),
+            'volume' => $recommendation->getVolume(),
+            'coefficient' => $this->service->getCoefficient(),
+            'box' => array_map(fn(array $group): array => [
+                'id' => $group['box']->getId(),
+                'nom' => $group['box']->getName(),
+                'volume' => $group['box']->getVolume(),
                 'prix_mensuel' => $group['box']->getMonthlyPrice(),
-                'quantite'     => $group['quantity'],
+                'quantite' => $group['quantity'],
             ], $recommendation->group()),
-            'prix_mensuel'   => $recommendation->calculateMonthlyPrice(),
+            'prix_mensuel' => $recommendation->calculateMonthlyPrice(),
             'contact_direct' => $recommendation->isDirectContact(),
         ]);
     }

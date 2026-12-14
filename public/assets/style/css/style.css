@@ -835,4 +835,86 @@ body.is-locked {
   pointer-events: none;
 }
 
+.devis {
+  padding: 15vh 0;
+  position: relative;
+  margin: 0 2vh;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+.devis .bouton--secondaire {
+  width: 100%;
+}
+@media screen and (min-width: 1024px) {
+  .devis {
+    padding: 25vh 20vh;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .devis .bouton--secondaire {
+    width: max-content;
+  }
+}
+.devis .bouton--primary {
+  width: 100%;
+}
+.devis__title {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--accend);
+}
+.devis__resum {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.devis__item {
+  list-style: none;
+}
+.devis__objectsRecap {
+  margin-top: 2rem;
+}
+.devis__form {
+  width: 100%;
+  max-width: 480px;
+  flex: 0 1 480px;
+  min-width: 0;
+  background-color: var(--bg-card);
+  padding: 1rem;
+  border-radius: 20px;
+}
+.devis .form {
+  margin-bottom: 2rem;
+  gap: 0.5rem;
+}
+.devis .form__champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  min-width: 0;
+}
+.devis .form__input {
+  width: 100%;
+  min-width: 0;
+  background-color: var(--bg);
+}
+.devis .form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+}
+.devis .form__row .form__champ {
+  flex: 1 1 180px;
+  width: auto;
+}
+
 /*# sourceMappingURL=style.css.map */

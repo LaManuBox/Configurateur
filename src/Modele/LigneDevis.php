@@ -1,6 +1,6 @@
 <?php
 
-// Ligne d'une demande de devis : un objet et le nombre d'exemplaires.
+// Ligne d'une demande de devis un objet et le nombre d'exemplaires
 
 declare(strict_types=1);
 

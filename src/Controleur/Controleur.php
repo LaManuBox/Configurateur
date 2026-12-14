@@ -1,7 +1,5 @@
 <?php
-
-// Classe mère des contrôleurs : afficher une page, une erreur, du JSON, ou rediriger.
-
+// Classe mère des contrôleurs affiche une page une erreur du JSON ou redirige
 declare(strict_types=1);
 
 namespace App\Controleur;
@@ -10,9 +8,7 @@ use App\Views\Vue;
 
 abstract class Controleur
 {
-    public function __construct(protected Vue $view)
-    {
-    }
+    public function __construct(protected Vue $view) {}
 
     protected function showView(string $template, array $data = [], int $httpCode = 200): void
     {
@@ -25,7 +21,7 @@ abstract class Controleur
         $this->showView('erreur', ['title' => 'Erreur', 'message' => $message], $httpCode);
     }
 
-    // Réponse lue par le JavaScript du front.
+    // Réponse lue par le JavaScript du front
     protected function respondJson(array $data, int $httpCode = 200): void
     {
         http_response_code($httpCode);
@@ -33,7 +29,7 @@ abstract class Controleur
         echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     }
 
-    // 303 après un POST : un rechargement de la page ne renvoie pas le formulaire.
+    // 303 après un POST un rechargement de la page ne renvoie pas le formulaire
     protected function redirect(string $url): never
     {
         header('Location: ' . $url, true, 303);

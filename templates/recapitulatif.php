@@ -1,5 +1,5 @@
 <?php
-// Récapitulatif affiché au client après l'envoi : objets, volume, box recommandées et estimation.
+// Récapitulatif affiché au client après l'envoi : objets, volume, box recommandées et estimation
 
 /** @var \App\Modele\Devis $quote */
 $recommendation = $quote->getRecommendation();

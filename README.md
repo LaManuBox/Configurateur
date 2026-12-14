@@ -4,7 +4,7 @@ La Manubox : location de box de stockage (9, 15 et 20 m³) près d'Amiens, accè
 
 ## Aperçu
 
-![Démo du configurateur La Manubox](public/assets/video/demo-configurateur.gif)
+![Démo du configurateur La Manubox](docs/demo-configurateur.gif)
 
 ## Équipe & Répartition
 
@@ -21,16 +21,14 @@ La maquette du projet est disponible en ligne :
 
 
 ## Installation et lancement en local
-Cloner le dépôt
+
+Cloner le dépôt et lancer le serveur PHP
 ```bash
 git clone https://github.com/LaManuBox/Configurateur.git
+php scripts/installer_bdd.php
+php -S localhost:8000 -t public
 ```
-
 SCSS
 ```bash
 sass --watch public/assets/style/scss/main.scss:public/assets/style/css/style.css
-```
-Lancer le serveur PHP
-```bash
-php -S localhost:8000 -t public
 ```

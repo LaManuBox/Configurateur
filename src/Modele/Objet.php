@@ -1,6 +1,6 @@
 <?php
 
-// Meuble ou carton de la bibliothèque, rangé dans une pièce, avec ses dimensions en cm.
+// Meuble ou carton de la bibliothèque rangé dans une pièce avec ses dimensions en cm
 
 declare(strict_types=1);
 
@@ -16,10 +16,9 @@ class Objet
         private int $width,
         private int $height,
         private ?string $image,
-    ) {
-    }
+    ) {}
 
-    // Longueur × largeur × hauteur, converti de cm³ en m³.
+    // Longueur × largeur × hauteur, converti de cm³ en m³
     public function calculateVolume(): float
     {
         return $this->length * $this->width * $this->height / 1_000_000;

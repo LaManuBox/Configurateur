@@ -1,10 +1,10 @@
 <?php
 
-// Exception levée quand la saisie est invalide ; elle transporte les messages à afficher.
+// Exception levée quand la saisie est invalide elle transporte les messages à afficher
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Exception;
 
 class ErreurValidation extends \RuntimeException
 {

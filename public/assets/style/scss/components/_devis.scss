@@ -1,0 +1,82 @@
+@use "../abstracts/index" as v;
+@use "../mixins/index" as m;
+
+.devis {
+  padding: 15vh 0;
+  position: relative;
+  margin: 0 2vh;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: v.$spacing-lg;
+  .bouton--secondaire {
+    width: 100%;
+  }
+  @include m.respond-to(lg) {
+    padding: 25vh 20vh;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+      .bouton--secondaire {
+    width: max-content;
+  }
+  }
+  .bouton--primary {
+    width: 100%;
+  }
+  &__title {
+    margin: 0 0 v.$spacing-sm;
+    font-size: v.$spacing-lg;
+    font-weight: bold;
+    color: var(--accend);
+  }
+  &__resum {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  &__item{
+    list-style: none;
+  }
+  &__objectsRecap{
+    margin-top: v.$spacing-lg;
+  }
+  &__form {
+    width: 100%;
+    max-width: 480px;
+    flex: 0 1 480px;
+    min-width: 0;
+    background-color: var(--bg-card);
+    padding: v.$spacing-md;
+    border-radius: 20px;
+  }
+  .form {
+    margin-bottom: v.$spacing-lg;
+    gap: v.$spacing-sm;
+    &__champ {
+      display: flex;
+      flex-direction: column;
+      gap: v.$spacing-xs;
+      width: 100%;
+      min-width: 0;
+    }
+    &__input {
+      width: 100%;
+      min-width: 0;
+      background-color: var(--bg);
+    }
+    &__row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: v.$spacing-sm;
+      width: 100%;
+      .form__champ {
+        flex: 1 1 180px;
+        width: auto;
+      }
+    }
+  }
+}

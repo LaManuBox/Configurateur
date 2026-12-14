@@ -1,6 +1,6 @@
 <?php
 
-// Demande de devis : coordonnées du client, objets à stocker et box recommandées.
+// Demande de devis coordonnées du client objets à stocker et box recommandées
 
 declare(strict_types=1);
 
@@ -8,7 +8,7 @@ namespace App\Modele;
 
 class Devis
 {
-    // Mêmes valeurs que la contrainte CHECK de devis.statut dans base.sql.
+    // Mêmes valeurs que la contrainte CHECK de devis.statut dans bdd/base.sql
     public const STATUSES = ['en_attente', 'envoye', 'accepte', 'refuse'];
 
     /** @var array<int, LigneDevis> indexées par id d'objet */
@@ -43,19 +43,19 @@ class Devis
         $this->lines[$id] = new LigneDevis($item, $quantity);
     }
 
-    // Somme des volumes des objets, sans tenir compte des vides.
+    // Somme des volumes des objets sans tenir compte des vides
     public function calculateRawVolume(): float
     {
         return round($this->sumVolumes(), 2);
     }
 
-    // Volume brut × coefficient de remplissage : c'est lui qu'on compare aux box.
+    // Volume brut × coefficient de remplissage c'est lui qu'on compare aux box
     public function calculateTotalVolume(): float
     {
         return round($this->sumVolumes() * $this->coefficient, 2);
     }
 
-    // Sans arrondi, pour ne pas arrondir deux fois le volume total.
+    // Sans arrondi, pour ne pas arrondir deux fois le volume total
     private function sumVolumes(): float
     {
         $volume = 0.0;
@@ -65,7 +65,7 @@ class Devis
         return $volume;
     }
 
-    // Estimation : prix mensuel des box × durée.
+    // Estimation prix mensuel des box × durée
     public function calculateEstimatedCost(): float
     {
         return round(($this->recommendation?->calculateMonthlyPrice() ?? 0.0) * $this->durationMonths, 2);
