@@ -32,6 +32,7 @@ try {
             ? (new ControleurConfigurateur($view, $service))->recalculate()
             : (new ControleurConfigurateur($view, $service))->show(),
         'calcul'        => (new ControleurConfigurateur($view, $service))->calculate(),
+        'reservation'   => (new ControleurDevis($view, $service))->reserve(),
         'devis'         => (new ControleurDevis($view, $service))->submit(),
         'recapitulatif' => (new ControleurDevis($view, $service))->showSummary((int) ($_GET['id'] ?? 0)),
         default         => (function () use ($view): void {

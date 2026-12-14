@@ -18,7 +18,7 @@ class ControleurConfigurateur extends Controleur
         parent::__construct($view);
     }
 
-    // GET ?page=configurateur. Aussi appelée par ControleurDevis pour réafficher le formulaire avec les erreurs.
+    // GET ?page=configurateur. Aussi appelée par ControleurDevis quand il n'y a aucun objet à réserver.
     public function show(array $errors = [], array $input = [], int $httpCode = 200): void
     {
         $rooms = $this->service->listItemsByRoom();
@@ -50,7 +50,8 @@ class ControleurConfigurateur extends Controleur
     // Rien n'est enregistré : on applique le clic puis on réaffiche la page avec le nouveau calcul.
     public function recalculate(): void
     {
-        // Les coordonnées déjà tapées sont renvoyées dans la page pour ne pas être perdues.
+        // Coordonnées déjà tapées sur la page de devis (retour par « Modifier ma sélection ») :
+        // renvoyées dans la page pour ne pas être perdues.
         $input = [];
         foreach (ControleurDevis::FIELDS as $field) {
             $input[$field] = is_string($_POST[$field] ?? null) ? $_POST[$field] : '';

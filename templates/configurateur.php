@@ -1,10 +1,11 @@
 <?php
 /**
- * Page du configurateur : objets par pièce, liste choisie et box recommandée, puis demande de devis.
+ * Page du configurateur : objets par pièce, liste choisie et box recommandée.
  *
  * Les boutons + / − / × renvoient le formulaire à ?page=configurateur : le serveur applique le clic
  * et réaffiche la page. Avec assets/js/configurateur.js, cet envoi se fait sans recharger la page
  * et seules les zones data-maj sont remplacées.
+ * « Réserver mon box » envoie la sélection à ?page=reservation : page « Votre demande de devis » (templates/devis.php).
  * Pour le front : garder les attributs data-maj, les noms des champs et les variables ci-dessous.
  *
  * @var array<string, \App\Modele\Objet[]> $rooms          nom de la pièce => objets
@@ -13,7 +14,7 @@
  * @var \App\Modele\Box|null               $tooSmallBox    pour « Pourquoi pas plus petit ? »
  * @var float                              $coefficient    coefficient de remplissage
  * @var string                             $token          jeton anti-CSRF
- * @var string[]                           $errors         messages si la demande est refusée
+ * @var string[]                           $errors         messages (ex. « Réserver » sans aucun objet)
  * @var array                              $input          saisie à réafficher
  */
 $value = fn (string $key): string => is_string($input[$key] ?? null) ? $input[$key] : '';
@@ -27,11 +28,18 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
     e($action), e($anchor), e($title), e($text)
 );
 ?>
-<!-- #devis : si la demande est refusée, la page revient au formulaire, où s'affichent les erreurs. -->
-<form method="post" action="?page=devis#devis" id="configurateur" data-url-calcul="?page=calcul">
+<form method="post" action="?page=configurateur" id="configurateur" data-url-calcul="?page=calcul">
     <input type="hidden" name="jeton" value="<?= e($token) ?>">
-    <!-- Premier bouton du formulaire : la touche Entrée envoie la demande de devis, pas un « − ». -->
-    <button type="submit" hidden>Envoyer ma demande</button>
+    <!-- Premier bouton du formulaire : la touche Entrée (dans « Objet sur mesure ») ajoute l'objet, au lieu d'un « − ». -->
+    <button type="submit" name="action" value="ajouter-sur-mesure" formaction="?page=configurateur#resultat" formnovalidate hidden>Ajouter cet objet</button>
+
+    <!-- Coordonnées déjà tapées sur la page de devis (retour par « Modifier ma sélection ») :
+         renvoyées avec « Réserver mon box » pour ne pas être perdues. -->
+    <?php foreach (\App\Controleur\ControleurDevis::FIELDS as $field): ?>
+        <?php if ($value($field) !== ''): ?>
+            <input type="hidden" name="<?= $field ?>" value="<?= e($value($field)) ?>">
+        <?php endif; ?>
+    <?php endforeach; ?>
 
     <!-- Quantités choisies : c'est ce que le serveur lit à chaque envoi du formulaire. -->
     <div data-maj="quantites">
@@ -86,6 +94,14 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
 
     <section id="resultat" data-maj="resultat">
         <h2>Votre volume et le box adapté</h2>
+
+        <?php if ($errors !== []): ?>
+            <ul role="alert">
+                <?php foreach ($errors as $error): ?>
+                    <li><?= e($error) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
 
         <div class="resultat-liste">
             <div class="liste-entete">
@@ -142,8 +158,11 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
             <?php if ($itemCount > 0 && !$recommendation->isDirectContact()): ?>
                 <p><?= price($recommendation->calculateMonthlyPrice()) ?> par mois</p>
             <?php endif; ?>
-            <!-- Mène au formulaire de coordonnées, plus bas : c'est lui qui envoie la demande. -->
-            <a href="#devis">Réserver mon box</a>
+            <?php if ($itemCount > 0): ?>
+                <!-- Mène à la page « Votre demande de devis » avec la sélection (pas de name="action" :
+                     le JavaScript laisse passer cet envoi, la page change). -->
+                <button type="submit" formaction="?page=reservation" formnovalidate>Réserver mon box</button>
+            <?php endif; ?>
             <?php if ($itemCount > 0 && $tooSmallBox !== null): ?>
                 <p>
                     Pourquoi pas plus petit ? La <?= e($tooSmallBox->getName()) ?> ne suffit pas :
@@ -156,37 +175,5 @@ $button = fn (string $action, string $anchor, string $text, string $title): stri
                 <small>Volume des objets × <?= number_format($coefficient, 2, ',', '') ?> pour tenir compte des vides entre les objets.</small>
             </p>
         </aside>
-    </section>
-
-    <!-- Demande de devis : POST ?page=devis, puis redirection vers le récapitulatif. -->
-    <section id="devis">
-        <h2>Votre demande de devis</h2>
-        <p>La liste de vos objets est jointe automatiquement à votre demande.</p>
-        <!-- Messages du serveur quand la demande est refusée (aucun objet, e-mail invalide…). -->
-        <div data-maj="erreurs">
-            <?php if ($errors !== []): ?>
-                <ul role="alert">
-                    <?php foreach ($errors as $error): ?>
-                        <li><?= e($error) ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php endif; ?>
-        </div>
-        <fieldset>
-            <legend>Vos coordonnées</legend>
-            <label>Nom <input type="text" autocomplete="family-name" name="nom" maxlength="100" required value="<?= e($value('nom')) ?>"></label><br>
-            <label>Prénom <input type="text" autocomplete="given-name" name="prenom" maxlength="100" required value="<?= e($value('prenom')) ?>"></label><br>
-            <label>E-mail <input type="email" autocomplete="email" name="email" maxlength="255" required value="<?= e($value('email')) ?>"></label><br>
-            <label>Téléphone <input type="tel" autocomplete="tel" name="telephone" required value="<?= e($value('telephone')) ?>"></label><br>
-            <label>Début du stockage
-                <input type="date" name="date_debut" min="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d', strtotime('+1 year')) ?>"
-                       required value="<?= e($value('date_debut')) ?>">
-            </label><br>
-            <label>Durée estimée (mois)
-                <input type="number" name="duree_mois" min="1" max="<?= \App\Service\ServiceConfigurateur::MAX_DURATION_MONTHS ?>"
-                       required value="<?= e($value('duree_mois')) ?>">
-            </label>
-        </fieldset>
-        <button type="submit">Envoyer ma demande de devis</button>
     </section>
 </form>

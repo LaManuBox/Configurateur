@@ -15,7 +15,7 @@
 
     form.addEventListener('submit', (event) => {
         const button = event.submitter;
-        // Demande de devis (bouton ou touche Entrée) : envoi classique vers ?page=devis.
+        // « Réserver mon box » : envoi classique vers ?page=reservation (page « Votre demande de devis »).
         if (fallback || !button || button.name !== 'action') {
             return;
         }

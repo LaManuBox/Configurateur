@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 use App\Controleur\ControleurConfigurateur;
+use App\Controleur\ControleurDevis;
 use App\Infrastructure\ConnexionBdd;
 use App\Infrastructure\DepotBox;
 use App\Infrastructure\DepotDevis;
@@ -183,12 +184,9 @@ verify('chaque objet porte son volume', str_contains($html, 'data-volume="1.6065
 verify('sans objet : 0 objet et pas de box', str_contains($html, '0 objet ·') && str_contains($html, 'Ajoutez des objets'));
 verify('les messages sont échappés (pas de XSS)', !str_contains($html, '<script>alert') && str_contains($html, '&lt;script&gt;'));
 verify('la saisie est échappée', !str_contains($html, '"><b>x</b>'));
-$devisFields = ['nom', 'prenom', 'email', 'telephone', 'date_debut', 'duree_mois'];
-verify('la demande de devis contient chaque coordonnée une seule fois', array_filter(
-    $devisFields,
-    fn (string $field): bool => substr_count($html, 'name="' . $field . '"') !== 1
-) === []);
-verify('« Objet sur mesure » ne bloque pas l\'envoi du devis', !preg_match('/name="(Votre objet|Longueur|Largeur|Hauteur|Quantité)"[^>]*required/u', $html));
+verify('sans objet : pas de bouton « Réserver mon box »', !str_contains($html, '?page=reservation'));
+verify('le configurateur ne demande pas les coordonnées', !str_contains($html, 'name="prenom"'));
+verify('« Objet sur mesure » ne bloque pas l\'envoi du formulaire', !preg_match('/name="(Votre objet|Longueur|Largeur|Hauteur|Quantité)"[^>]*required/u', $html));
 
 echo "\nBoutons + / − / × sans JavaScript (POST ?page=configurateur)\n";
 $click = function (string $action, array $items) use ($page, $controller): string {
@@ -198,7 +196,8 @@ $click = function (string $action, array $items) use ($page, $controller): strin
 $html = $click('ajouter-1', ['1' => '1']);
 verify('+ : le canapé passe de 1 à 2', str_contains($html, 'name="objets[1]" value="2"'));
 verify('+ : volume et box recalculés (2 canapés = 4,02 m³ -> Box 9 m³)', str_contains($html, '4,02 m³ à ranger') && str_contains($html, 'Box 9 m³'));
-verify('+ : les coordonnées déjà tapées sont gardées', str_contains($html, 'name="nom" maxlength="100" required value="Martin"'));
+verify('+ : les coordonnées déjà tapées sont gardées', str_contains($html, '<input type="hidden" name="nom" value="Martin">'));
+verify('« Réserver mon box » mène à la page de devis', str_contains($html, 'formaction="?page=reservation" formnovalidate>Réserver mon box</button>'));
 $html = $click('retirer-1', ['1' => '1']);
 verify('− : le canapé passe de 1 à 0 et sort de la liste', !str_contains($html, 'name="objets[1]"') && !str_contains($html, 'Supprimer : Canapé'));
 verify('− à 0 : la quantité ne devient pas négative', !str_contains($html, 'name="objets[2]"') && !str_contains($click('retirer-2', []), 'value="-1"'));
@@ -212,6 +211,37 @@ verify('« Pourquoi pas plus petit ? » cite la Box 9 m³', str_contains($html, 
 $html = $click('ajouter-1', ['1' => 'abc', '999' => '3']);
 verify('quantité trafiquée ignorée', str_contains($html, 'name="objets[1]" value="1"'));
 verify('objet inexistant retiré sans plantage', !str_contains($html, 'objets[999]'));
+
+echo "\nPage « Votre demande de devis » (POST ?page=reservation, puis ?page=devis)\n";
+$devisController = new ControleurDevis($view, $service);
+$_SERVER['REQUEST_METHOD'] = 'POST';
+$_POST = ['objets' => ['1' => '2', '19' => '10', '999' => '1', '2' => 'abc'], 'jeton' => $token, 'nom' => 'Martin'];
+$html = $page(fn () => $devisController->reserve());
+verify('« Réserver mon box » affiche la page « Votre demande de devis »', str_contains($html, '<h1>Votre demande de devis</h1>'));
+verify('la sélection suit en champs cachés, sans les objets invalides', str_contains($html, 'name="objets[1]" value="2"')
+    && str_contains($html, 'name="objets[19]" value="10"') && !str_contains($html, 'objets[999]') && !str_contains($html, 'objets[2]'));
+verify('rappel des objets et de la box recommandée', str_contains($html, 'Canapé') && str_contains($html, 'Box 9 m³'));
+$devisFields = ['nom', 'prenom', 'email', 'telephone', 'date_debut', 'duree_mois'];
+verify('la page demande chaque coordonnée une seule fois', array_filter(
+    $devisFields,
+    fn (string $field): bool => substr_count($html, 'name="' . $field . '"') !== 1
+) === []);
+verify('les coordonnées déjà tapées sont réaffichées', str_contains($html, 'name="nom" maxlength="100" required value="Martin"'));
+verify('la demande part vers ?page=devis avec le jeton', str_contains($html, 'action="?page=devis#coordonnees"') && str_contains($html, 'name="jeton" value="' . $token . '"'));
+verify('« Modifier ma sélection » ramène au configurateur', str_contains($html, 'formaction="?page=configurateur#resultat" formnovalidate>Modifier ma sélection'));
+
+$_POST = ['objets' => ['1' => '0'], 'nom' => 'Martin'];
+$html = $page(fn () => $devisController->reserve());
+verify('sans objet : retour au configurateur avec un message', str_contains($html, 'Ajoutez au moins un objet avant de réserver')
+    && substr_count($html, 'class="objet"') === 21);
+
+$before = countQuotes();
+$_POST = ['objets' => ['1' => '1'], 'jeton' => $token, 'email' => 'pas-un-email'] + $client;
+$html = $page(fn () => $devisController->submit());
+verify('demande refusée : la page de devis revient avec le message et la saisie', str_contains($html, '<h1>Votre demande de devis</h1>')
+    && str_contains($html, 'Indiquez une adresse e-mail valide') && str_contains($html, 'name="objets[1]" value="1"')
+    && str_contains($html, 'value="pas-un-email"'));
+verify('demande refusée : rien n\'est enregistré', countQuotes() === $before);
 
 $html = $view->render('recapitulatif', ['title' => 'Récap', 'quote' => $reloaded]);
 verify('le récapitulatif affiche le volume, la box et le prix', str_contains($html, '15,00 m³') && str_contains($html, 'Box 15 m³') && str_contains($html, '297,00 €'));
