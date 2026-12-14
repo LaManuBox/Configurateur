@@ -1,0 +1,8 @@
+# Base SQLite : générée par scripts/installer_bdd.php à partir de base.sql
+data/*.sqlite
+data/*.sqlite-journal
+data/*.sqlite-wal
+data/*.sqlite-shm
+
+# Sauvegarde locale du code en français, avant la traduction en anglais
+sauvegarde-avant-anglais/
