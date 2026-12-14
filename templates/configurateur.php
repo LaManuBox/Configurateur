@@ -56,7 +56,6 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
         <?php endif; ?>
     <?php endforeach; ?>
 
-    <!-- Quantités choisies : c'est ce que le serveur lit à chaque envoi du formulaire. -->
     <div data-maj="quantites">
         <?php foreach ($quantities as $id => $count): ?>
             <input type="hidden" name="objets[<?= $id ?>]" value="<?= $count ?>">
@@ -66,7 +65,6 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
     <section class="configurateur__section configurateur__section--objets">
         <div class="configurateur__layout">
             <h2 class="configurateur__titre">Choisissez vos objets</h2>
-            <!-- Emplacement prévu pour la vue 3D du box (Three.js) : image en attendant. -->
             <div class="configurateur__render">
                 <img class="configurateur__canva" src="assets/img/Rendu20m3.webp" alt="">
             </div>
@@ -194,7 +192,6 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
 
     <fieldset class="form">
         <legend class="form__legende">Objet sur mesure</legend>
-        <!-- Pas de « required » ici : ces champs bloqueraient l'envoi de la demande de devis. -->
         <div class="form__layout">
             <label class="form__champ">Nom <input class="form__input" type="text" name="Votre objet" maxlength="100" value="<?= e($value('Votre objet')) ?>"></label>
             <label class="form__champ">Longueur (cm) <input class="form__input" type="number" name="Longueur" maxlength="3" value="<?= e($value('Longueur')) ?>"></label>
@@ -205,7 +202,6 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
                 <input id="pose-au-sol" class="form__checkbox" type="checkbox" name="pose_au_sol" value="1" <?= !empty($value('pose_au_sol')) ? 'checked' : '' ?>>
                 <label for="pose-au-sol" class="form__champ">Posé au sol</label>
             </div>
-            <!-- À faire : le serveur ne gère pas encore l'action « ajouter-sur-mesure », le clic réaffiche seulement la page. -->
             <?= $button('ajouter-sur-mesure', 'resultat', '+ Ajouter cet objet', 'Ajouter cet objet') ?>
         </div>
     </fieldset>
