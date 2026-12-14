@@ -113,7 +113,7 @@ INSERT INTO objet (piece_id, nom, longueur, largeur, hauteur, image) VALUES
   (5, 'Commode',            55, 35, 170,''),
   (5, 'Bac a linge',        40, 30, 55, 'bac_linge.glb'),
   (5, 'Sèche linge',                'sechelinge.glb'),
-  (5, 'Mirroir',                 'mirroir.glb'),
+  (5, 'Mirroir',           75, 1, 90, 'mirroir.glb'),
   (5, 'Machine à laver',          'machinelave1.glb'),
   (5, 'Stockage',                 'stockage.glb'),
   (6, 'Carton standard',   55,  35,  30, 'cartonstandart.glb'),
