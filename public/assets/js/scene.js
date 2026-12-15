@@ -10,9 +10,7 @@ export function initScene(container, configList = models) {
   const scene = new THREE.Scene();
   scene.background = null;
   const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
-  camera.position.set(-3.5, 1.8, 5);
-  camera.lookAt(0, 0, 0);
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setClearColor(0x000000, 0);
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -24,8 +22,7 @@ export function initScene(container, configList = models) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   container.innerHTML = "";
   container.appendChild(renderer.domElement);
-
-  // Éclairage
+  // éclairage
   const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
   scene.add(ambientLight);
   const dirLight = new THREE.DirectionalLight(0xffffff, 5.5);
@@ -47,9 +44,22 @@ export function initScene(container, configList = models) {
     const newHeight = container.clientHeight || 360;
     camera.aspect = newWidth / newHeight;
     camera.updateProjectionMatrix();
+    updateCamera();
     renderer.setSize(newWidth, newHeight);
   };
   window.addEventListener("resize", handleResize);
+  function updateCamera() {
+    const width = container.clientWidth;
+    if (width < 600) {
+      camera.position.set(-5, 2, 6);
+    } else if (width < 1024) {
+      camera.position.set(-3, 2.1, 4.5);
+    } else {
+      camera.position.set(-3.5, 1.8, 5);
+    }
+    camera.lookAt(-0.7, 1, 0);
+  }
+  updateCamera();
 
   // Boucle de rendu
   let animationFrameId;
@@ -59,11 +69,10 @@ export function initScene(container, configList = models) {
   }
   animate();
 
-  // Fonction de nettoyage
+  // nettoyage
   return () => {
     cancelAnimationFrame(animationFrameId);
     window.removeEventListener("resize", handleResize);
-
     loadedModels.forEach(({ object }) => {
       scene.remove(object);
       object.traverse((child) => {
