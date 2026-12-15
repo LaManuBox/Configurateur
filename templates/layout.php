@@ -33,7 +33,9 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
 <body>
     <div class="l-page-wrapper">
         <header class="header l-header">
-            <img class="header__logo" src="assets/img/lamanuboxlogo.webp" alt="Illustration 3D d'objets stockés">
+            <a href="http://lamanubox.local/">
+                <img class="header__logo" src="assets/img/lamanuboxlogo.webp" alt="Illustration 3D d'objets stockés">
+            </a>
             <nav class="header__nav">
                 <button class="burger" type="button" aria-label="Ouvrir le menu"
                     aria-expanded="false">
@@ -67,7 +69,7 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
         </div>
         <nav class="overlay__nav" aria-label="Navigation principale">
             <a class="bouton--secondaire" href="?page=configurateur">Nous contacter</a>
-            <a class="bouton--primary" href="?page=configurateur">Configurateur LaManuBox</a>
+            <a class="bouton--primary" href="?page=configurateur">Estimer mon volume</a>
         </nav>
     </div>
     <footer class="footer l-footer">
