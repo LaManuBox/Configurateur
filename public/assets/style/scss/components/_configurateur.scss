@@ -9,6 +9,7 @@
   &__section {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: v.$spacing-md;
     flex-wrap: nowrap;
     background-color: var(--bg-card);

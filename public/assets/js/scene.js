@@ -53,9 +53,9 @@ export function initScene(container, configList = models) {
     if (width < 600) {
       camera.position.set(-5, 2, 6);
     } else if (width < 1024) {
-      camera.position.set(-3, 2.1, 4.5);
+      camera.position.set(-3.8, 1.7, 4.5);
     } else {
-      camera.position.set(-3.5, 1.8, 5);
+      camera.position.set(-3.5, 2, 5);
     }
     camera.lookAt(-0.7, 1, 0);
   }

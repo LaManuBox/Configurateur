@@ -392,6 +392,7 @@ body.is-locked {
 .configurateur__section {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 1rem;
   flex-wrap: nowrap;
   background-color: var(--bg-card);
