@@ -6,7 +6,7 @@ export const models = [
   {
     id: "room",
     name: "Pièce de stockage 20m³",
-    url: "/models/20m3.glb",
+    url: "/assets/models/20m3.glb",
     position: { x: 0, y: 0, z: 0 },
     rotation: { x: 0, y: 0, z: 0 },
     scale: 1,
@@ -15,7 +15,7 @@ export const models = [
   {
     id: "chair-1",
     name: "Chaise 1",
-    url: "/models/chaise.glb",
+    url: "/assets/models/chaise.glb",
     position: { x: 0.4, y: 0.103, z: -0.4 },
     rotation: { x: 0, y: Math.PI, z: 0 },
     scale: 1,
@@ -24,7 +24,7 @@ export const models = [
   // {
   //   id: "chair-2",
   //   name: "Chaise 2",
-  //   url: "/models/chaise.glb",
+  //   url: "/assets/models/chaise.glb",
   //   position: { x: 1.2, y: 0.103, z: 0.3 },
   //   rotation: { x: 0, y: -Math.PI / 2, z: 0 },
   //   scale: 1,
@@ -33,7 +33,7 @@ export const models = [
   {
     id: "chair-2",
     name: "Chaise 2",
-    url: "/models/stokage.glb",
+    url: "/assets/models/stokage.glb",
     position: { x: 1.2, y: 0.103, z: 0.3 },
     rotation: { x: 0, y: -Math.PI / 2, z: 0 },
     scale: 1,

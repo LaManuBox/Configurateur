@@ -8,15 +8,20 @@ export function initScene(container, configList = models) {
   const width = container.clientWidth || 600;
   const height = container.clientHeight || 360;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x18181b);
+  scene.background = null;
   const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
   camera.position.set(-2.5, 2, 4);
   camera.lookAt(0, 0, 0);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setClearColor(0x000000, 0);
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   container.innerHTML = "";
   container.appendChild(renderer.domElement);
 
@@ -26,6 +31,10 @@ export function initScene(container, configList = models) {
   const dirLight = new THREE.DirectionalLight(0xffffff, 5.5);
   dirLight.position.set(5, 8, 5);
   dirLight.castShadow = true;
+  dirLight.shadow.mapSize.width = 2048;
+  dirLight.shadow.mapSize.height = 2048;
+  dirLight.shadow.bias = -0.0001;
+  dirLight.shadow.normalBias = 0.02;
   scene.add(dirLight);
   // Chargement des objets de la liste
   const { selectableObjects, loadedModels } = loadModelsFromConfig(
