@@ -10,7 +10,7 @@ export function initScene(container, configList = models) {
   const scene = new THREE.Scene();
   scene.background = null;
   const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
-  camera.position.set(-2.5, 2, 4);
+  camera.position.set(-3.5, 1.8, 5);
   camera.lookAt(0, 0, 0);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setClearColor(0x000000, 0);

@@ -37,6 +37,12 @@
     width: 100%;
     height: auto;
   }
+  &__layout:first-of-type{
+    width: 100%;
+    @include m.respond-to(lg) {
+      width: 60%;
+    }
+  }
   &__layout {
     display: flex;
     flex-direction: column;

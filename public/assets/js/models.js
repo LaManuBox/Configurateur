@@ -43,7 +43,7 @@ export const models = [
 
 /**
  * Charge tous les modèles de la liste et les ajoute
- * applique position / rotation / scale ;
+ * applique position / rotation / scale
  * active les ombres et renseigne userData
  *
  * @param {THREE.Scene} scene
@@ -115,14 +115,11 @@ function prepareModel(object, config) {
 
 function normalizeModel(object) {
   object.updateMatrixWorld(true);
-
   const box = new THREE.Box3().setFromObject(object);
   if (box.isEmpty()) return object;
-
   const center = box.getCenter(new THREE.Vector3());
   object.position.x -= center.x;
   object.position.z -= center.z;
   object.position.y -= box.min.y;
-
   return object;
 }

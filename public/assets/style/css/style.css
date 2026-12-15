@@ -424,6 +424,14 @@ body.is-locked {
   width: 100%;
   height: auto;
 }
+.configurateur__layout:first-of-type {
+  width: 100%;
+}
+@media screen and (min-width: 1024px) {
+  .configurateur__layout:first-of-type {
+    width: 60%;
+  }
+}
 .configurateur__layout {
   display: flex;
   flex-direction: column;
