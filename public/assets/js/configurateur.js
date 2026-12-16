@@ -1,4 +1,4 @@
-// Sans JavaScript, le formulaire est envoyé normalement et la page se recharge
+// Pour éviter le rechargement du formulaire
 (() => {
   const form = document.getElementById("configurateur");
   if (!form || !window.fetch || !window.DOMParser) {
