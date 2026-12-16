@@ -110,8 +110,8 @@ export function initScene(container, configList = models) {
    */
   function position(index) {
     if (index === 0) return ANCRE;
-    const angle = index * 2.399963229728653;
-    const rayon = 0.002 * Math.sqrt(index);
+    const angle = index * 2;
+    const rayon = 0.4 * Math.sqrt(index);
     return {
       x: ANCRE.x + Math.cos(angle) * rayon,
       y: ANCRE.y,
@@ -140,12 +140,15 @@ export function initScene(container, configList = models) {
           const objet = await creerInstance({
             ...modele,
             id,
-            position: positionV1(index),
+            position: position(index),
           });
           if (jeton !== generation || detruit) return;
           groupePanier.add(objet);
         } catch (error) {
-          console.error(`L'objet ${id} n'a pas pu être ajouté à la scène :`, error);
+          console.error(
+            `L'objet ${id} n'a pas pu être ajouté à la scène :`,
+            error,
+          );
         }
       }
     }
@@ -202,7 +205,9 @@ export function initScene(container, configList = models) {
 
 function normaliserQuantites(quantites) {
   const entrees =
-    quantites instanceof Map ? [...quantites.entries()] : Object.entries(quantites ?? {});
+    quantites instanceof Map
+      ? [...quantites.entries()]
+      : Object.entries(quantites ?? {});
   return entrees
     .map(([id, quantite]) => [Number(id), Math.floor(Number(quantite))])
     .filter(([id, quantite]) => Number.isInteger(id) && id > 0 && quantite > 0)

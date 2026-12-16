@@ -619,6 +619,7 @@ body.is-locked {
   .form__layout {
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: end;
   }
 }
 .form__champ {

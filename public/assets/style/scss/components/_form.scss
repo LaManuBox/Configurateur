@@ -27,6 +27,7 @@
     @include m.respond-to(lg) {
       flex-direction: row;
       flex-wrap: wrap;
+      align-items: end;
     }
   }
   &__champ {
