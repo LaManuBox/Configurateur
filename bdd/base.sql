@@ -85,35 +85,35 @@ CREATE INDEX idx_devis_box_box ON devis_box (box_id);
 -- Données de test
 
 INSERT INTO box (nom, volume, prix_mensuel) VALUES
-  ('Box 9 m³',   9,  69.00),
-  ('Box 15 m³', 15,  99.00),
-  ('Box 20 m³', 20, 129.00);
+  ('Box 9 m³', 9, 80.00),
+  ('Box 15 m³', 15, 120.00),
+  ('Box 20 m³', 20, 200.00);
 
 INSERT INTO piece (nom, ordre) VALUES
   ('Salon', 1), ('Chambre', 2), ('Cuisine', 3), ('Bureau', 4), ('Salle de bain et linge', 5), ('Cartons', 6);
 
 INSERT INTO objet (piece_id, nom, longueur, largeur, hauteur, image) VALUES
-  (1, 'Canapé 3 places',      210,  90,  85, 'img/objets/canape.png'),
-  (1, 'Fauteuil',              85,  85,  95, 'img/objets/fauteuil.png'),
-  (1, 'Table basse',          110,  60,  45, 'img/objets/table-basse.png'),
-  (1, 'Meuble TV',            160,  45,  50, 'img/objets/meuble-tv.png'),
-  (1, 'Bibliothèque',          80,  30, 180, 'img/objets/bibliotheque.png'),
-  (2, 'Lit double démonté',   200, 160,  30, 'img/objets/lit.png'),
-  (2, 'Matelas 2 places',     190, 140,  22, 'img/objets/matelas.png'),
-  (2, 'Armoire 2 portes',     100,  60, 200, 'img/objets/armoire.png'),
-  (2, 'Commode',               80,  45,  85, 'img/objets/commode.png'),
-  (2, 'Table de chevet',       45,  40,  55, 'img/objets/chevet.png'),
-  (3, 'Frigo',                 60,  62, 180, 'img/objets/refrigerateur.png'),
-  (3, 'Lave-linge',            60,  60,  85, 'img/objets/lave-linge.png'),
-  (3, 'Table de cuisine',     120,  80,  75, 'img/objets/table-cuisine.png'),
-  (3, 'Chaise',                45,  45,  80, 'img/objets/chaise.png'),
-  (3, 'Micro-ondes',           50,  40,  30, 'img/objets/micro-ondes.png'),
-  (4, 'Bureau',               120,  60,  75, 'img/objets/bureau.png'),
-  (4, 'Fauteuil de bureau',    65,  65, 110, 'img/objets/fauteuil-bureau.png'),
-  (5, 'Douche',                50,  50, 120, 'img/objets/douche.png'),
-  (6, 'Carton standard',       55,  35,  30, 'img/objets/carton.png'),
-  (6, 'Grand carton',          60,  40,  40, 'img/objets/grand-carton.png'),
-  (6, 'Carton penderie',       50,  50, 120, 'img/objets/carton-penderie.png');
+  (1, 'Canapé 3 places', 210,  90,  85, 'img/objets/canape.png'),
+  (1, 'Fauteuil', 85,  85,  95, 'img/objets/fauteuil.png'),
+  (1, 'Table basse', 110,  60,  45, 'img/objets/table-basse.png'),
+  (1, 'Meuble TV', 160,  45,  50, 'img/objets/meuble-tv.png'),
+  (1, 'Bibliothèque', 80,  30, 180, 'img/objets/bibliotheque.png'),
+  (2, 'Lit double démonté', 200, 160,  30, 'img/objets/lit.png'),
+  (2, 'Matelas 2 places', 190, 140,  22, 'img/objets/matelas.png'),
+  (2, 'Armoire 2 portes', 100,  60, 200, 'img/objets/armoire.png'),
+  (2, 'Commode', 80,  45,  85, 'img/objets/commode.png'),
+  (2, 'Table de chevet', 45,  40,  55, 'img/objets/chevet.png'),
+  (3, 'Frigo', 60,  62, 180, 'img/objets/refrigerateur.png'),
+  (3, 'Lave-linge', 60,  60,  85, 'img/objets/lave-linge.png'),
+  (3, 'Table de cuisine', 120,  80,  75, 'img/objets/table-cuisine.png'),
+  (3, 'Chaise', 45,  45,  80, 'img/objets/chaise.png'),
+  (3, 'Micro-ondes', 50,  40,  30, 'img/objets/micro-ondes.png'),
+  (4, 'Bureau', 120,  60,  75, 'img/objets/bureau.png'),
+  (4, 'Fauteuil de bureau', 65,  65, 110, 'img/objets/fauteuil-bureau.png'),
+  (5, 'Douche', 50,  50, 120, 'img/objets/douche.png'),
+  (6, 'Carton standard', 55,  35,  30, 'img/objets/carton.png'),
+  (6, 'Grand carton', 60,  40,  40, 'img/objets/grand-carton.png'),
+  (6, 'Carton penderie', 50,  50, 120, 'img/objets/carton-penderie.png');
 
 -- Canapé + armoire + frigo + 10 cartons = 4,05 m³ × 1,25 = 5,07 m³ -> box 9 m³
 INSERT INTO devis (nom, prenom, email, telephone, date_debut, duree_mois, coefficient) VALUES

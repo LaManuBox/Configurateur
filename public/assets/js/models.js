@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { clampToWalls } from "./bounds.js";
+import { catalogue } from "./catalogue.js";
 
 export const models = [
   {
@@ -12,48 +13,10 @@ export const models = [
     scale: 1,
     selectable: false,
   },
-  {
-    id: "chair-1",
-    name: "Chaise 1",
-    url: "/assets/models/chaise.glb",
-    position: { x: 1, y: 0.103, z: 0.9 },
-    rotation: { x: 0, y: Math.PI, z: 0 },
-    scale: 1,
-    selectable: true,
-  },
-  {
-    id: "canape",
-    name: "Canape",
-    url: "/assets/models/canape_3_places.glb",
-    position: { x: -3.5, y: 0.103, z: -1.2 },
-    rotation: { x: 0, y: 0, z: 0 },
-    scale: 1,
-    selectable: true,
-  },
-  {
-    id: "grand_carton",
-    name: "Grand carton",
-    url: "/assets/models/grand_carton.glb",
-    position: { x: 1.1, y: 0.103, z: -0.2 },
-    rotation: { x: 0, y: 0, z: 0 },
-    scale: 1,
-    selectable: true,
-  },
-  {
-    id: "grand_carton",
-    name: "Grand carton",
-    url: "/assets/models/micro_ondes.glb",
-    position: { x: -4.1, y: 0.103, z: 12 },
-    rotation: { x: 0, y: 0, z: 0 },
-    scale: 1,
-    selectable: true,
-  },
 ];
 
 /**
  * Charge tous les modèles de la liste et les ajoute
- * applique position / rotation / scale
- * active les ombres et renseigne userData
  *
  * @param {THREE.Scene} scene
  * @param {Array<object>} configList
