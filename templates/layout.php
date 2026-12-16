@@ -48,7 +48,7 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
                         <a class="bouton--secondaire" href="?page=configurateur">Nous contacter</a>
                     </li>
                     <li class="header__item">
-                        <a class="bouton--primary" href="?page=configurateur">Configurateur LaManuBox</a>
+                        <a class="bouton--primary" href="?page=configurateur">Estimer mon volume</a>
                     </li>
                 </ul>
             </nav>
