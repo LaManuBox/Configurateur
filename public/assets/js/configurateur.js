@@ -61,5 +61,6 @@
         )
         ?.focus({ preventScroll: true });
     }
+    document.dispatchEvent(new CustomEvent("panier:maj"));
   }
 })();

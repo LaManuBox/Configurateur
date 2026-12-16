@@ -1,5 +1,8 @@
 import * as THREE from "three";
-import { loadModelsFromConfig, models } from "./models.js";
+import { creerInstance, models } from "./models.js";
+import { catalogueObjets } from "./catalogue.js";
+
+const ANCRE = { x: 0, y: 0, z: 0 };
 
 export function initScene(container, configList = models) {
   if (!container) {
@@ -44,11 +47,30 @@ export function initScene(container, configList = models) {
   const tubeLight = new THREE.PointLight(0xfff1dc, 15, 10);
   tubeLight.position.set(0, 0, 0);
   scene.add(tubeLight);
-  // Chargement des objets de la liste
-  const { selectableObjects, loadedModels } = loadModelsFromConfig(
-    scene,
-    configList,
-  );
+
+  // objets du panier vidé puis reconstruit à chaque changement
+  const groupePanier = new THREE.Group();
+  groupePanier.name = "panier";
+  scene.add(groupePanier);
+  const objetsFixes = [];
+  let generation = 0;
+  let file = Promise.resolve();
+  let detruit = false;
+
+  // la box
+  async function chargerPiece() {
+    const config = configList.find((item) => item.id === "room") ?? models[0];
+    try {
+      const piece = await creerInstance(config);
+      if (detruit) return;
+      scene.add(piece);
+      objetsFixes.push(piece);
+    } catch (error) {
+      console.error("La pièce 3D n'a pas pu être chargée :", error);
+    }
+  }
+  chargerPiece();
+
   // Redimensionnement selon la taille du conteneur
   const handleResize = () => {
     const newWidth = container.clientWidth || 600;
@@ -80,25 +102,109 @@ export function initScene(container, configList = models) {
   }
   animate();
 
+  /**
+   * Position dans la box
+   *
+   * @param {number} index
+   * @returns {{x: number, y: number, z: number}}
+   */
+  function position(index) {
+    if (index === 0) return ANCRE;
+    const angle = index * 2.399963229728653;
+    const rayon = 0.002 * Math.sqrt(index);
+    return {
+      x: ANCRE.x + Math.cos(angle) * rayon,
+      y: ANCRE.y,
+      z: ANCRE.z + Math.sin(angle) * rayon,
+    };
+  }
+
+  function viderPanier() {
+    for (const enfant of [...groupePanier.children]) {
+      groupePanier.remove(enfant);
+    }
+  }
+
+  async function reconstruire(quantites, jeton) {
+    if (jeton !== generation || detruit) return;
+    viderPanier();
+    for (const [id, quantite] of quantites) {
+      const modele = catalogueObjets[id];
+      if (!modele) {
+        console.warn(`Aucun modèle 3D n'est disponible pour l'objet ${id}.`);
+        continue;
+      }
+      for (let index = 0; index < quantite; index += 1) {
+        if (jeton !== generation || detruit) return;
+        try {
+          const objet = await creerInstance({
+            ...modele,
+            id,
+            position: positionV1(index),
+          });
+          if (jeton !== generation || detruit) return;
+          groupePanier.add(objet);
+        } catch (error) {
+          console.error(`L'objet ${id} n'a pas pu être ajouté à la scène :`, error);
+        }
+      }
+    }
+  }
+
+  /**
+   * Aligne la scène sur les quantités du panier
+   *
+   * @returns {Promise<void>}
+   */
+  function synchroniser(quantites) {
+    generation += 1;
+    const jeton = generation;
+    const entree = normaliserQuantites(quantites);
+    file = file
+      .then(() => reconstruire(entree, jeton))
+      .catch((error) => {
+        console.error("La mise à jour de la scène a échoué :", error);
+      });
+    return file;
+  }
+
   // nettoyage
-  return () => {
+  function dispose() {
+    detruit = true;
+    generation += 1;
     cancelAnimationFrame(animationFrameId);
     window.removeEventListener("resize", handleResize);
-    loadedModels.forEach(({ object }) => {
-      scene.remove(object);
-      object.traverse((child) => {
-        if (child.isMesh) {
-          child.geometry?.dispose();
-          if (Array.isArray(child.material)) {
-            child.material.forEach((mat) => mat.dispose());
-          } else {
-            child.material?.dispose();
-          }
+    const geometries = new Set();
+    const materials = new Set();
+    const collecter = (racine) => {
+      racine.traverse((child) => {
+        if (!child.isMesh) return;
+        if (child.geometry) geometries.add(child.geometry);
+        if (Array.isArray(child.material)) {
+          child.material.forEach((mat) => materials.add(mat));
+        } else if (child.material) {
+          materials.add(child.material);
         }
       });
-    });
-    loadedModels.clear();
-    selectableObjects.length = 0;
+    };
+    collecter(groupePanier);
+    objetsFixes.forEach(collecter);
+    viderPanier();
+    scene.remove(groupePanier);
+    objetsFixes.forEach((objet) => scene.remove(objet));
+    objetsFixes.length = 0;
+    geometries.forEach((geometry) => geometry.dispose());
+    materials.forEach((material) => material.dispose());
     renderer.dispose();
-  };
+  }
+  return { synchroniser, dispose };
+}
+
+function normaliserQuantites(quantites) {
+  const entrees =
+    quantites instanceof Map ? [...quantites.entries()] : Object.entries(quantites ?? {});
+  return entrees
+    .map(([id, quantite]) => [Number(id), Math.floor(Number(quantite))])
+    .filter(([id, quantite]) => Number.isInteger(id) && id > 0 && quantite > 0)
+    .map(([id, quantite]) => [id, Math.min(quantite, 99)]);
 }

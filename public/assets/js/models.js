@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { clampToWalls } from "./bounds.js";
-import { catalogue } from "./catalogue.js";
+import { clone as cloneSkeleton } from "three/addons/utils/SkeletonUtils.js";
 
 export const models = [
   {
@@ -12,52 +11,60 @@ export const models = [
     rotation: { x: 0, y: 0, z: 0 },
     scale: 1,
     selectable: false,
+    normalize: false,
   },
 ];
 
-/**
- * Charge tous les modèles de la liste et les ajoute
- *
- * @param {THREE.Scene} scene
- * @param {Array<object>} configList
- */
-export function loadModelsFromConfig(scene, configList = models) {
-  const loader = new GLTFLoader();
-  const selectableObjects = [];
-  const loadedModels = new Map();
+const loader = new GLTFLoader();
+const cache = new Map();
 
-  for (const config of configList) {
+/**
+ * Charge un modèle GLTF avec cache
+ *
+ * @param {string} url
+ * @returns {Promise<import("three/addons/loaders/GLTFLoader.js").GLTF>}
+ */
+export function chargerModele(url) {
+  if (cache.has(url)) {
+    return cache.get(url);
+  }
+  const promesse = new Promise((resolve, reject) => {
     loader.load(
-      config.url,
-      (gltf) => {
-        const container = new THREE.Group();
-        container.name = config.id;
-        container.add(gltf.scene);
-        if (config.normalize ?? config.selectable) {
-          normalizeModel(gltf.scene);
-        }
-        applyTransform(container, config);
-        prepareModel(container, config);
-        if (config.selectable) {
-          clampToWalls(container);
-          container.updateMatrixWorld(true);
-        }
-        scene.add(container);
-        loadedModels.set(config.id, { config, object: container });
-        if (config.selectable) {
-          selectableObjects.push(container);
-        }
-      },
+      url,
+      resolve,
       undefined,
       (error) => {
-        console.error(
-          `Erreur de chargement pour "${config.id}" (${config.url}) :`,
-          error,
-        );
+        cache.delete(url);
+        console.error(`Erreur de chargement du modèle "${url}" :`, error);
+        reject(error);
       },
     );
+  });
+  cache.set(url, promesse);
+  return promesse;
+}
+
+/**
+ * Fabrique une instance prête à placer dans la scène
+ *
+ * @param {array} config
+ * @returns {Promise<THREE.Group>}
+ */
+export async function creerInstance(config = {}) {
+  if (!config.url) {
+    throw new Error("Impossible de créer une instance sans URL de modèle.");
   }
-  return { selectableObjects, loadedModels };
+  const gltf = await chargerModele(config.url);
+  const clone = cloneSkeleton(gltf.scene);
+  if (config.normalize ?? config.selectable ?? true) {
+    normalizeModel(clone);
+  }
+  const conteneur = new THREE.Group();
+  conteneur.name = config.id !== undefined ? String(config.id) : config.url;
+  conteneur.add(clone);
+  applyTransform(conteneur, config);
+  prepareModel(conteneur, config);
+  return conteneur;
 }
 
 export function applyTransform(object, config = {}) {
