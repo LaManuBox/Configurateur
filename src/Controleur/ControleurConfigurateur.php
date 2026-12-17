@@ -58,10 +58,26 @@ class ControleurConfigurateur extends Controleur
         }
         $quantities = $this->service->cleanQuantities(is_array($_POST['objets'] ?? null) ? $_POST['objets'] : []);
 
-        // action = « ajouter-12 », « retirer-12 », « supprimer-12 » ou « effacer »
+        // action = « ajouter-12 », « retirer-12 », « supprimer-12 », « effacer » ou « ajouter-sur-mesure »
         $action = is_string($_POST['action'] ?? null) ? $_POST['action'] : '';
         if ($action === 'effacer') {
             $quantities = [];
+        } elseif ($action === 'ajouter-sur-mesure') {
+            // Champs « Objet sur mesure » : le formulaire peut être trafiqué, on n'accepte que des chaînes
+            // (pose_au_sol est seulement réaffiché, le calcul ne l'utilise pas)
+            $custom = [];
+            foreach (['nom', 'longueur', 'largeur', 'hauteur', 'quantite', 'pose_au_sol'] as $field) {
+                $custom[$field] = is_string($_POST['sur_mesure'][$field] ?? null) ? $_POST['sur_mesure'][$field] : '';
+            }
+            $added = $this->service->addCustomItem($custom);
+            if ($added !== null) {
+                [$id, $count] = $added;
+                // Ensuite il est dans la liste comme un objet de la bibliothèque (sans dépasser le maximum)
+                $quantities[$id] = min(($quantities[$id] ?? 0) + $count, ServiceConfigurateur::MAX_QUANTITY);
+            } else {
+                // Saisie incomplète (une dimension manque) : rien n'est ajouté, les champs restent remplis
+                $input['sur_mesure'] = $custom;
+            }
         } elseif (preg_match('/^(ajouter|retirer|supprimer)-(\d+)$/', $action, $matches)) {
             $id = (int) $matches[2];
             $current = $quantities[$id] ?? 0;

@@ -6,6 +6,7 @@
  * Les boutons + / − / × renvoient le formulaire à ?page=configurateur : le serveur applique le clic
  * et réaffiche la page. Avec assets/js/configurateur.js, cet envoi se fait sans recharger la page
  * et seules les zones data-maj sont remplacées.
+ * « Ajouter cet objet » (Objet sur mesure) enregistre l'objet tapé puis l'ajoute à la liste comme les autres.
  * « Réserver mon box » envoie la sélection à ?page=reservation : page « Votre demande de devis » (templates/devis.php).
  * Pour le front : garder les attributs data-maj, les noms des champs et les variables ci-dessous.
  *
@@ -19,6 +20,8 @@
  * @var array $input saisie à réafficher
  */
 $value = fn(string $key): string => is_string($input[$key] ?? null) ? $input[$key] : '';
+// Saisie « Objet sur mesure » refusée, à réafficher
+$custom = fn(string $key): string => is_string($input['sur_mesure'][$key] ?? null) ? $input['sur_mesure'][$key] : '';
 $itemCount = array_sum($quantities);
 $plural = fn(int $n): string => $n . ' objet' . ($n > 1 ? 's' : '');
 
@@ -159,6 +162,8 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
 
     <section class="rooms">
         <?php foreach ($rooms as $room => $items): ?>
+            <?php // Objets sur mesure : affichés seulement dans « Votre liste », pas dans la bibliothèque
+            if ($room === 'Sur mesure') continue; ?>
             <details class="room">
                 <summary class="room__entete">
                     <h3 class="room__title"><?= e($room) ?></h3>
@@ -190,16 +195,18 @@ $button = fn(string $action, string $anchor, string $text, string $title): strin
         <?php endforeach; ?>
     </section>
 
-    <fieldset class="form">
+    <!-- Zone remplacée après chaque clic : vidée quand l'objet est ajouté, remplie à nouveau si la saisie est refusée. -->
+    <fieldset class="form" data-maj="sur-mesure">
         <legend class="form__legende">Objet sur mesure</legend>
+        <!-- Noms en sur_mesure[...] : PHP reçoit les champs regroupés dans $_POST['sur_mesure']. -->
         <div class="form__layout">
-            <label class="form__champ">Nom <input class="form__input" type="text" name="Votre objet" maxlength="100" value="<?= e($value('Votre objet')) ?>"></label>
-            <label class="form__champ">Longueur (cm) <input class="form__input" type="number" name="Longueur" maxlength="3" value="<?= e($value('Longueur')) ?>"></label>
-            <label class="form__champ">Largeur (cm) <input class="form__input" type="number" name="Largeur" maxlength="3" value="<?= e($value('Largeur')) ?>"></label>
-            <label class="form__champ">Hauteur (cm) <input class="form__input" type="number" name="Hauteur" maxlength="3" value="<?= e($value('Hauteur')) ?>"></label>
-            <label class="form__champ">Quantité <input class="form__input" type="number" name="Quantité" value="<?= e($value('Quantité')) ?>"></label>
+            <label class="form__champ">Nom <input class="form__input" type="text" name="sur_mesure[nom]" maxlength="100" value="<?= e($custom('nom')) ?>"></label>
+            <label class="form__champ">Longueur (cm) <input class="form__input" type="number" name="sur_mesure[longueur]" maxlength="3" value="<?= e($custom('longueur')) ?>"></label>
+            <label class="form__champ">Largeur (cm) <input class="form__input" type="number" name="sur_mesure[largeur]" maxlength="3" value="<?= e($custom('largeur')) ?>"></label>
+            <label class="form__champ">Hauteur (cm) <input class="form__input" type="number" name="sur_mesure[hauteur]" maxlength="3" value="<?= e($custom('hauteur')) ?>"></label>
+            <label class="form__champ">Quantité <input class="form__input" type="number" name="sur_mesure[quantite]" value="<?= e($custom('quantite')) ?>"></label>
             <div class="form__row">
-                <input id="pose-au-sol" class="form__checkbox" type="checkbox" name="pose_au_sol" value="1" <?= !empty($value('pose_au_sol')) ? 'checked' : '' ?>>
+                <input id="pose-au-sol" class="form__checkbox" type="checkbox" name="sur_mesure[pose_au_sol]" value="1" <?= $custom('pose_au_sol') !== '' ? 'checked' : '' ?>>
                 <label for="pose-au-sol" class="form__champ">Posé au sol</label>
             </div>
             <?= $button('ajouter-sur-mesure', 'resultat', '+ Ajouter cet objet', 'Ajouter cet objet') ?>
