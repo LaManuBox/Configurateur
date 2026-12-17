@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { creerInstance, models } from "./models.js";
 import { catalogueObjets } from "./catalogue.js";
+import { getSizeXZ, ROOM_BOUNDS } from "./bounds.js";
 
 const ANCRE = { x: 0, y: 0, z: 0 };
 
@@ -128,6 +129,8 @@ export function initScene(container, configList = models) {
   async function reconstruire(quantites, jeton) {
     if (jeton !== generation || detruit) return;
     viderPanier();
+    let cursor = ROOM_BOUNDS.minX;
+    let bottom = ROOM_BOUNDS.minZ;
     for (const [id, quantite] of quantites) {
       const modele = catalogueObjets[id];
       if (!modele) {
@@ -139,11 +142,15 @@ export function initScene(container, configList = models) {
         try {
           const objet = await creerInstance({
             ...modele,
-            id,
-            position: position(index),
+            id
           });
           if (jeton !== generation || detruit) return;
+          const { x } = getSizeXZ(objet);
+          const { z } = getSizeXZ(objet);
+          objet.position.x = cursor + x / 2;
+          objet.position.z = bottom + z / 2;
           groupePanier.add(objet);
+          cursor += x;
         } catch (error) {
           console.error(
             `L'objet ${id} n'a pas pu être ajouté à la scène :`,

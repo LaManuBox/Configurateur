@@ -1,11 +1,8 @@
 import * as THREE from "three";
 
 /**
- * Limites horizontales de la box, en mètres.
+ * Limites horizontales de la box en mètres
  *
- * Ces valeurs sont calées sur le modèle public/models/20m3.glb
- * (qui s'étend de -2 à 2 en X et de -1.25 à 1.25 en Z).
- * Adapte-les à ta propre box.
  */
 export const ROOM_BOUNDS = {
   minX: -1.95,
@@ -18,8 +15,8 @@ const _box = new THREE.Box3();
 const _size = new THREE.Vector3();
 
 /**
- * Rayon horizontal approximatif de l'objet (vu du dessus).
- * Sert à empêcher un meuble de traverser les murs.
+ * Rayon horizontal approximatif de l'objet
+ * Sert à empêcher un meuble de traverser les murs
  */
 export function getHorizontalRadius(object) {
   _box.setFromObject(object);
@@ -28,8 +25,18 @@ export function getHorizontalRadius(object) {
 }
 
 /**
- * Ramène un meuble à l'intérieur de la box.
- * Modifie object.position.x / object.position.z et renvoie l'objet.
+ * Permet de récupérer les dimmension d'un objet
+ * @returns Tableau de la taille d'un object
+ */
+export function getSizeXZ(object) {
+  _box.setFromObject(object);
+  _box.getSize(_size);
+  return { x: _size.x, z: _size.z };
+}
+
+/**
+ * Ramène un meuble à l'intérieur de la box
+ * Modifie object.position.x / object.position.z et renvoie l'objet
  *
  * @param {THREE.Object3D} object
  * @param {{minX:number,maxX:number,minZ:number,maxZ:number}} [bounds]
