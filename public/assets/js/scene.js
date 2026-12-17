@@ -48,7 +48,6 @@ export function initScene(container, configList = models) {
   const tubeLight = new THREE.PointLight(0xfff1dc, 15, 10);
   tubeLight.position.set(0, 0, 0);
   scene.add(tubeLight);
-
   // objets du panier vidé puis reconstruit à chaque changement
   const groupePanier = new THREE.Group();
   groupePanier.name = "panier";
@@ -58,12 +57,17 @@ export function initScene(container, configList = models) {
   let file = Promise.resolve();
   let detruit = false;
   let boxCurrent = models[2];
+  let displayBox = null;
   // la box
   async function chargeBox(config) {
     try {
       const piece = await creerInstance(config);
       if (detruit) return;
+      if (displayBox) {
+        scene.remove(displayBox);
+      }
       scene.add(piece);
+      displayBox = piece;
       objetsFixes.push(piece);
     } catch (error) {
       console.error("La pièce 3D n'a pas pu être chargée :", error);
@@ -148,6 +152,12 @@ export function initScene(container, configList = models) {
           console.error(`L'objet ${id} n'a pas pu être créé :`, error);
         }
       }
+      console.log(total, chooseBox(total).name)
+    }
+    let intendedBox = chooseBox(total);
+    if (intendedBox !== boxCurrent) {
+      boxCurrent = intendedBox;
+      await chargeBox(boxCurrent);
     }
     let cursor = boxCurrent.minX;
     let bottom = boxCurrent.minZ;
@@ -169,7 +179,6 @@ export function initScene(container, configList = models) {
     }
     return models[models.length - 1];
   }
-  console.log(chooseBox(1000).name);
 
   /**
    * Aligne la scène sur les quantités du panier
