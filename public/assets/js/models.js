@@ -12,7 +12,39 @@ export const models = [
     scale: 1,
     selectable: false,
     normalize: false,
+    minX: -1.95,
+    maxX: 1.95,
+    minZ: -2.2,
+    maxZ: 1.2,
   },
+  {
+    id: "room",
+    name: "Pièce de stockage 15m³",
+    url: "/assets/models/15m3.glb",
+    position: { x: 0, y: 0, z: 0 },
+    rotation: { x: 0, y: 0, z: 0 },
+    scale: 1,
+    selectable: false,
+    normalize: false,
+    minX: -1.95,
+    maxX: 1.95,
+    minZ: -1.2,
+    maxZ: 1.2,
+  },
+  {
+    id: "room",
+    name: "Pièce de stockage 9m³",
+    url: "/assets/models/9m3.glb",
+    position: { x: 0, y: 0, z: 0 },
+    rotation: { x: 0, y: 0, z: 0 },
+    scale: 1,
+    selectable: false,
+    normalize: false,
+    minX: -1.95,
+    maxX: 1.95,
+    minZ: -1.2,
+    maxZ: 1.2,
+  }
 ];
 
 const loader = new GLTFLoader();
@@ -29,16 +61,11 @@ export function chargerModele(url) {
     return cache.get(url);
   }
   const promesse = new Promise((resolve, reject) => {
-    loader.load(
-      url,
-      resolve,
-      undefined,
-      (error) => {
-        cache.delete(url);
-        console.error(`Erreur de chargement du modèle "${url}" :`, error);
-        reject(error);
-      },
-    );
+    loader.load(url, resolve, undefined, (error) => {
+      cache.delete(url);
+      console.error(`Erreur de chargement du modèle "${url}" :`, error);
+      reject(error);
+    });
   });
   cache.set(url, promesse);
   return promesse;

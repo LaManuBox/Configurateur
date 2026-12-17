@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { creerInstance, models } from "./models.js";
 import { catalogueObjets } from "./catalogue.js";
-import { getSizeXZ, ROOM_BOUNDS } from "./bounds.js";
+import { getSizeXZ } from "./bounds.js";
 
 const ANCRE = { x: 0, y: 0, z: 0 };
 
@@ -57,10 +57,9 @@ export function initScene(container, configList = models) {
   let generation = 0;
   let file = Promise.resolve();
   let detruit = false;
-
+  let boxCurrent = models[2];
   // la box
-  async function chargerPiece() {
-    const config = configList.find((item) => item.id === "room") ?? models[0];
+  async function chargeBox(config) {
     try {
       const piece = await creerInstance(config);
       if (detruit) return;
@@ -70,7 +69,7 @@ export function initScene(container, configList = models) {
       console.error("La pièce 3D n'a pas pu être chargée :", error);
     }
   }
-  chargerPiece();
+  chargeBox(boxCurrent);
 
   // Redimensionnement selon la taille du conteneur
   const handleResize = () => {
@@ -129,8 +128,8 @@ export function initScene(container, configList = models) {
   async function reconstruire(quantites, jeton) {
     if (jeton !== generation || detruit) return;
     viderPanier();
-    let cursor = ROOM_BOUNDS.minX;
-    let bottom = ROOM_BOUNDS.minZ;
+    const objets = [];
+    let total = 0;
     for (const [id, quantite] of quantites) {
       const modele = catalogueObjets[id];
       if (!modele) {
@@ -140,26 +139,29 @@ export function initScene(container, configList = models) {
       for (let index = 0; index < quantite; index += 1) {
         if (jeton !== generation || detruit) return;
         try {
-          const objet = await creerInstance({
-            ...modele,
-            id
-          });
+          const objet = await creerInstance({ ...modele, id });
           if (jeton !== generation || detruit) return;
           const { x } = getSizeXZ(objet);
-          const { z } = getSizeXZ(objet);
-          objet.position.x = cursor + x / 2;
-          objet.position.z = bottom + z / 2;
-          groupePanier.add(objet);
-          cursor += x;
+          objets.push(objet);
+          total += x;
         } catch (error) {
-          console.error(
-            `L'objet ${id} n'a pas pu être ajouté à la scène :`,
-            error,
-          );
+          console.error(`L'objet ${id} n'a pas pu être créé :`, error);
         }
       }
     }
+    console.log(total);
   }
+
+  function chooseBox(largeurTotale) {
+    for (const model of models) {
+      const place = model.maxX - model.minX;
+      if (largeurTotale <= place) {
+        return model;
+      }
+    }
+    return models[models.length - 1];
+  }
+  console.log(chooseBox(1000).name);
 
   /**
    * Aligne la scène sur les quantités du panier
