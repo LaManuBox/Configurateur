@@ -37,11 +37,6 @@ export function initScene(container, configList = models) {
   mainLight.shadow.radius = 8;
   scene.add(mainLight);
   // Tube
-  const tubeMaterial = new THREE.MeshStandardMaterial({
-    color: 0xededed,
-    emissive: 0xededed,
-    emissiveIntensity: 1.2,
-  });
   const tubeLight = new THREE.PointLight(0xfff1dc, 15, 10);
   tubeLight.position.set(0, 0, 0);
   scene.add(tubeLight);
@@ -167,6 +162,7 @@ export function initScene(container, configList = models) {
       objet.position.x = cursor + x / 2;
       objet.position.z = bottom + z / 2;
       groupePanier.add(objet);
+      lineDepth = Math.max(z, lineDepth);
       cursor += x;
     }
   }
