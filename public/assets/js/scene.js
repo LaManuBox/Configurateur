@@ -149,7 +149,15 @@ export function initScene(container, configList = models) {
         }
       }
     }
-    console.log(total);
+    let cursor = boxCurrent.minX;
+    let bottom = boxCurrent.minZ;
+    for (const objet of objets) {
+      const { x, z } = getSizeXZ(objet);
+      objet.position.x = cursor + x / 2;
+      objet.position.z = bottom + z / 2;
+      groupePanier.add(objet);
+      cursor += x;
+    }
   }
 
   function chooseBox(largeurTotale) {
