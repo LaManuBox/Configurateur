@@ -11,17 +11,11 @@
   justify-content: space-between;
   align-items: center;
   gap: v.$spacing-lg;
-  .bouton--secondaire {
-    width: 100%;
-  }
   @include m.respond-to(lg) {
     padding: 25vh 20vh;
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
-      .bouton--secondaire {
-    width: max-content;
-  }
   }
   .bouton--primary {
     width: 100%;
@@ -38,10 +32,10 @@
     flex: 1 1 auto;
     min-width: 0;
   }
-  &__item{
+  &__item {
     list-style: none;
   }
-  &__objectsRecap{
+  &__objectsRecap {
     margin-top: v.$spacing-lg;
   }
   &__form {
@@ -52,6 +46,19 @@
     background-color: var(--bg-card);
     padding: v.$spacing-md;
     border-radius: 20px;
+  }
+  &__cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: v.$spacing-md;
+    width: 100%;
+    p {
+      text-align: start;
+    }
+    .bouton--secondaire {
+      align-self: center;
+    }
   }
   .form {
     margin-bottom: v.$spacing-lg;

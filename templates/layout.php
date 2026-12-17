@@ -19,14 +19,23 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
     <link rel="icon" type="image/png" href="assets/img/lamanuboxlogo.png" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/style/css/style.css?v=<?= $cssVersion ?>">
-    <script src="assets/js/nav.js" defer></script>
-    <script src="assets/js/configurateur.js" defer></script>
+    <script type="importmap">
+        {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="assets/js/main.js"></script>
 </head>
 
 <body>
     <div class="l-page-wrapper">
         <header class="header l-header">
-            <img class="header__logo" src="assets/img/lamanuboxlogo.webp" alt="Illustration 3D d'objets stockés">
+            <a href="http://lamanubox.local/">
+                <img class="header__logo" src="assets/img/lamanuboxlogo.webp" alt="Illustration 3D d'objets stockés">
+            </a>
             <nav class="header__nav">
                 <button class="burger" type="button" aria-label="Ouvrir le menu"
                     aria-expanded="false">
@@ -39,7 +48,7 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
                         <a class="bouton--secondaire" href="?page=configurateur">Nous contacter</a>
                     </li>
                     <li class="header__item">
-                        <a class="bouton--primary" href="?page=configurateur">Configurateur LaManuBox</a>
+                        <a class="bouton--primary" href="?page=configurateur">Estimer mon volume</a>
                     </li>
                 </ul>
             </nav>
@@ -60,7 +69,7 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
         </div>
         <nav class="overlay__nav" aria-label="Navigation principale">
             <a class="bouton--secondaire" href="?page=configurateur">Nous contacter</a>
-            <a class="bouton--primary" href="?page=configurateur">Configurateur LaManuBox</a>
+            <a class="bouton--primary" href="?page=configurateur">Estimer mon volume</a>
         </nav>
     </div>
     <footer class="footer l-footer">

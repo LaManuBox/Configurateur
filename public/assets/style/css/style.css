@@ -392,6 +392,7 @@ body.is-locked {
 .configurateur__section {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 1rem;
   flex-wrap: nowrap;
   background-color: var(--bg-card);
@@ -423,6 +424,14 @@ body.is-locked {
 .configurateur__canva {
   width: 100%;
   height: auto;
+}
+.configurateur__layout:first-of-type {
+  width: 100%;
+}
+@media screen and (min-width: 1024px) {
+  .configurateur__layout:first-of-type {
+    width: 60%;
+  }
 }
 .configurateur__layout {
   display: flex;
@@ -610,6 +619,7 @@ body.is-locked {
   .form__layout {
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: end;
   }
 }
 .form__champ {
@@ -626,6 +636,18 @@ body.is-locked {
   background: none;
   color: var(--text);
   box-shadow: inset 0 0 5px 0 var(--shadow);
+}
+.form__input:-webkit-autofill, .form__input:-webkit-autofill:hover, .form__input:-webkit-autofill:focus,
+.form textarea:-webkit-autofill,
+.form textarea:-webkit-autofill:hover,
+.form textarea:-webkit-autofill:focus,
+.form select:-webkit-autofill,
+.form select:-webkit-autofill:hover,
+.form select:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 100px var(--bg) inset;
+  box-shadow: 0 0 0 100px var(--bg) inset;
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
 }
 .form__input[type=number]::-webkit-inner-spin-button, .form__input[type=number]::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -672,7 +694,6 @@ body.is-locked {
 }
 .form__champ {
   cursor: pointer;
-  user-select: none;
 }
 
 .objet {
@@ -846,18 +867,12 @@ body.is-locked {
   align-items: center;
   gap: 2rem;
 }
-.devis .bouton--secondaire {
-  width: 100%;
-}
 @media screen and (min-width: 1024px) {
   .devis {
     padding: 25vh 20vh;
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
-  }
-  .devis .bouton--secondaire {
-    width: max-content;
   }
 }
 .devis .bouton--primary {
@@ -889,6 +904,19 @@ body.is-locked {
   background-color: var(--bg-card);
   padding: 1rem;
   border-radius: 20px;
+}
+.devis__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+}
+.devis__cta p {
+  text-align: start;
+}
+.devis__cta .bouton--secondaire {
+  align-self: center;
 }
 .devis .form {
   margin-bottom: 2rem;

@@ -9,6 +9,7 @@
   &__section {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: v.$spacing-md;
     flex-wrap: nowrap;
     background-color: var(--bg-card);
@@ -36,6 +37,12 @@
   &__canva {
     width: 100%;
     height: auto;
+  }
+  &__layout:first-of-type{
+    width: 100%;
+    @include m.respond-to(lg) {
+      width: 60%;
+    }
   }
   &__layout {
     display: flex;
