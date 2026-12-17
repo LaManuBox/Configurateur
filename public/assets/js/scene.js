@@ -42,9 +42,6 @@ export function initScene(container, configList = models) {
     emissive: 0xededed,
     emissiveIntensity: 1.2,
   });
-  const tubeGeometry = new THREE.BoxGeometry(1.8, 0.04, 0.04);
-  const tube = new THREE.Mesh(tubeGeometry, tubeMaterial);
-  scene.add(tube);
   const tubeLight = new THREE.PointLight(0xfff1dc, 15, 10);
   tubeLight.position.set(0, 0, 0);
   scene.add(tubeLight);
@@ -152,7 +149,6 @@ export function initScene(container, configList = models) {
           console.error(`L'objet ${id} n'a pas pu être créé :`, error);
         }
       }
-      console.log(total, chooseBox(total).name)
     }
     let intendedBox = chooseBox(total);
     if (intendedBox !== boxCurrent) {
@@ -161,8 +157,13 @@ export function initScene(container, configList = models) {
     }
     let cursor = boxCurrent.minX;
     let bottom = boxCurrent.minZ;
+    let lineDepth = 0;
     for (const objet of objets) {
       const { x, z } = getSizeXZ(objet);
+      if (cursor + x > boxCurrent.maxX){
+        cursor = boxCurrent.minX;
+        bottom += lineDepth;
+      }
       objet.position.x = cursor + x / 2;
       objet.position.z = bottom + z / 2;
       groupePanier.add(objet);
