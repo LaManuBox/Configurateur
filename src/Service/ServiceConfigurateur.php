@@ -91,6 +91,44 @@ class ServiceConfigurateur
     }
 
     /**
+     * Objet sur mesure tapé par le client : enregistré comme un objet de la base,
+     * pour être ensuite compté, affiché et réservé comme les autres.
+     * Nom et quantité sont facultatifs : « Objet sur mesure » et 1 par défaut.
+     * Les dimensions sont ajoutées au nom : deux clients peuvent avoir un « Piano » de tailles différentes
+     * (le nom d'un objet est unique dans la base).
+     *
+     * @param array<string, string> $fields nom, longueur, largeur, hauteur, quantite tels que reçus du formulaire
+     * @return array{0: int, 1: int}|null id de l'objet et quantité à ajouter, null si une valeur manque ou est invalide
+     */
+    public function addCustomItem(array $fields): ?array
+    {
+        $name = trim($fields['nom'] ?? '');
+        $name = $name !== '' ? $name : 'Objet sur mesure';
+        $quantity = trim($fields['quantite'] ?? '');
+        $quantity = $quantity !== '' ? $quantity : '1';
+
+        // filter_var renvoie false si ce n'est pas un entier dans les limites (dimensions : 1 à 999 cm)
+        $dimensions = [];
+        foreach (['longueur', 'largeur', 'hauteur'] as $field) {
+            $dimensions[] = filter_var($fields[$field] ?? '', FILTER_VALIDATE_INT, [
+                'options' => ['min_range' => 1, 'max_range' => 999],
+            ]);
+        }
+        $quantity = filter_var($quantity, FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1, 'max_range' => self::MAX_QUANTITY],
+        ]);
+        // /u : une lettre accentuée compte pour un seul caractère
+        if (in_array(false, $dimensions, true) || $quantity === false || !preg_match('/^.{1,100}$/us', $name)) {
+            return null;
+        }
+
+        [$length, $width, $height] = $dimensions;
+        // Nom enregistré, par exemple « Piano (150 x 60 x 130 cm) »
+        $id = $this->itemRepository->saveCustom("$name ($length x $width x $height cm)", $length, $width, $height);
+        return [$id, $quantity];
+    }
+
+    /**
      * Volume et box conseillées pour une sélection d'objets (mise à jour en direct)
      * Une sélection vide donne un volume de 0 et aucune box.
      *
