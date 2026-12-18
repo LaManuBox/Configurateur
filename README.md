@@ -10,8 +10,8 @@ La Manubox : location de box de stockage (9, 15 et 20 m³) près d'Amiens, accè
 
 | | Evan | Eloan | Aboubakr | Baptiste |
 |---|---|---|---|---|
-| Git / Liens | `Lien` | `Lien` | [GitHub](https://github.com/Aboubakr223) | [GitHub](https://github.com/MarchandBaptiste) |
-| Rôle & Tâches | Communication (affiche, réseaux sociaux, logo), parcours utilisateur, mise en scène 3D, contribution à la maquette | Modélisation 3D (objets, box, rendus), intégration CMS (landing page WordPress), participation aux personas | Backend du configurateur (modélisation UML, SQLite, architecture MVC, logique associée) | Design UI (maquette Figma), intégration de la maquette, intégration de la 3D sur le configurateur |
+| Git / Liens | [Linkedin](https://www.linkedin.com/in/evan-warm%C3%A9-b2035b3a6/) | [Linkedin](https://www.linkedin.com/in/eloan-anscutter-6494713a0/) | [GitHub](https://github.com/Aboubakr223) | [GitHub](https://github.com/MarchandBaptiste) |
+| Rôle & Tâches | Communication (affiche, réseaux sociaux, logo), parcours utilisateur, mise en scène 3D, contribution à la maquette, intégration CMS | modélisation 3D à l'échelle (box 9/15/20 m³, pièces, cartons), rendus, personas, intégration CMS | Backend du configurateur (modélisation UML, SQLite, architecture MVC, logique associée) | Design UI (maquette Figma), intégration de la maquette, intégration de la 3D sur le configurateur |
 
 
 ## Maquette Figma

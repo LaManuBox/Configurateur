@@ -1,0 +1,21 @@
+body.is-locked {
+  overflow: hidden;
+}
+
+.overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.burger.is-open .burger__line {
+  &:nth-child(1) {
+    transform: translateY(12px) rotate(-45deg);
+  }
+  &:nth-child(2) {
+    opacity: 0;
+  }
+  &:nth-child(3) {
+    transform: translateY(-12px) rotate(45deg);
+  }
+}

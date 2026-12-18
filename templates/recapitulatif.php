@@ -6,7 +6,7 @@ $recommendation = $quote->getRecommendation();
 ?>
 <section class="estimate">
     <div class="estimate__layout">
-        <div class="estimate__recap">
+        <div class="estimate__summary">
             <h1 class="estimate__title">Votre demande de devis</h1>
 
             <div class="estimate__details">
@@ -33,7 +33,7 @@ $recommendation = $quote->getRecommendation();
                         à <?= price($group['box']->getMonthlyPrice()) ?>/mois
                     <?php endforeach; ?>
                     </p>
-                    <p class="estimate__estimate-summary">
+                    <p class="estimate__cost">
                         Environ <?= price($quote->calculateEstimatedCost()) ?> pour <?= $quote->getDurationMonths() ?> mois.
                     </p>
                 </div>
@@ -73,7 +73,7 @@ $recommendation = $quote->getRecommendation();
         </table>
     </div>
     <div class="estimate__actions">
-        <a class="bouton bouton--primary" href="?page=configurateur">Faire une nouvelle estimation</a>
+        <a class="button button--primary" href="?page=configurateur">Faire une nouvelle estimation</a>
     </div>
     <img class="estimate__img" src="assets/img/montage.webp" alt="Illustration 3D d'objets stockés">
 </section>

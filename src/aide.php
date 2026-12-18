@@ -1,10 +1,10 @@
 <?php
 
-// Fonctions utilisées dans les gabarits : e() échappe le texte, price() et volume() formatent les nombres
+// Fonctions utilisées dans les gabarits e() échappe le texte, price() et volume() formatent les nombres
 
 declare(strict_types=1);
 
-// Protection XSS : à utiliser pour tout texte affiché dans un gabarit
+// Protection XSS à utiliser pour tout texte affiché dans un gabarit
 function e(string|int|float|null $value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

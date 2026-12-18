@@ -5,8 +5,9 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 12vh v.$spacing-md v.$spacing-md;
   justify-content: space-between;
+  padding: 12vh v.$spacing-md v.$spacing-md;
+
   @include m.respond-to(lg) {
     padding: 10vh 20vh;
   }
@@ -18,8 +19,8 @@
     max-width: 600px;
   }
 
-  &__sub--title {
-    color: var(--accend);
+  &__subtitle {
+    color: var(--accent);
     font-size: v.$spacing-md;
   }
 
@@ -27,12 +28,13 @@
     font-size: v.$spacing-lg;
   }
 
-  &__sentance {
+  &__sentence {
     font-size: 13px;
   }
 
   &__img {
     display: none;
+
     @include m.respond-to(lg) {
       display: block;
       width: 100%;

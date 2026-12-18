@@ -1,13 +1,14 @@
-@use "../mixins/index" as m;
 @use "../abstracts/index" as v;
+@use "../mixins/index" as m;
 
 .l-footer {
   position: relative;
   bottom: 0;
   z-index: 0;
-  background-color: var(--accend);
-  color: var(--bg);
   margin: 2vh 3vh;
+  background-color: var(--accent);
+  color: var(--bg);
+
   @include m.respond-to(lg) {
     position: sticky;
     margin: 5vh 10vh;
@@ -18,34 +19,41 @@
   display: flex;
   flex-direction: column;
   gap: v.$spacing-md;
-  &__hero {
+
+  &__columns {
     display: flex;
     flex-direction: column;
-    align-items: start;
+    align-items: flex-start;
     justify-content: space-between;
     gap: v.$spacing-lg;
+
     @include m.respond-to(lg) {
       flex-direction: row;
     }
   }
-  &__hero-layout {
+
+  &__column {
     display: flex;
     flex-direction: column;
     gap: v.$spacing-sm;
-    @include m.respond-to(lg) {
-      &:nth-of-type(2) {
+
+    &--about {
+      @include m.respond-to(lg) {
+        width: 25%;
+      }
+    }
+
+    &--contact {
+      @include m.respond-to(lg) {
         width: 20%;
       }
     }
   }
-  &__hero-layout:first-of-type {
-    @include m.respond-to(lg) {
-      width: 25%;
-    }
-  }
-  &__text-muted {
+
+  &__copyright {
     color: var(--muted);
   }
+
   &__link:hover {
     color: var(--muted);
   }

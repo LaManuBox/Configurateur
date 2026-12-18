@@ -1,36 +1,24 @@
 @use "../abstracts/index" as v;
-@use "../mixins/index" as m;
 
-.objet {
-  background: var(--bg);
-  padding: v.$spacing-sm;
-  border-radius: v.$spacing-md;
-  border: 1px solid var(--border);
+.item {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
-  &__infos {
+  padding: v.$spacing-sm;
+  border: 1px solid var(--border);
+  border-radius: v.$spacing-md;
+  background: var(--bg);
+  &__info {
     display: flex;
     flex-direction: column;
-    align-items: start;
+    align-items: flex-start;
   }
-  &__quantite {
+  &__quantity {
     display: inline-flex;
     flex-wrap: nowrap;
     align-items: center;
     gap: 12px;
-  }
-  &__quantite button {
-    background-color: var(--accend);
-    color: var(--bg);
-    font-weight: bolder;
-    border: none;
-    border-radius: 50%;
-    padding: 10px;
-    width: 32px;
-    height: 32px;
-    cursor: pointer;
   }
 }

@@ -18,7 +18,7 @@ class Objet
         private ?string $image,
     ) {}
 
-    // Longueur × largeur × hauteur, converti de cm³ en m³
+    // Longueur × largeur × hauteur, converti de cm3 en m3
     public function calculateVolume(): float
     {
         return $this->length * $this->width * $this->height / 1_000_000;

@@ -2,10 +2,10 @@
 @use "../mixins/index" as m;
 
 .estimate {
-  padding: 15vh 0;
   position: relative;
-  margin: 0 2vh;
   min-height: 100vh;
+  margin: 0 2vh;
+  padding: 15vh 0;
   @include m.respond-to(lg) {
     margin: 0 20vh;
     padding: 25vh 0;
@@ -21,29 +21,29 @@
       align-items: flex-start;
     }
   }
-  &__recap {
-    flex: 1 1 40%;
-    max-width: 480px;
+  &__summary {
     display: flex;
     flex-direction: column;
+    flex: 1 1 40%;
+    max-width: 480px;
     gap: v.$spacing-md;
   }
   &__title {
     margin: 0 0 v.$spacing-sm;
+    color: var(--accent);
     font-size: v.$spacing-lg;
     font-weight: bold;
-    color: var(--accend);
   }
   &__details {
     display: flex;
     flex-direction: column;
     gap: v.$spacing-sm;
-    font-size: v.$spacing-md;
     color: var(--text);
+    font-size: v.$spacing-md;
   }
   &__intro,
   &__schedule,
-  &__estimate-summary {
+  &__cost {
     margin: 0;
   }
   &__recommendation {
@@ -51,8 +51,8 @@
     flex-direction: column;
     gap: v.$spacing-sm;
     margin-top: v.$spacing-xs;
-    font-size: v.$spacing-md;
     color: var(--text);
+    font-size: v.$spacing-md;
   }
   &__recommendation-title {
     margin: 0;
@@ -61,38 +61,38 @@
   &__notice {
     margin: 0;
     padding: 0.75rem v.$spacing-md;
-    border-radius: 12px;
-    font-size: v.$spacing-md;
-    background: var(--bg-card);
     border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+    font-size: v.$spacing-md;
   }
   &__table {
     flex: 1 1 52%;
     width: 100%;
+    padding: v.$spacing-md;
+    border: 1px solid var(--border);
+    border-radius: 20px;
     border-collapse: separate;
     border-spacing: 0;
     background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: v.$spacing-md;
-    box-shadow: 0 0px 10px var(--shadow);
+    box-shadow: 0 0 10px var(--shadow);
   }
   &__caption {
-    caption-side: top;
-    text-align: left;
+    margin-bottom: v.$spacing-md;
+    color: var(--text);
     font-size: v.$spacing-md;
     font-weight: bold;
-    color: var(--text);
-    margin-bottom: v.$spacing-md;
+    text-align: left;
+    caption-side: top;
   }
   &__cell {
     padding: v.$spacing-sm 0.75rem;
-    font-size: v.$spacing-md;
     color: var(--text);
+    font-size: v.$spacing-md;
     text-align: left;
     &--header {
-      font-weight: bold;
       padding-bottom: v.$spacing-sm;
+      font-weight: bold;
     }
     &--quantity {
       text-align: center;
@@ -104,8 +104,8 @@
       white-space: nowrap;
     }
     &--summary-label {
-      text-align: right;
       font-weight: bold;
+      text-align: right;
     }
   }
   &__tbody &__row:nth-child(even) {
@@ -120,8 +120,8 @@
     display: block;
     width: 150px;
     height: auto;
-    margin-left: auto;
     margin-top: v.$spacing-lg;
+    margin-left: auto;
     pointer-events: none;
   }
 }

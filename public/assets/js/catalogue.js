@@ -20,4 +20,7 @@ export const catalogueObjets = {
   19: { url: "/assets/models/carton_standard.glb", selectable: true },
   20: { url: "/assets/models/grand_carton.glb", selectable: true },
   21: { url: "/assets/models/carton_penderie.glb", selectable: true },
+  22: { url: "/assets/models/bac_a_linge.glb", selectable: true },
+  23: { url: "/assets/models/miroir.glb", selectable: true },
+  24: { url: "/assets/models/seche_linge.glb", selectable: true },
 };

@@ -18,11 +18,9 @@ class ControleurConfigurateur extends Controleur
         parent::__construct($view);
     }
 
-    // GET ?page=configurateur. Aussi appelée par ControleurDevis quand il n'y a aucun objet à réserver
     public function show(array $errors = [], array $input = [], int $httpCode = 200): void
     {
         $rooms = $this->service->listItemsByRoom();
-        // Un objet qui n'existe pas (ou plus), ou une quantité invalide, est simplement retiré de la liste
         $quantities = $this->service->cleanQuantities(is_array($input['objets'] ?? null) ? $input['objets'] : []);
 
         try {
@@ -46,25 +44,18 @@ class ControleurConfigurateur extends Controleur
         ], $httpCode);
     }
 
-    // POST ?page=configurateur : clic sur +, −, × ou « Tout effacer »
-    // Rien n'est enregistré : on applique le clic puis on réaffiche la page avec le nouveau calcul
     public function recalculate(): void
     {
-        // Coordonnées déjà tapées sur la page de devis (retour par « Modifier ma sélection ») :
-        // renvoyées dans la page pour ne pas être perdues.
         $input = [];
         foreach (ControleurDevis::FIELDS as $field) {
             $input[$field] = is_string($_POST[$field] ?? null) ? $_POST[$field] : '';
         }
         $quantities = $this->service->cleanQuantities(is_array($_POST['objets'] ?? null) ? $_POST['objets'] : []);
 
-        // action = « ajouter-12 », « retirer-12 », « supprimer-12 », « effacer » ou « ajouter-sur-mesure »
         $action = is_string($_POST['action'] ?? null) ? $_POST['action'] : '';
         if ($action === 'effacer') {
             $quantities = [];
         } elseif ($action === 'ajouter-sur-mesure') {
-            // Champs « Objet sur mesure » : le formulaire peut être trafiqué, on n'accepte que des chaînes
-            // (pose_au_sol est seulement réaffiché, le calcul ne l'utilise pas)
             $custom = [];
             foreach (['nom', 'longueur', 'largeur', 'hauteur', 'quantite', 'pose_au_sol'] as $field) {
                 $custom[$field] = is_string($_POST['sur_mesure'][$field] ?? null) ? $_POST['sur_mesure'][$field] : '';
@@ -72,10 +63,8 @@ class ControleurConfigurateur extends Controleur
             $added = $this->service->addCustomItem($custom);
             if ($added !== null) {
                 [$id, $count] = $added;
-                // Ensuite il est dans la liste comme un objet de la bibliothèque (sans dépasser le maximum)
                 $quantities[$id] = min(($quantities[$id] ?? 0) + $count, ServiceConfigurateur::MAX_QUANTITY);
             } else {
-                // Saisie incomplète (une dimension manque) : rien n'est ajouté, les champs restent remplis
                 $input['sur_mesure'] = $custom;
             }
         } elseif (preg_match('/^(ajouter|retirer|supprimer)-(\d+)$/', $action, $matches)) {
@@ -90,8 +79,6 @@ class ControleurConfigurateur extends Controleur
         $this->show([], ['objets' => array_filter($quantities)] + $input);
     }
 
-    // GET ?page=calcul&objets[3]=2&objets[18]=10 le même calcul, en JSON, pour le JavaScript du front
-    // (adresse indiquée dans l'attribut data-url-calcul du formulaire)
     public function calculate(): void
     {
         $items = is_array($_GET['objets'] ?? null) ? $_GET['objets'] : [];

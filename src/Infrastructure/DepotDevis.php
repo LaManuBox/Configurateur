@@ -102,7 +102,6 @@ class DepotDevis
         foreach ($linesStatement->fetchAll() as $lineRow) {
             $quote->addLine(DepotObjet::hydrate($lineRow), (int) $lineRow['quantite']);
         }
-        // prix_mensuel vient de devis_box on relit le prix du jour de la demande pas le tarif actuel
         $boxStatement = $this->pdo->prepare(
             'SELECT db.quantite, db.prix_mensuel, b.id, b.nom, b.volume
              FROM devis_box db JOIN box b ON b.id = db.box_id
@@ -110,7 +109,6 @@ class DepotDevis
              ORDER BY b.volume'
         );
         $boxStatement->execute(['id' => $id]);
-        // Recommandation attend une box par exemplaire une quantité de 2 donne deux fois la même box
         $boxes = [];
         foreach ($boxStatement->fetchAll() as $boxRow) {
             for ($i = 0; $i < (int) $boxRow['quantite']; $i++) {
