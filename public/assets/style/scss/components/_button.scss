@@ -1,0 +1,78 @@
+@use "../abstracts/index" as v;
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-family: v.$font-primary;
+  cursor: pointer;
+  &--primary {
+    padding: v.$spacing-sm v.$spacing-lg;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    background-color: var(--accent);
+    color: var(--bg);
+    font-size: 0.85rem;
+    transition: all v.$transition-fast;
+
+    &:hover {
+      border-color: var(--accent);
+      outline: 1px solid var(--accent);
+      outline-offset: -1px;
+      background-color: var(--bg);
+      color: var(--accent);
+      box-shadow: 0 0 10px 0 var(--shadow);
+    }
+  }
+
+  &--secondary {
+    padding: v.$spacing-sm v.$spacing-lg;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    color: var(--text);
+    font-size: v.$spacing-md;
+    transition: border-color v.$transition-fast;
+    &:hover {
+      border-color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      color: var(--accent);
+      box-shadow: 0 0 10px 0 var(--shadow);
+    }
+  }
+  &--add,
+  &--remove {
+    height: 32px;
+    border: none;
+    background-color: var(--accent);
+    color: var(--bg);
+    font-weight: bolder;
+  }
+  &--add {
+    padding: 0 v.$spacing-md;
+    width: max-content;
+    border-radius: 18px;
+  }
+  &--remove {
+    padding: 10px;
+    width: 32px;
+    border-radius: 50%;
+  }
+  &--icon {
+    width: 32px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  &--clear {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    transition: color v.$transition-fast;
+
+    &:hover {
+      color: red;
+    }
+  }
+}

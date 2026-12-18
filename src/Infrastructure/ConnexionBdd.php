@@ -22,7 +22,7 @@ class ConnexionBdd
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false,
             ]);
-            // Désactivé par défaut dans SQLite, et à réactiver à chaque connexion
+            // Désactivé par défaut dans SQLite
             $pdo->exec('PRAGMA foreign_keys = ON');
             self::$instance = $pdo;
         }

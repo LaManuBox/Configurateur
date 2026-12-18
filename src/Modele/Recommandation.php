@@ -25,13 +25,13 @@ class Recommandation
         return $this->boxes;
     }
 
-    // Trop volumineux même pour deux box : l'équipe recontacte le client
+    // Trop volumineux même pour deux box l'équipe recontacte le client
     public function isDirectContact(): bool
     {
         return $this->boxes === [] && $this->volume > 0;
     }
 
-    // Volume total des box conseillées, en m³
+    // Volume total des box conseillées en m3
     public function calculateCapacity(): float
     {
         $capacity = 0.0;

@@ -45,10 +45,10 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
                 </button>
                 <ul class="header__links">
                     <li class="header__item">
-                        <a class="bouton--secondaire" href="?page=configurateur">Nous contacter</a>
+                        <a class="button button--secondary header__link" href="?page=configurateur">Nous contacter</a>
                     </li>
                     <li class="header__item">
-                        <a class="bouton--primary" href="?page=configurateur">Estimer mon volume</a>
+                        <a class="button button--primary header__link" href="?page=configurateur">Estimer mon volume</a>
                     </li>
                 </ul>
             </nav>
@@ -68,29 +68,29 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
             </button>
         </div>
         <nav class="overlay__nav" aria-label="Navigation principale">
-            <a class="bouton--secondaire" href="?page=configurateur">Nous contacter</a>
-            <a class="bouton--primary" href="?page=configurateur">Estimer mon volume</a>
+            <a class="button button--secondary overlay__link" href="?page=configurateur">Nous contacter</a>
+            <a class="button button--primary overlay__link" href="?page=configurateur">Estimer mon volume</a>
         </nav>
     </div>
     <footer class="footer l-footer">
-        <div class="footer__hero">
-            <div class="footer__hero-layout">
+        <div class="footer__columns">
+            <div class="footer__column footer__column--about">
                 <h2 class="footer__title">LaManuBox</h2>
                 <p class="footer__text">Simplifiez votre stockage avec des box individuels, sécurisés et accessibles 7j/7 aux portes d'Amiens. Que ce soit pour un déménagement, des travaux ou un besoin professionnel, trouvez facilement l'espace adapté à vos besoins.</p>
             </div>
-            <div class="footer__hero-layout">
+            <div class="footer__column footer__column--contact">
                 <h3 class="footer__subtitle">Contact</h3>
                 <p class="footer__text">lamanubox@contact.fr</p>
                 <p class="footer__text">06 03 46 56 43</p>
                 <p class="footer__text">LaManuBox 12 Rue du stockage,
                     80800 Amiens</p>
             </div>
-            <div class="footer__hero-layout">
+            <div class="footer__column footer__column--hours">
                 <h3 class="footer__subtitle">Horaires d'ouverture</h3>
                 <p class="footer__text">Du lundi au dimanche</p>
                 <p class="footer__text">24H/24</p>
             </div>
-            <div class="footer__hero-layout">
+            <div class="footer__column footer__column--legal">
                 <h3 class="footer__subtitle">Informations légales</h3>
                 <a class="footer__link" href="#">Mentions légales</a>
                 <a class="footer__link" href="#">Politique de confidentialité</a>
@@ -98,7 +98,7 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
             </div>
         </div>
         <hr class="footer__separator">
-        <p class="footer__text-muted">© 2026 LaManuBox Amiens. Tous droits réservés.</p>
+        <p class="footer__copyright">© 2026 LaManuBox Amiens. Tous droits réservés.</p>
     </footer>
 </body>
 

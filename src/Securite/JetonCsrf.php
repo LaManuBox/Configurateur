@@ -23,7 +23,6 @@ final class JetonCsrf
     {
         self::startSession();
         $expected = $_SESSION[self::KEY] ?? '';
-        // hash_equals compare en temps constant (pas de fuite d'information par la durée)
         return is_string($token) && $expected !== '' && hash_equals($expected, $token);
     }
 

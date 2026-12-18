@@ -1,0 +1,44 @@
+@use "../abstracts/index" as v;
+@use "../mixins/index" as m;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-md;
+  padding: 0 v.$spacing-md v.$spacing-md;
+  height: max-content;
+  border-radius: 0 0 20px 20px;
+  background-color: var(--bg);
+  box-shadow: 0 20px 50px var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity v.$transition-normal,
+    transform v.$transition-normal,
+    visibility v.$transition-normal;
+  z-index: 1005;
+  @include m.respond-to(md) {
+    display: none;
+  }
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$spacing-md;
+  }
+  &__logo {
+    display: block;
+    height: 70px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-md;
+  }
+}

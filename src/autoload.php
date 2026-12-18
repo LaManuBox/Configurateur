@@ -1,6 +1,6 @@
 <?php
 
-// Charge automatiquement les classes du projet, sans avoir à écrire de require
+// Charge automatiquement les classes du projet sans avoir à écrire de require
 
 declare(strict_types=1);
 

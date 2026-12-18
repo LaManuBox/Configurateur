@@ -64,9 +64,7 @@ class ServiceConfigurateur
     }
 
     /**
-     * Sélection reçue du formulaire, nettoyée pour l'affichage : on garde les objets qui existent,
-     * avec une quantité entière entre 1 et le maximum ; le reste est ignoré.
-     * (La demande de devis, elle, refuse une sélection invalide : voir createQuote.)
+     * Sélection reçue du formulaire, nettoyée pour l'affichage
      *
      * @param array<int|string, mixed> $items id de l'objet => quantité, tels que reçus du formulaire
      * @return array<int, int> id de l'objet => quantité
@@ -91,11 +89,7 @@ class ServiceConfigurateur
     }
 
     /**
-     * Objet sur mesure tapé par le client : enregistré comme un objet de la base,
-     * pour être ensuite compté, affiché et réservé comme les autres.
-     * Nom et quantité sont facultatifs : « Objet sur mesure » et 1 par défaut.
-     * Les dimensions sont ajoutées au nom : deux clients peuvent avoir un « Piano » de tailles différentes
-     * (le nom d'un objet est unique dans la base).
+     * Objet sur mesure tapé par le client : enregistré comme un objet de la base
      *
      * @param array<string, string> $fields nom, longueur, largeur, hauteur, quantite tels que reçus du formulaire
      * @return array{0: int, 1: int}|null id de l'objet et quantité à ajouter, null si une valeur manque ou est invalide
@@ -106,8 +100,6 @@ class ServiceConfigurateur
         $name = $name !== '' ? $name : 'Objet sur mesure';
         $quantity = trim($fields['quantite'] ?? '');
         $quantity = $quantity !== '' ? $quantity : '1';
-
-        // filter_var renvoie false si ce n'est pas un entier dans les limites (dimensions : 1 à 999 cm)
         $dimensions = [];
         foreach (['longueur', 'largeur', 'hauteur'] as $field) {
             $dimensions[] = filter_var($fields[$field] ?? '', FILTER_VALIDATE_INT, [
@@ -117,20 +109,19 @@ class ServiceConfigurateur
         $quantity = filter_var($quantity, FILTER_VALIDATE_INT, [
             'options' => ['min_range' => 1, 'max_range' => self::MAX_QUANTITY],
         ]);
-        // /u : une lettre accentuée compte pour un seul caractère
+        // /u une lettre accentuée compte pour un seul caractère
         if (in_array(false, $dimensions, true) || $quantity === false || !preg_match('/^.{1,100}$/us', $name)) {
             return null;
         }
 
         [$length, $width, $height] = $dimensions;
-        // Nom enregistré, par exemple « Piano (150 x 60 x 130 cm) »
+        // Nom enregistré Piano (150 x 60 x 130 cm)
         $id = $this->itemRepository->saveCustom("$name ($length x $width x $height cm)", $length, $width, $height);
         return [$id, $quantity];
     }
 
     /**
-     * Volume et box conseillées pour une sélection d'objets (mise à jour en direct)
-     * Une sélection vide donne un volume de 0 et aucune box.
+     * Volume et box conseillées pour une sélection d'objets
      *
      * @param array<int|string, mixed> $items id de l'objet => quantité
      * @throws ErreurValidation
@@ -150,8 +141,7 @@ class ServiceConfigurateur
     }
 
     /**
-     * La plus petite box suffisante ; sinon la paire de box la moins chère
-     * sinon aucune box, ce qui veut dire contact direct
+     * La plus petite box suffisante  sinon la paire de box la moins chère
      */
     public function recommend(float $volume): Recommandation
     {
@@ -177,7 +167,6 @@ class ServiceConfigurateur
         return new Recommandation($volume, $best);
     }
 
-    // Pour « Pourquoi pas plus petit ? » la plus grande box plus petite que celle conseillée
     public function findTooSmallBox(Recommandation $recommendation): ?Box
     {
         $recommended = $recommendation->getBoxes();

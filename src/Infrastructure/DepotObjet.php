@@ -45,11 +45,9 @@ class DepotObjet
         return $row ? self::hydrate($row) : null;
     }
 
-    // Objet sur mesure : renvoie l'id du même objet s'il est déjà enregistré, sinon l'ajoute dans la pièce « Sur mesure »
     public function saveCustom(string $name, int $length, int $width, int $height): int
     {
         $values = ['nom' => $name, 'longueur' => $length, 'largeur' => $width, 'hauteur' => $height];
-        // Déjà ajouté (par ce client ou un autre) : on réutilise la même ligne
         $statement = $this->pdo->prepare(
             'SELECT id FROM objet WHERE nom = :nom AND longueur = :longueur AND largeur = :largeur AND hauteur = :hauteur'
         );
@@ -58,12 +56,7 @@ class DepotObjet
         if ($id !== false) {
             return (int) $id;
         }
-
-        // Pièce « Sur mesure » créée au premier objet sur mesure : pas besoin de recréer la base.
-        // OR IGNORE : ne fait rien si elle existe déjà (nom unique). Ordre 99 : en fin de liste.
         $this->pdo->exec("INSERT OR IGNORE INTO piece (nom, ordre) VALUES ('Sur mesure', 99)");
-
-        // INSERT ... SELECT : l'id de la pièce « Sur mesure » est cherché dans la même requête
         $statement = $this->pdo->prepare(
             "INSERT INTO objet (piece_id, nom, longueur, largeur, hauteur)
              SELECT id, :nom, :longueur, :largeur, :hauteur FROM piece WHERE nom = 'Sur mesure'"

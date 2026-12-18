@@ -1,7 +1,7 @@
 <?php
 
-// Recrée la base SQLite à partir de bdd/base.sql. Efface toutes les données existantes.
-// À lancer serveur arrêté : une connexion ouverte empêche l'écriture et laisse la base verrouillée.
+// Recrée la base SQLite à partir de bdd/base.sql efface toutes les données existantes
+// À lancer serveur arrêté une connexion ouverte empêche l'écriture et laisse la base verrouillée
 
 declare(strict_types=1);
 

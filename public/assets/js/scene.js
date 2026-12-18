@@ -5,7 +5,7 @@ import { getSizeXZ } from "./bounds.js";
 
 const ANCRE = { x: 0, y: 0, z: 0 };
 
-export function initScene(container, configList = models) {
+export function initScene(container) {
   if (!container) {
     throw new Error("Conteneur 3D introuvable.");
   }
@@ -22,14 +22,13 @@ export function initScene(container, configList = models) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
-  renderer.shadowMap.enabled = true;
   container.innerHTML = "";
   container.appendChild(renderer.domElement);
   // éclairage
   const ambientLight = new THREE.HemisphereLight(0xe9e2d2, 0x343b35, 3);
   scene.add(ambientLight);
   const mainLight = new THREE.DirectionalLight(0xffedda, 2);
-  mainLight.position.set(3, 7, 4);
+  mainLight.position.set(3, 8, 4);
   mainLight.castShadow = true;
   mainLight.shadow.mapSize.set(2048, 2048);
   mainLight.shadow.bias = -0.0001;
@@ -37,8 +36,8 @@ export function initScene(container, configList = models) {
   mainLight.shadow.radius = 8;
   scene.add(mainLight);
   // Tube
-  const tubeLight = new THREE.PointLight(0xfff1dc, 15, 10);
-  tubeLight.position.set(0, 0, 0);
+  const tubeLight = new THREE.PointLight(0xfff1dc, 5, 10);
+  tubeLight.position.set(0.60, 2, 0.32);
   scene.add(tubeLight);
   // objets du panier vidé puis reconstruit à chaque changement
   const groupePanier = new THREE.Group();

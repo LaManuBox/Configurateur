@@ -1,0 +1,24 @@
+@use "../abstracts/index" as v;
+
+.item {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: v.$spacing-sm;
+  border: 1px solid var(--border);
+  border-radius: v.$spacing-md;
+  background: var(--bg);
+  &__info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  &__quantity {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+  }
+}

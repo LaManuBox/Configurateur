@@ -1,7 +1,7 @@
 // Menu burger mobile
 const burgers = document.querySelectorAll(".burger");
 const overlay = document.querySelector(".overlay");
-const overlayLinks = document.querySelectorAll(".overlay__nav a");
+const overlayLinks = document.querySelectorAll(".overlay__link");
 const isMenuOpen = () => overlay?.classList.contains("is-active") === true;
 
 function setMenu(open) {
