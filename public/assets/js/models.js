@@ -54,9 +54,9 @@ const cache = new Map();
  * Charge un modèle GLTF avec cache
  *
  * @param {string} url
- * @returns {Promise<import("three/addons/loaders/GLTFLoader.js").GLTF>}
+ * @returns {Promise<import>}
  */
-export function chargerModele(url) {
+function chargerModele(url) {
   if (cache.has(url)) {
     return cache.get(url);
   }
@@ -94,7 +94,7 @@ export async function creerInstance(config = {}) {
   return conteneur;
 }
 
-export function applyTransform(object, config = {}) {
+function applyTransform(object, config = {}) {
   const position = config.position ?? {};
   object.position.set(position.x ?? 0, position.y ?? 0, position.z ?? 0);
   const rotation = config.rotation ?? {};

@@ -5,7 +5,7 @@ import { getSizeXZ } from "./bounds.js";
 
 const ANCRE = { x: 0, y: 0, z: 0 };
 
-export function initScene(container, configList = models) {
+export function initScene(container) {
   if (!container) {
     throw new Error("Conteneur 3D introuvable.");
   }
@@ -22,7 +22,6 @@ export function initScene(container, configList = models) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
-  renderer.shadowMap.enabled = true;
   container.innerHTML = "";
   container.appendChild(renderer.domElement);
   // éclairage

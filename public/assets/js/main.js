@@ -1,11 +1,10 @@
 import "./nav.js";
 import "./configurateur.js";
 import { initScene } from "./scene.js";
-import { models } from "./models.js";
 
 const container = document.querySelector("#scene-container");
 if (container) {
-  const scene3d = initScene(container, models);
+  const scene3d = initScene(container);
   const lireQuantites = () => {
     const quantites = new Map();
     const champs = document.querySelectorAll(
