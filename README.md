@@ -25,6 +25,7 @@ La maquette du projet est disponible en ligne :
 Cloner le dépôt et lancer le serveur PHP
 ```bash
 git clone https://github.com/LaManuBox/Configurateur.git
+cd Configurateur
 php scripts/installer_bdd.php
 php -S localhost:8000 -t public
 ```
