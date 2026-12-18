@@ -1,0 +1,5 @@
+# Base SQLite : générée par scripts/installer_bdd.php à partir de bdd/base.sql
+data/*.sqlite
+data/*.sqlite-journal
+data/*.sqlite-wal
+data/*.sqlite-shm

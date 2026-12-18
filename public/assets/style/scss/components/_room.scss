@@ -1,0 +1,34 @@
+@use "../abstracts/index" as v;
+@use "../mixins/index" as m;
+
+.room {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background-color: var(--bg);
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+  }
+  &__title {
+    display: inline;
+    font-size: v.$spacing-md;
+  }
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: v.$spacing-md;
+    @include m.respond-to(lg) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: v.$spacing-md;
+    }
+  }
+}

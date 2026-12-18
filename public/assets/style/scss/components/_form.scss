@@ -1,0 +1,124 @@
+@use "../abstracts/index" as v;
+@use "../mixins/index" as m;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: v.$spacing-md;
+  margin: 0;
+  padding: 0 v.$spacing-md 5vh v.$spacing-md;
+  border: none;
+  @include m.respond-to(md) {
+    padding: 0 v.$spacing-md 10vh v.$spacing-md;
+  }
+  &__legend {
+    font-weight: bold;
+    font-size: v.$spacing-md;
+  }
+  &__layout {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-md;
+    width: 100%;
+    @include m.respond-to(lg) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: v.$spacing-sm;
+    cursor: pointer;
+  }
+  &__input {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: none;
+    color: var(--text);
+    font-size: v.$spacing-md;
+    box-shadow: inset 0 0 5px 0 var(--shadow);
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 100px var(--bg) inset;
+      box-shadow: 0 0 0 100px var(--bg) inset;
+      -webkit-text-fill-color: var(--text);
+      caret-color: var(--text);
+    }
+    &[type="number"]::-webkit-inner-spin-button,
+    &[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: v.$spacing-sm;
+  }
+
+  &__checkbox {
+    display: grid;
+    place-content: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    background-color: var(--bg);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: all 0.2s ease;
+    &:hover {
+      border-color: var(--accent);
+    }
+    &:checked {
+      border-color: var(--accent);
+      background-color: var(--accent);
+    }
+    &::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background-color: var(--bg);
+      transform: scale(0);
+      transform-origin: center;
+      transition: 120ms v.$transition-normal;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    &:checked::before {
+      transform: scale(1);
+    }
+  }
+
+  &--quote {
+    margin-bottom: v.$spacing-lg;
+    gap: v.$spacing-sm;
+    .form__field {
+      width: 100%;
+      min-width: 0;
+      gap: v.$spacing-xs;
+    }
+    .form__input {
+      width: 100%;
+      min-width: 0;
+      background-color: var(--bg);
+    }
+    .form__row {
+      flex-wrap: wrap;
+      width: 100%;
+      .form__field {
+        flex: 1 1 180px;
+        width: auto;
+      }
+    }
+  }
+}

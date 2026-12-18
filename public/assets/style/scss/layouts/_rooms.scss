@@ -1,0 +1,10 @@
+@use "../abstracts/index" as v;
+
+.rooms {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: v.$spacing-sm;
+  margin-top: v.$spacing-md;
+  margin-bottom: v.$spacing-md;
+}

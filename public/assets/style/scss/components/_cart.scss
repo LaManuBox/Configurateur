@@ -1,0 +1,25 @@
+@use "../abstracts/index" as v;
+
+.cart {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: v.$spacing-sm;
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  &__layout {
+    display: flex;
+    align-items: flex-end;
+    gap: v.$spacing-sm;
+  }
+  &__list {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: v.$spacing-sm;
+  }
+}
