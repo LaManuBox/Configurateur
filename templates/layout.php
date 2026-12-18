@@ -92,9 +92,9 @@ $cssVersion = is_file($cssPath) ? filemtime($cssPath) : 0;
             </div>
             <div class="footer__column footer__column--legal">
                 <h3 class="footer__subtitle">Informations légales</h3>
-                <a class="footer__link" href="#">Mentions légales</a>
-                <a class="footer__link" href="#">Politique de confidentialité</a>
-                <a class="footer__link" href="#">Conditions générales de location</a>
+                <a class="footer__link" href="http://lamanubox.local/mentions-legales/">Mentions légales</a>
+                <a class="footer__link" href="http://lamanubox.local/politique-de-confidentialite/">Politique de confidentialité</a>
+                <a class="footer__link" href="http://lamanubox.local/conditions-generales-de-location/">Conditions générales de location</a>
             </div>
         </div>
         <hr class="footer__separator">
