@@ -440,28 +440,36 @@
       </packagedElement>
       <xmi:Extension extender="umbrello">
         <diagrams resolution="96">
-          <diagram xmi.id="DIAG_classes" name="Diagramme de classes - Configurateur" type="1" documentation="" backgroundcolor="#ffffff" usebackgroundcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" griddotcolor="#d3d3d3" linecolor="#990000" linewidth="0" textcolor="#000000" usefillcolor="1" usealignmentguides="1" showattribassocs="1" showatts="1" showattsig="1" showops="1" showopsig="1" showpackage="0" showpubliconly="0" showscope="1" showdocumentation="0" showstereotype="2" localid="-1" showgrid="0" snapgrid="0" snapcsgrid="0" snapx="25" snapy="25" zoom="70.7571" canvasheight="992" canvaswidth="1713.57" isopen="1">
+          <diagram xmi.id="DIAG_classes" name="Diagramme de classes - Configurateur" type="1" documentation="" backgroundcolor="#ffffff" usebackgroundcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" griddotcolor="#d3d3d3" linecolor="#990000" linewidth="0" textcolor="#000000" usefillcolor="1" usealignmentguides="1" showattribassocs="1" showatts="1" showattsig="1" showops="1" showopsig="1" showpackage="0" showpubliconly="0" showscope="1" showdocumentation="0" showstereotype="2" localid="-1" showgrid="0" snapgrid="0" snapcsgrid="0" snapx="25" snapy="25" zoom="61.5279" canvasheight="992" canvaswidth="1713.57" isopen="1">
             <widgets>
-              <classwidget xmi.id="C_Vue" localid="W0017" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="906.688" y="890" width="257" height="64" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
               <classwidget xmi.id="C_LigneDevis" localid="W0004" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1201.19" y="638" width="161" height="96" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
-              <classwidget xmi.id="C_DepotBox" localid="W0007" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="50" y="200" width="153" height="80" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
-              <classwidget xmi.id="C_DepotObjet" localid="W0009" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="493.438" y="162" width="359" height="128" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
-              <classwidget xmi.id="C_JetonCsrf" localid="W0013" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="574.938" y="712" width="166" height="80" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
-              <classwidget xmi.id="C_ControleurDevis" localid="W0015" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="836.688" y="720" width="140" height="64" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
-              <classwidget xmi.id="C_Controleur" localid="W0016" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="409.688" y="852" width="427" height="140" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0" drawascircle="0"/>
+              <classwidget xmi.id="C_Vue" localid="W0017" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="906.688" y="890" width="257" height="64" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_DepotBox" localid="W0007" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="48.3747" y="200" width="153" height="80" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_DepotObjet" localid="W0009" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="434.688" y="176" width="359" height="128" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
               <classwidget xmi.id="C_ServiceConfigurateur" localid="W0011" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="144.438" y="394" width="349" height="256" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
-              <classwidget xmi.id="C_Objet" localid="W0005" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1423.82" y="560" width="148" height="256" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
               <classwidget xmi.id="C_Devis" localid="W0003" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1089.69" y="20" width="384" height="524" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
-              <classwidget xmi.id="C_DepotDevis" localid="W0008" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="275.188" y="208" width="148" height="64" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
-              <classwidget xmi.id="C_ErreurValidation" localid="W0012" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="594.438" y="490" width="124" height="48" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
-              <classwidget xmi.id="C_RuntimeException" localid="W0010" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="793.688" y="498" width="113" height="32" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_DepotDevis" localid="W0008" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="244.938" y="208" width="148" height="64" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_JetonCsrf" localid="W0013" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="540.188" y="712" width="166" height="80" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
               <classwidget xmi.id="C_ControleurConfigurateur" localid="W0014" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="183.438" y="708" width="271" height="88" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
               <classwidget xmi.id="C_Box" localid="W0001" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1550.07" y="400" width="149" height="144" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
               <classwidget xmi.id="C_Recommandation" localid="W0002" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1535.57" y="210" width="178" height="144" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
-              <classwidget xmi.id="C_ConnexionBdd" localid="W0006" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="282.188" y="20" width="141" height="112" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_ConnexionBdd" localid="W0006" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="248.438" y="50" width="141" height="112" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_Controleur" localid="W0016" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="409.688" y="852" width="427" height="140" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0" drawascircle="0"/>
+              <classwidget xmi.id="C_Objet" localid="W0005" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1423.82" y="560" width="148" height="256" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_ErreurValidation" localid="W0012" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="594.438" y="490" width="124" height="48" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_RuntimeException" localid="W0010" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="793.688" y="498" width="113" height="32" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
+              <classwidget xmi.id="C_ControleurDevis" localid="W0015" textcolor="#000000" linecolor="#990000" linewidth="0" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffc0" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="836.688" y="720" width="140" height="64" isinstance="0" showstereotype="2" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0"/>
             </widgets>
             <messages/>
             <associations>
+              <assocwidget xmi.id="A06_Service_DepotObjet" localid="L0122" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ServiceConfigurateur" widgetbid="C_DepotObjet" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0123" localid="FL0123" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="469.688" y="385" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0124" localid="FL0124" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="529.688" y="294" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="452.952" starty="394"/>
+                  <endpoint endx="547.181" endy="304"/>
+                </linepath>
+              </assocwidget>
               <assocwidget xmi.id="A08_CtrlDevis_Service" localid="L0130" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ControleurDevis" widgetbid="C_ServiceConfigurateur" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
                 <floatingtext xmi.id="F0131" localid="FL0131" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="829.688" y="692" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
                 <floatingtext xmi.id="F0132" localid="FL0132" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="494.688" y="598" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
@@ -473,35 +481,7 @@
               <assocwidget xmi.id="D06_CtrlDevis_Jeton" localid="L0134" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_ControleurDevis" widgetbid="C_JetonCsrf" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
                 <linepath layout="Direct">
                   <startpoint startx="836.688" starty="752"/>
-                  <endpoint endx="740.938" endy="752"/>
-                </linepath>
-              </assocwidget>
-              <assocwidget xmi.id="A06_Service_DepotObjet" localid="L0122" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ServiceConfigurateur" widgetbid="C_DepotObjet" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
-                <floatingtext xmi.id="F0123" localid="FL0123" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="486.688" y="385" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
-                <floatingtext xmi.id="F0124" localid="FL0124" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="575.688" y="281" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
-                <linepath layout="Direct">
-                  <startpoint startx="472.019" starty="394"/>
-                  <endpoint endx="596.397" endy="290"/>
-                </linepath>
-              </assocwidget>
-              <assocwidget xmi.id="A09_Controleur_Vue" localid="L0137" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_Controleur" widgetbid="C_Vue" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
-                <floatingtext xmi.id="F0138" localid="FL0138" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="840.188" y="897" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
-                <floatingtext xmi.id="F0139" localid="FL0139" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="887.188" y="896" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
-                <linepath layout="Direct">
-                  <startpoint startx="836.688" starty="922"/>
-                  <endpoint endx="906.688" endy="922"/>
-                </linepath>
-              </assocwidget>
-              <assocwidget xmi.id="D05_CtrlConf_Jeton" localid="L0133" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_ControleurConfigurateur" widgetbid="C_JetonCsrf" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
-                <linepath layout="Direct">
-                  <startpoint startx="454.438" starty="752"/>
-                  <endpoint endx="574.938" endy="752"/>
-                </linepath>
-              </assocwidget>
-              <assocwidget xmi.id="G01_Erreur_Runtime" localid="L0126" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="500" widgetaid="C_ErreurValidation" widgetbid="C_RuntimeException" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
-                <linepath layout="Direct">
-                  <startpoint startx="718.438" starty="514"/>
-                  <endpoint endx="793.688" endy="514"/>
+                  <endpoint endx="706.188" endy="752"/>
                 </linepath>
               </assocwidget>
               <assocwidget xmi.id="A07_CtrlConf_Service" localid="L0127" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ControleurConfigurateur" widgetbid="C_ServiceConfigurateur" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
@@ -512,44 +492,16 @@
                   <endpoint endx="318.938" endy="650"/>
                 </linepath>
               </assocwidget>
-              <assocwidget xmi.id="G02_CtrlConf" localid="L0135" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="500" widgetaid="C_ControleurConfigurateur" widgetbid="C_Controleur" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+              <assocwidget xmi.id="G01_Erreur_Runtime" localid="L0126" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="500" widgetaid="C_ErreurValidation" widgetbid="C_RuntimeException" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
                 <linepath layout="Direct">
-                  <startpoint startx="397.685" starty="796"/>
-                  <endpoint endx="497.908" endy="852"/>
+                  <startpoint startx="718.438" starty="514"/>
+                  <endpoint endx="793.688" endy="514"/>
                 </linepath>
               </assocwidget>
               <assocwidget xmi.id="D04_Service_Erreur" localid="L0125" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_ServiceConfigurateur" widgetbid="C_ErreurValidation" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
                 <linepath layout="Direct">
                   <startpoint startx="493.438" starty="517.864"/>
                   <endpoint endx="594.438" endy="515.47"/>
-                </linepath>
-              </assocwidget>
-              <assocwidget xmi.id="G03_CtrlDevis" localid="L0136" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="500" widgetaid="C_ControleurDevis" widgetbid="C_Controleur" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
-                <linepath layout="Direct">
-                  <startpoint startx="853.323" starty="784"/>
-                  <endpoint endx="739.923" endy="852"/>
-                </linepath>
-              </assocwidget>
-              <assocwidget xmi.id="A05_Service_DepotDevis" localid="L0119" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ServiceConfigurateur" widgetbid="C_DepotDevis" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
-                <floatingtext xmi.id="F0120" localid="FL0120" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="310.938" y="374" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
-                <floatingtext xmi.id="F0121" localid="FL0121" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="318.688" y="272" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
-                <linepath layout="Direct">
-                  <startpoint startx="332.668" starty="394"/>
-                  <endpoint endx="345.755" endy="272"/>
-                </linepath>
-              </assocwidget>
-              <assocwidget xmi.id="A01_Devis_Reco" localid="L0101" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="510" widgetaid="C_Devis" widgetbid="C_Recommandation" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
-                <floatingtext xmi.id="F0102" localid="FL0102" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1485.47" y="258" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
-                <floatingtext xmi.id="F0103" localid="FL0103" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1507.1" y="247" width="26" height="20" isinstance="0" showstereotype="2" text="0..1" pretext="" posttext="" role="702"/>
-                <linepath layout="Direct">
-                  <startpoint startx="1473.69" starty="282"/>
-                  <endpoint endx="1535.57" endy="282"/>
-                </linepath>
-              </assocwidget>
-              <assocwidget xmi.id="D02_DepotDevis_Cnx" localid="L0114" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_DepotDevis" widgetbid="C_ConnexionBdd" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
-                <linepath layout="Direct">
-                  <startpoint startx="349.87" starty="208"/>
-                  <endpoint endx="351.492" endy="132"/>
                 </linepath>
               </assocwidget>
               <assocwidget xmi.id="A10_Reco_Box" localid="L0110" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_Recommandation" widgetbid="C_Box" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
@@ -560,18 +512,46 @@
                   <endpoint endx="1624.57" endy="400"/>
                 </linepath>
               </assocwidget>
-              <assocwidget xmi.id="A04_Service_DepotBox" localid="L0116" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ServiceConfigurateur" widgetbid="C_DepotBox" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
-                <floatingtext xmi.id="F0117" localid="FL0117" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="200" y="374" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
-                <floatingtext xmi.id="F0118" localid="FL0118" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="144.688" y="291" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
+              <assocwidget xmi.id="D02_DepotDevis_Cnx" localid="L0114" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_DepotDevis" widgetbid="C_ConnexionBdd" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
                 <linepath layout="Direct">
-                  <startpoint startx="231.59" starty="394"/>
-                  <endpoint endx="153.796" endy="280"/>
+                  <startpoint startx="318.938" starty="208"/>
+                  <endpoint endx="318.938" endy="162"/>
                 </linepath>
               </assocwidget>
-              <assocwidget xmi.id="D01_DepotBox_Cnx" localid="L0113" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_DepotBox" widgetbid="C_ConnexionBdd" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+              <assocwidget xmi.id="G03_CtrlDevis" localid="L0136" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="500" widgetaid="C_ControleurDevis" widgetbid="C_Controleur" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
                 <linepath layout="Direct">
-                  <startpoint startx="181.668" starty="200"/>
-                  <endpoint endx="282.188" endy="127.117"/>
+                  <startpoint startx="853.323" starty="784"/>
+                  <endpoint endx="739.923" endy="852"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A01_Devis_Reco" localid="L0101" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="510" widgetaid="C_Devis" widgetbid="C_Recommandation" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0102" localid="FL0102" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1485.47" y="258" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0103" localid="FL0103" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="1507.1" y="247" width="26" height="20" isinstance="0" showstereotype="2" text="0..1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="1473.69" starty="282"/>
+                  <endpoint endx="1535.57" endy="282"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A04_Service_DepotBox" localid="L0116" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ServiceConfigurateur" widgetbid="C_DepotBox" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0117" localid="FL0117" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="199" y="374" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0118" localid="FL0118" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="143.688" y="291" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="230.853" starty="394"/>
+                  <endpoint endx="152.401" endy="280"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="G02_CtrlConf" localid="L0135" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="500" widgetaid="C_ControleurConfigurateur" widgetbid="C_Controleur" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <linepath layout="Direct">
+                  <startpoint startx="397.685" starty="796"/>
+                  <endpoint endx="497.909" endy="852"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A05_Service_DepotDevis" localid="L0119" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_ServiceConfigurateur" widgetbid="C_DepotDevis" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0120" localid="FL0120" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="314.938" y="374" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0121" localid="FL0121" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="291.688" y="272" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="318.938" starty="394"/>
+                  <endpoint endx="318.938" endy="272"/>
                 </linepath>
               </assocwidget>
               <assocwidget xmi.id="A03_LigneDevis_Objet" localid="L0107" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_LigneDevis" widgetbid="C_Objet" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
@@ -584,8 +564,8 @@
               </assocwidget>
               <assocwidget xmi.id="D03_DepotObjet_Cnx" localid="L0115" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_DepotObjet" widgetbid="C_ConnexionBdd" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
                 <linepath layout="Direct">
-                  <startpoint startx="536.298" starty="162"/>
-                  <endpoint endx="423.188" endy="109.021"/>
+                  <startpoint startx="473.173" starty="176"/>
+                  <endpoint endx="389.438" endy="137.997"/>
                 </linepath>
               </assocwidget>
               <assocwidget xmi.id="A02_Devis_LigneDevis" localid="L0104" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="510" widgetaid="C_Devis" widgetbid="C_LigneDevis" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
@@ -594,6 +574,26 @@
                 <linepath layout="Direct">
                   <startpoint startx="1281.69" starty="544"/>
                   <endpoint endx="1281.69" endy="638"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="D01_DepotBox_Cnx" localid="L0113" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_DepotBox" widgetbid="C_ConnexionBdd" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <linepath layout="Direct">
+                  <startpoint startx="182.804" starty="200"/>
+                  <endpoint endx="248.438" endy="154.68"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="D05_CtrlConf_Jeton" localid="L0133" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="502" widgetaid="C_ControleurConfigurateur" widgetbid="C_JetonCsrf" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <linepath layout="Direct">
+                  <startpoint startx="454.438" starty="752"/>
+                  <endpoint endx="540.188" endy="752"/>
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="A09_Controleur_Vue" localid="L0137" textcolor="none" linecolor="none" linewidth="0" usefillcolor="1" usesdiagramfillcolor="1" usesdiagramusefillcolor="1" fillcolor="none" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" seqnum="" type="515" widgetaid="C_Controleur" widgetbid="C_Vue" indexa="1" totalcounta="2" indexb="1" totalcountb="2">
+                <floatingtext xmi.id="F0138" localid="FL0138" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="840.188" y="897" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="701"/>
+                <floatingtext xmi.id="F0139" localid="FL0139" textcolor="#000000" linecolor="none" linewidth="none" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffff" font="Segoe UI,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" x="887.188" y="896" width="14" height="20" isinstance="0" showstereotype="2" text="1" pretext="" posttext="" role="702"/>
+                <linepath layout="Direct">
+                  <startpoint startx="836.688" starty="922"/>
+                  <endpoint endx="906.688" endy="922"/>
                 </linepath>
               </assocwidget>
             </associations>
@@ -607,7 +607,7 @@
     <packagedElement xmi:type="uml:Model" xmi:id="Entity_Relationship_Model" name="Entity Relationship Model" stereotype="folder"/>
   </uml:Model>
   <xmi:Extension extender="umbrello">
-    <docsettings viewid="DIAG_classes" documentation="Configurateur PHP - diagramme de classes" uniqueid="uNLFiiV3xhmWr"/>
+    <docsettings viewid="DIAG_classes" documentation="Configurateur PHP - diagramme de classes" uniqueid="uV8sXzucx4vrX"/>
     <listview>
       <listitem id="Views" type="800" open="1">
         <listitem id="Component_View" type="821" open="1"/>
@@ -651,20 +651,19 @@
           <listitem id="Datatypes" type="830" open="0">
             <listitem id="T_opt_Box" type="829" open="0"/>
             <listitem id="T_opt_Devis" type="829" open="0"/>
+            <listitem id="T_opt_int" type="829" open="0"/>
             <listitem id="T_opt_Objet" type="829" open="0"/>
             <listitem id="T_opt_PDO" type="829" open="0"/>
             <listitem id="T_opt_Reco" type="829" open="0"/>
             <listitem id="T_opt_string" type="829" open="0"/>
-            <listitem id="T_array" type="829" open="0"/>
-            <listitem id="T_bool" type="829" open="0"/>
             <listitem id="T_Box_tab" type="829" open="0"/>
             <listitem id="T_DateTime" type="829" open="0"/>
             <listitem id="T_float" type="829" open="0"/>
-            <listitem id="T_int" type="829" open="0"/>
             <listitem id="T_Ligne_tab" type="829" open="0"/>
-            <listitem id="T_never" type="829" open="0"/>
             <listitem id="T_Objet_tab" type="829" open="0"/>
+            <listitem id="T_PDO" type="829" open="0"/>
             <listitem id="T_string" type="829" open="0"/>
+            <listitem id="T_string_tab" type="829" open="0"/>
             <listitem id="T_void" type="829" open="0"/>
           </listitem>
           <listitem id="C_DepotBox" type="813" open="0">
